@@ -7,12 +7,28 @@ const TARGET_URL = 'https://www.hockeylinea.fpcv.es/?liga=570&equipo=762';
 const TIMEOUT_MS = 25000;
 
 function sanitizeUrl(rawUrl) {
-  const parsed = new URL(rawUrl);
-  return {
-    endpoint: `${parsed.origin}${parsed.pathname}`,
-    paramNames: [...new Set([...parsed.searchParams.keys()])],
-    ligaParam: parsed.searchParams.get('id'),
-  };
+  try {
+    const parsed = new URL(rawUrl);
+    return {
+      host: parsed.hostname,
+      endpoint: `${parsed.origin}${parsed.pathname}`,
+      paramNames: [...new Set([...parsed.searchParams.keys()])],
+      ligaParam: parsed.searchParams.get('id'),
+    };
+  } catch {
+    return {
+      host: '',
+      endpoint: String(rawUrl).split('?')[0],
+      paramNames: [],
+      ligaParam: null,
+    };
+  }
+}
+
+function scrubText(text) {
+  return String(text ?? '')
+    .replace(/([?&][^=\s&]+)=([^&\s'"]+)/g, '$1=[REDACTED]')
+    .slice(0, 300);
 }
 
 async function main() {
@@ -23,17 +39,64 @@ async function main() {
   });
   const page = await context.newPage();
 
+  let navStatus = null;
   let leaguesInfo = null;
   let calendarInfo = null;
-  const observedEndpoints = [];
+  const observedHlEndpoints = [];
+  const relatedResponses = [];
+  let relatedStaticCount = 0;
+  const failedRequests = [];
+  const pageErrors = [];
+  const consoleErrors = [];
+
+  page.on('pageerror', (err) => {
+    if (pageErrors.length < 20) {
+      pageErrors.push(scrubText(err?.message || String(err)));
+    }
+  });
+
+  page.on('console', (msg) => {
+    if (msg.type() === 'error' && consoleErrors.length < 20) {
+      consoleErrors.push(scrubText(msg.text()));
+    }
+  });
+
+  page.on('requestfailed', (request) => {
+    if (failedRequests.length < 30) {
+      const meta = sanitizeUrl(request.url());
+      failedRequests.push({
+        endpoint: meta.endpoint,
+        paramNames: meta.paramNames,
+        resourceType: request.resourceType(),
+        reason: request.failure()?.errorText ?? 'unknown',
+      });
+    }
+  });
 
   page.on('response', async (response) => {
     const rawUrl = response.url();
-    if (!rawUrl.includes('api.sidgad.com/fpcv/v1/hl/')) return;
-
     const meta = sanitizeUrl(rawUrl);
     const status = response.status();
-    observedEndpoints.push({
+    const resourceType = response.request().resourceType();
+
+    if (meta.host.includes('sidgad') || meta.host.includes('fpcv')) {
+      const isImportant =
+        ['document', 'xhr', 'fetch', 'script'].includes(resourceType) || status >= 400;
+      if (isImportant && relatedResponses.length < 100) {
+        relatedResponses.push({
+          endpoint: meta.endpoint,
+          status,
+          resourceType,
+          paramNames: meta.paramNames,
+        });
+      } else if (!isImportant) {
+        relatedStaticCount += 1;
+      }
+    }
+
+    if (!rawUrl.includes('api.sidgad.com/fpcv/v1/hl/')) return;
+
+    observedHlEndpoints.push({
       endpoint: meta.endpoint,
       status,
       paramNames: meta.paramNames,
@@ -104,8 +167,17 @@ async function main() {
     }
   });
 
+  let finalUrl = null;
+  let pageTitle = null;
+  let bodyPreview = null;
+  let frameEndpoints = [];
+
   try {
-    await page.goto(TARGET_URL, { waitUntil: 'domcontentloaded', timeout: TIMEOUT_MS });
+    const navResponse = await page.goto(TARGET_URL, {
+      waitUntil: 'domcontentloaded',
+      timeout: TIMEOUT_MS,
+    });
+    navStatus = navResponse ? navResponse.status() : null;
 
     const deadline = Date.now() + TIMEOUT_MS;
     while (Date.now() < deadline) {
@@ -114,6 +186,13 @@ async function main() {
       }
       await page.waitForTimeout(500);
     }
+
+    finalUrl = sanitizeUrl(page.url()).endpoint;
+    pageTitle = await page.title().catch(() => null);
+    bodyPreview = await page
+      .evaluate(() => (document.body?.innerText || '').replace(/\s+/g, ' ').trim().slice(0, 240))
+      .catch(() => null);
+    frameEndpoints = page.frames().map((f) => sanitizeUrl(f.url()).endpoint);
   } finally {
     await browser.close();
   }
@@ -130,7 +209,19 @@ async function main() {
 
   const report = {
     ok: passed,
-    observedEndpoints,
+    navigation: {
+      status: navStatus,
+      finalUrl,
+      title: pageTitle,
+      bodyPreview,
+      frameEndpoints,
+    },
+    observedHlEndpoints,
+    relatedResponses,
+    relatedStaticCount,
+    failedRequests,
+    pageErrors,
+    consoleErrors,
     leagues: leaguesInfo,
     calendar: calendarInfo,
   };
@@ -144,6 +235,6 @@ async function main() {
 }
 
 main().catch((err) => {
-  console.error('Error ejecutando la prueba:', err?.message || String(err));
+  console.error('Error ejecutando la prueba:', scrubText(err?.message || String(err)));
   process.exit(1);
 });
