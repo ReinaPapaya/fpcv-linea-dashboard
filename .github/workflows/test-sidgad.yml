@@ -1,0 +1,26 @@
+name: Prueba diagnóstica SIDGAD (Playwright)
+
+on:
+  workflow_dispatch:
+
+jobs:
+  test-sidgad:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+
+    steps:
+      - name: Checkout repositorio
+        uses: actions/checkout@v4
+
+      - name: Configurar Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+
+      - name: Instalar Playwright temporalmente (sin modificar package.json)
+        run: |
+          npm install --no-save playwright
+          npx playwright install chromium --with-deps
+
+      - name: Ejecutar prueba pasiva de una sola liga
+        run: node scripts/test-sidgad.mjs

@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "temporada": "2026-2027",
-  "generado": "2026-12-01T09:00:00+01:00",
+  "generado": "2026-12-01T16:40:00+01:00",
   "ligas": [
     { "id": "prebenjami", "nombre": "LLIGA FPCV PREBENJAMÍ" },
     { "id": "benjami", "nombre": "LLIGA FPCV BENJAMÍ" },
@@ -306,6 +306,72 @@
       "ligaId": "senior",
       "localId": "diablos_mislata",
       "visitanteId": "dinos_borriol",
+      "resultado": null,
+      "estado": "pendiente"
+    },
+    {
+      "id": "2027_j9_01",
+      "fecha": "2027-01-09",
+      "hora": "10:30",
+      "jornada": 9,
+      "ligaId": "benjami",
+      "localId": "dinos_borriol",
+      "visitanteId": "alas_sagunto_green",
+      "resultado": null,
+      "estado": "pendiente"
+    },
+    {
+      "id": "2027_j9_02",
+      "fecha": "2027-01-09",
+      "hora": "12:00",
+      "jornada": 9,
+      "ligaId": "senior",
+      "localId": "dinos_borriol",
+      "visitanteId": "alas_sagunto",
+      "resultado": null,
+      "estado": "pendiente"
+    },
+    {
+      "id": "2027_j9_03",
+      "fecha": "2027-01-10",
+      "hora": "11:00",
+      "jornada": 9,
+      "ligaId": "infantil",
+      "localId": "skulls_alpha",
+      "visitanteId": "dinos_borriol",
+      "resultado": null,
+      "estado": "pendiente"
+    },
+    {
+      "id": "2027_j10_01",
+      "fecha": "2027-01-23",
+      "hora": "17:00",
+      "jornada": 10,
+      "ligaId": "senior",
+      "localId": "titanes_elche_a",
+      "visitanteId": "skulls_almassera",
+      "resultado": null,
+      "estado": "pendiente"
+    },
+    {
+      "id": "2027_j11_01",
+      "fecha": "2027-02-06",
+      "hora": "11:30",
+      "jornada": 11,
+      "ligaId": "juvenil",
+      "localId": "halcones_torrevieja_white",
+      "visitanteId": "dinos_borriol",
+      "resultado": null,
+      "estado": "pendiente"
+    },
+    {
+      "id": "2027_j12_01",
+      "fecha": "2027-03-06",
+      "hora": null,
+      "jornada": 12,
+      "ligaId": "junior",
+      "localId": "dinos_borriol",
+      "visitanteId": "llops_vila_real_a",
       "resultado": null,
       "estado": "pendiente"
     }

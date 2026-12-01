@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "actualizado": "2026-12-01T09:00:00+01:00",
+  "actualizado": "2026-12-01T16:40:00+01:00",
   "maestros": {
     "ruta": "maestros.json",
     "version": 1
@@ -12,7 +12,7 @@
       "nombre": "Temporada 2026-2027",
       "ruta": "temporadas/2026-2027.json",
       "cerrada": false,
-      "generado": "2026-12-01T09:00:00+01:00"
+      "generado": "2026-12-01T16:40:00+01:00"
     },
     {
       "id": "2025-2026",
