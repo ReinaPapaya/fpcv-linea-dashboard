@@ -17,10 +17,13 @@ jobs:
         with:
           node-version: "22"
 
-      - name: Instalar Playwright temporalmente (sin modificar package.json)
+      - name: Instalar Playwright en directorio aislado (/tmp/pw)
         run: |
-          npm install --no-save playwright
-          npx playwright install chromium --with-deps
+          mkdir -p /tmp/pw
+          npm --prefix /tmp/pw install --no-save playwright
+          /tmp/pw/node_modules/.bin/playwright install chromium --with-deps
 
       - name: Ejecutar prueba pasiva de una sola liga
+        env:
+          PW_PATH: /tmp/pw/node_modules/playwright
         run: node scripts/test-sidgad.mjs

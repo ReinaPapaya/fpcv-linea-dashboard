@@ -1,4 +1,7 @@
-import { chromium } from 'playwright';
+import { createRequire } from 'node:module';
+
+const require = createRequire(import.meta.url);
+const { chromium } = require(process.env.PW_PATH || 'playwright');
 
 const TARGET_URL = 'https://www.hockeylinea.fpcv.es/?liga=570&equipo=762';
 const TIMEOUT_MS = 25000;
