@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+  <rect width="512" height="512" rx="112" fill="#0F172A"/>
+  <rect x="36" y="36" width="440" height="440" rx="88" fill="none" stroke="#1E293B" stroke-width="6"/>
+  <!-- Rink center red line & faceoff circle -->
+  <line x1="256" y1="68" x2="256" y2="444" stroke="#DC2626" stroke-width="14" stroke-linecap="round" opacity="0.9"/>
+  <circle cx="256" cy="256" r="118" fill="none" stroke="#334155" stroke-width="10"/>
+  <!-- Inline hockey puck -->
+  <ellipse cx="256" cy="272" rx="92" ry="36" fill="#020617"/>
+  <rect x="164" y="232" width="184" height="40" fill="#1E293B"/>
+  <ellipse cx="256" cy="232" rx="92" ry="36" fill="#F8FAFC"/>
+  <ellipse cx="256" cy="232" rx="64" ry="22" fill="#DC2626"/>
+  <ellipse cx="256" cy="232" rx="26" ry="9" fill="#0F172A"/>
+</svg>

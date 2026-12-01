@@ -1,0 +1,6 @@
+{
+  "name": "FPCV Hockey Línea",
+  "description": "Dashboard móvil e instalable para consultar calendarios, próximos partidos y resultados de hockey línea de la FPCV.",
+  "requestFramePermissions": [],
+  "majorCapabilities": []
+}

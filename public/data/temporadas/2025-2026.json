@@ -1,0 +1,56 @@
+{
+  "schemaVersion": 1,
+  "temporada": "2025-2026",
+  "generado": "2026-06-15T18:00:00+02:00",
+  "ligas": [
+    { "id": "senior", "nombre": "LLIGA FPCV SENIOR" },
+    { "id": "junior", "nombre": "LLIGA FPCV JUNIOR" },
+    { "id": "infantil", "nombre": "LLIGA FPCV INFANTIL" }
+  ],
+  "partidos": [
+    {
+      "id": "2025_f_01",
+      "fecha": "2026-05-16",
+      "hora": "18:30",
+      "jornada": 14,
+      "ligaId": "senior",
+      "localId": "dinos_borriol_a",
+      "visitanteId": "orcas_oropesa",
+      "resultado": { "local": 6, "visitante": 4 },
+      "estado": "jugado"
+    },
+    {
+      "id": "2025_f_02",
+      "fecha": "2026-05-16",
+      "hora": "20:00",
+      "jornada": 14,
+      "ligaId": "senior",
+      "localId": "skulls_gamma",
+      "visitanteId": "diablos_mislata_a",
+      "resultado": { "local": 3, "visitante": 5 },
+      "estado": "jugado"
+    },
+    {
+      "id": "2025_f_03",
+      "fecha": "2026-05-23",
+      "hora": "12:00",
+      "jornada": 15,
+      "ligaId": "junior",
+      "localId": "halcones_torrevieja_a",
+      "visitanteId": "dinos_borriol_b",
+      "resultado": { "local": 2, "visitante": 3 },
+      "estado": "jugado"
+    },
+    {
+      "id": "2025_f_04",
+      "fecha": "2026-05-30",
+      "hora": "11:00",
+      "jornada": 16,
+      "ligaId": "infantil",
+      "localId": "cph_skulls_plata",
+      "visitanteId": "taurons_nules_a",
+      "resultado": { "local": 4, "visitante": 1 },
+      "estado": "jugado"
+    }
+  ]
+}
