@@ -77,6 +77,8 @@ export interface PartidoRaw {
   sede?: string;
   localLogo?: string;
   visitanteLogo?: string;
+  localNombre?: string;
+  visitanteNombre?: string;
   [key: string]: unknown;
 }
 

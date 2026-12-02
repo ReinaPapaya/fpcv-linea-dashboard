@@ -60,8 +60,8 @@ export function enrichMatches(temporada: TemporadaData | null, catalog: MaestroC
   }
 
   return temporada.partidos.map((raw) => {
-    const local = catalog.resolve(raw.localId, raw.localLogo);
-    const visitante = catalog.resolve(raw.visitanteId, raw.visitanteLogo);
+    const local = catalog.resolve(raw.localId, raw.localLogo, raw.localNombre);
+    const visitante = catalog.resolve(raw.visitanteId, raw.visitanteLogo, raw.visitanteNombre);
     const ligaNombre = ligaMap.get(raw.ligaId)?.nombre || raw.ligaId;
     const horaClean = typeof raw.hora === 'string' && raw.hora.trim() ? raw.hora.trim() : null;
     const sede = (typeof raw.sede === 'string' && raw.sede.trim()) || local.instalacion || '';

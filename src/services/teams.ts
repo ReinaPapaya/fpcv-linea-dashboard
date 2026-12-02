@@ -43,7 +43,7 @@ export interface MaestroCatalog {
   equipos: EquipoResuelto[];
   byId: Map<string, EquipoResuelto>;
   bySidgadId: Map<string, EquipoResuelto>;
-  resolve: (rawId: string | null | undefined, fallbackLogo?: string) => EquipoResuelto;
+  resolve: (rawId: string | null | undefined, fallbackLogo?: string, fallbackName?: string) => EquipoResuelto;
 }
 
 export function buildMaestroCatalog(maestros: MaestrosData | null): MaestroCatalog {
@@ -66,7 +66,11 @@ export function buildMaestroCatalog(maestros: MaestrosData | null): MaestroCatal
     }
   }
 
-  const resolve = (rawId: string | null | undefined, fallbackLogo?: string): EquipoResuelto => {
+  const resolve = (
+    rawId: string | null | undefined,
+    fallbackLogo?: string,
+    fallbackName?: string,
+  ): EquipoResuelto => {
     if (!rawId) {
       return {
         id: '__descanso__',
@@ -87,7 +91,9 @@ export function buildMaestroCatalog(maestros: MaestrosData | null): MaestroCatal
     const direct = byId.get(rawId) ?? bySidgadId.get(String(rawId));
     if (direct) return direct;
 
-    const cleanName = rawId.replace(/_/g, ' ').replace(/\b\w/g, (c) => c.toUpperCase());
+    const cleanName =
+      (fallbackName && fallbackName.trim()) ||
+      rawId.replace(/_/g, ' ').replace(/\b\w/g, (c) => c.toUpperCase());
     return {
       id: rawId,
       nombre: cleanName,
