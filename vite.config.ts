@@ -48,7 +48,12 @@ export default defineConfig(() => {
         workbox: {
           globPatterns: ['**/*.{js,css,html,ico,png,svg,woff,woff2}'],
           globIgnores: ['**/data/**', '**/assets/aistudio/**'],
+          navigateFallbackDenylist: [/^\/\.netlify\//, /^\/api\//],
           runtimeCaching: [
+            {
+              urlPattern: /\/\.netlify\/functions\/.*/i,
+              handler: 'NetworkOnly',
+            },
             {
               urlPattern: /\/data\/.*\.json/i,
               handler: 'NetworkOnly',

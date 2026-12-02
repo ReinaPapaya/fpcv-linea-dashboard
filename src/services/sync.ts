@@ -9,7 +9,8 @@ import {
 } from './storage';
 
 export const DATA_BASE_URL = (import.meta.env.VITE_DATA_BASE_URL as string | undefined)?.replace(/\/+$/, '') || '/data';
-export const CACHE_TTL_MS = 6 * 60 * 60 * 1000; // 6 horas
+export const CACHE_TTL_MS = 6 * 60 * 60 * 1000; // 6 horas para datos dinámicos de temporada activa
+export const MAESTROS_TTL_MS = 30 * 24 * 60 * 60 * 1000; // 30 días para datos fijos de equipos/clubes
 
 export function isExpired(fetchedAt: number | undefined | null, ttlMs = CACHE_TTL_MS): boolean {
   if (!fetchedAt) return true;
@@ -51,18 +52,32 @@ function validateTemporada(raw: unknown): raw is TemporadaData {
   );
 }
 
-async function fetchValidatedJson<T>(
-  relativePath: string,
-  validator: (raw: unknown) => raw is T,
-  forceBypassCache: boolean,
-): Promise<T> {
-  const baseUrl = resolveDataUrl(relativePath);
-  const url = forceBypassCache
-    ? `${baseUrl}${baseUrl.includes('?') ? '&' : '?'}t=${Date.now()}`
-    : baseUrl;
+function hasSeasonContentChanged(prev: TemporadaData | undefined | null, next: TemporadaData): boolean {
+  if (!prev) return true;
+  if (prev.ligas.length !== next.ligas.length || prev.partidos.length !== next.partidos.length) {
+    return true;
+  }
+  return (
+    JSON.stringify(prev.ligas) !== JSON.stringify(next.ligas) ||
+    JSON.stringify(prev.partidos) !== JSON.stringify(next.partidos)
+  );
+}
 
+class MissingEndpointError extends Error {
+  constructor(message: string) {
+    super(message);
+    this.name = 'MissingEndpointError';
+  }
+}
+
+async function fetchValidatedFromUrl<T>(
+  url: string,
+  label: string,
+  validator: (raw: unknown) => raw is T,
+  timeoutMs = 10000,
+): Promise<T> {
   const controller = new AbortController();
-  const timeoutId = window.setTimeout(() => controller.abort(), 10000);
+  const timeoutId = window.setTimeout(() => controller.abort(), timeoutMs);
 
   try {
     const response = await fetch(url, {
@@ -73,22 +88,61 @@ async function fetchValidatedJson<T>(
       },
     });
 
+    if (response.status === 404) {
+      throw new MissingEndpointError(`HTTP 404 en ${label}`);
+    }
+
     if (!response.ok) {
-      throw new Error(`HTTP ${response.status} al descargar ${relativePath}`);
+      throw new Error(`HTTP ${response.status} al descargar ${label}`);
     }
 
     const contentType = response.headers.get('content-type') || '';
     if (contentType.includes('text/html')) {
-      throw new Error(`Respuesta HTML inesperada en ${relativePath}`);
+      throw new MissingEndpointError(`Respuesta HTML inesperada en ${label}`);
     }
 
     const parsed: unknown = await response.json();
     if (!validator(parsed)) {
-      throw new Error(`Estructura JSON inválida en ${relativePath}`);
+      throw new Error(`Estructura JSON inválida en ${label}`);
     }
     return parsed;
   } finally {
     window.clearTimeout(timeoutId);
+  }
+}
+
+async function fetchValidatedJson<T>(
+  relativePath: string,
+  validator: (raw: unknown) => raw is T,
+  forceBypassCache: boolean,
+): Promise<T> {
+  const baseUrl = resolveDataUrl(relativePath);
+  const url = forceBypassCache
+    ? `${baseUrl}${baseUrl.includes('?') ? '&' : '?'}t=${Date.now()}`
+    : baseUrl;
+  return fetchValidatedFromUrl(url, relativePath, validator, 10000);
+}
+
+async function fetchSeasonJson(
+  temporadaId: string,
+  fallbackRelativePath: string,
+  forceBypassCache: boolean,
+): Promise<TemporadaData> {
+  const params = new URLSearchParams({ id: temporadaId });
+  if (forceBypassCache) {
+    params.set('force', '1');
+    params.set('_ts', String(Date.now()));
+  }
+  const fnUrl = `/.netlify/functions/temporada?${params.toString()}`;
+
+  try {
+    return await fetchValidatedFromUrl(fnUrl, `temporada ${temporadaId}`, validateTemporada, 12000);
+  } catch (err) {
+    // Si no estamos en runtime de Netlify (p. ej. vista previa local de Vite -> 404/HTML), usamos el JSON estático de respaldo
+    if (err instanceof MissingEndpointError) {
+      return fetchValidatedJson(fallbackRelativePath, validateTemporada, forceBypassCache);
+    }
+    throw err;
   }
 }
 
@@ -128,10 +182,9 @@ export async function readLocalBundle(preferredTemporadaId?: string): Promise<Lo
   const isClosed = Boolean(seasonMeta?.cerrada);
 
   const needsBackgroundRefresh =
-    isExpired(storedIndex.fetchedAt) ||
-    isExpired(storedMaestros.fetchedAt) ||
-    (!storedSeason) ||
-    (!isClosed && isExpired(storedSeason.fetchedAt));
+    isExpired(storedMaestros.fetchedAt, MAESTROS_TTL_MS) ||
+    !storedSeason ||
+    (!isClosed && (isExpired(storedSeason.fetchedAt, CACHE_TTL_MS) || isExpired(storedIndex.fetchedAt, CACHE_TTL_MS)));
 
   return {
     index: storedIndex.data,
@@ -166,13 +219,13 @@ export async function syncRemoteData(options: {
   const freshIndex = await fetchValidatedJson('datos-index.json', validateIndex, force);
   await saveStoredIndex(freshIndex, now);
 
-  // 2. Descargar maestros (si cambió versión, no existe o es forzado/caducado)
+  // 2. Maestros es fijo durante la temporada: solo se descarga si falta, cambia la versión, caduca a los 30 días o se fuerza manualmente
   const storedMaestros = await getStoredMaestros();
   const shouldFetchMaestros =
     force ||
     !storedMaestros ||
     storedMaestros.data.version !== freshIndex.maestros.version ||
-    isExpired(storedMaestros.fetchedAt);
+    isExpired(storedMaestros.fetchedAt, MAESTROS_TTL_MS);
 
   let finalMaestros: MaestrosData;
   if (shouldFetchMaestros) {
@@ -201,16 +254,15 @@ export async function syncRemoteData(options: {
   const shouldFetchSeason =
     force ||
     !storedSeason ||
-    indexSaysNewer ||
-    (!isClosed && isExpired(storedSeason.fetchedAt));
+    (!isClosed && (indexSaysNewer || isExpired(storedSeason.fetchedAt, CACHE_TTL_MS)));
 
   let finalSeason: TemporadaData;
   let updatedAt = storedSeason?.fetchedAt ?? now;
   let changed = false;
 
   if (shouldFetchSeason) {
-    finalSeason = await fetchValidatedJson(seasonMeta.ruta, validateTemporada, force);
-    changed = !storedSeason || storedSeason.data.generado !== finalSeason.generado || finalSeason.partidos.length !== storedSeason.data.partidos.length;
+    finalSeason = await fetchSeasonJson(targetId, seasonMeta.ruta, force);
+    changed = hasSeasonContentChanged(storedSeason?.data, finalSeason);
     await saveStoredTemporada(targetId, finalSeason, now);
     updatedAt = now;
   } else {
@@ -237,7 +289,7 @@ export async function loadSeasonFromCacheOrNetwork(
 
   if (stored && !force) {
     const isClosed = Boolean(meta?.cerrada);
-    if (isClosed || !isExpired(stored.fetchedAt)) {
+    if (isClosed || !isExpired(stored.fetchedAt, CACHE_TTL_MS)) {
       return { temporada: stored.data, updatedAt: stored.fetchedAt, fromNetwork: false };
     }
   }
@@ -250,7 +302,7 @@ export async function loadSeasonFromCacheOrNetwork(
   }
 
   try {
-    const fresh = await fetchValidatedJson(meta.ruta, validateTemporada, force);
+    const fresh = await fetchSeasonJson(temporadaId, meta.ruta, force);
     const now = Date.now();
     await saveStoredTemporada(temporadaId, fresh, now);
     return { temporada: fresh, updatedAt: now, fromNetwork: true };
