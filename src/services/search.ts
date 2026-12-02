@@ -51,6 +51,13 @@ export function formatResultado(resultado: PartidoResultado | undefined): string
   return '';
 }
 
+export function formatLigaDisplayName(nombre: string): string {
+  const cleaned = nombre
+    .replace(/^\s*ll?iga\s+fpcv\b[\s\-:–]*/i, '')
+    .trim();
+  return cleaned || nombre.trim();
+}
+
 export function enrichMatches(temporada: TemporadaData | null, catalog: MaestroCatalog): PartidoEnriquecido[] {
   if (!temporada) return [];
 
@@ -62,7 +69,8 @@ export function enrichMatches(temporada: TemporadaData | null, catalog: MaestroC
   return temporada.partidos.map((raw) => {
     const local = catalog.resolve(raw.localId, raw.localLogo, raw.localNombre);
     const visitante = catalog.resolve(raw.visitanteId, raw.visitanteLogo, raw.visitanteNombre);
-    const ligaNombre = ligaMap.get(raw.ligaId)?.nombre || raw.ligaId;
+    const rawLigaNombre = ligaMap.get(raw.ligaId)?.nombre || raw.ligaId;
+    const ligaNombre = formatLigaDisplayName(rawLigaNombre);
     const horaClean = typeof raw.hora === 'string' && raw.hora.trim() ? raw.hora.trim() : null;
     const sede = (typeof raw.sede === 'string' && raw.sede.trim()) || local.instalacion || '';
 

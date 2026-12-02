@@ -9,6 +9,7 @@ import { useSportsData } from './hooks/useSportsData';
 import {
   enrichMatches,
   filterAndSortMatches,
+  formatLigaDisplayName,
   groupMatchesForAgenda,
 } from './services/search';
 import { buildMaestroCatalog, getClubsAndTeamsForSeason } from './services/teams';
@@ -90,7 +91,10 @@ export default function App() {
   );
 
   const ligasOrdenadas = useMemo(() => {
-    const list = [...(temporada?.ligas ?? [])];
+    const list = (temporada?.ligas ?? []).map((liga) => ({
+      ...liga,
+      nombre: formatLigaDisplayName(liga.nombre),
+    }));
     return list.sort((a, b) => a.nombre.localeCompare(b.nombre, 'es'));
   }, [temporada]);
 
@@ -206,6 +210,39 @@ export default function App() {
         </div>
       </header>
 
+      {/* Navegación móvil bajo la barra superior (deja libre la esquina inferior derecha) */}
+      <nav
+        aria-label="Navegación móvil"
+        className="sticky top-14 z-20 border-b border-slate-200 bg-white/95 backdrop-blur-md md:hidden"
+      >
+        <div className="mx-auto grid h-11 max-w-6xl grid-cols-3 px-2">
+          {(
+            [
+              { id: 'proximos', label: 'Próximos', Icon: CalendarDays },
+              { id: 'resultados', label: 'Resultados', Icon: Trophy },
+              { id: 'calendarios', label: 'Calendarios', Icon: CalendarRange },
+            ] as const
+          ).map(({ id, label, Icon }) => {
+            const active = vista === id;
+            return (
+              <button
+                key={id}
+                type="button"
+                onClick={() => setVista(id)}
+                className={`relative flex items-center justify-center gap-1.5 text-xs font-semibold transition-colors whitespace-nowrap ${
+                  active
+                    ? 'text-slate-900 after:absolute after:inset-x-3 after:bottom-0 after:h-0.5 after:bg-red-600'
+                    : 'text-slate-500 hover:text-slate-900'
+                }`}
+              >
+                <Icon className={`h-4 w-4 ${active ? 'text-red-600' : 'text-slate-400'}`} aria-hidden="true" />
+                <span>{label}</span>
+              </button>
+            );
+          })}
+        </div>
+      </nav>
+
       <OfflineIndicator />
 
       {/* Aviso puntual tras sincronización */}
@@ -225,7 +262,7 @@ export default function App() {
       )}
 
       {/* Contenido principal */}
-      <main className="mx-auto w-full max-w-6xl flex-1 px-4 pt-5 pb-24 sm:px-6 md:pb-10">
+      <main className="mx-auto w-full max-w-6xl flex-1 px-4 pt-5 pb-10 sm:px-6">
         {initialLoading ? (
           <div className="rounded-2xl border border-slate-200 bg-white p-10 text-center">
             <RefreshCw className="mx-auto h-7 w-7 animate-spin text-slate-400" aria-hidden="true" />
@@ -295,46 +332,15 @@ export default function App() {
         )}
       </main>
 
-      {/* Pie discreto en escritorio */}
-      <footer className="hidden border-t border-slate-200 bg-white py-4 text-xs text-slate-500 md:block">
-        <div className="mx-auto flex max-w-6xl items-center justify-between px-6">
+      {/* Pie discreto evitando la esquina inferior derecha */}
+      <footer className="border-t border-slate-200 bg-white py-4 text-xs text-slate-500">
+        <div className="mx-auto flex max-w-6xl flex-col gap-1 px-4 pr-20 sm:flex-row sm:items-center sm:justify-between sm:px-6 md:pr-24">
           <span>FPCV Hockey Línea · Consulta offline de calendarios y resultados</span>
           {temporada?.generado ? (
             <span>Datos generados: {temporada.generado.slice(0, 16).replace('T', ' ')}</span>
           ) : null}
         </div>
       </footer>
-
-      {/* Navegación inferior ergonómica en móvil */}
-      <nav
-        aria-label="Navegación móvil"
-        className="fixed bottom-0 left-0 right-0 z-30 border-t border-slate-200 bg-white/95 backdrop-blur-md pb-safe md:hidden"
-      >
-        <div className="grid h-16 grid-cols-3">
-          {(
-            [
-              { id: 'proximos', label: 'Próximos', Icon: CalendarDays },
-              { id: 'resultados', label: 'Resultados', Icon: Trophy },
-              { id: 'calendarios', label: 'Calendarios', Icon: CalendarRange },
-            ] as const
-          ).map(({ id, label, Icon }) => {
-            const active = vista === id;
-            return (
-              <button
-                key={id}
-                type="button"
-                onClick={() => setVista(id)}
-                className={`flex flex-col items-center justify-center gap-1 transition-colors ${
-                  active ? 'text-red-600' : 'text-slate-500 hover:text-slate-900'
-                }`}
-              >
-                <Icon className="h-5 w-5" aria-hidden="true" />
-                <span className="text-[11px] font-semibold tracking-tight">{label}</span>
-              </button>
-            );
-          })}
-        </div>
-      </nav>
 
       <MatchDetailModal
         partido={selectedPartido}
