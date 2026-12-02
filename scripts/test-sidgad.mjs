@@ -9,6 +9,14 @@ const TIMEOUT_MS = 25000;
 function sanitizeUrl(rawUrl) {
   try {
     const parsed = new URL(rawUrl);
+    if (parsed.protocol === 'blob:' || parsed.protocol === 'data:') {
+      return {
+        host: '',
+        endpoint: `${parsed.protocol}${parsed.pathname.split('?')[0]}`,
+        paramNames: [],
+        ligaParam: null,
+      };
+    }
     return {
       host: parsed.hostname,
       endpoint: `${parsed.origin}${parsed.pathname}`,
@@ -31,6 +39,38 @@ function scrubText(text) {
     .slice(0, 300);
 }
 
+async function probeUrl(url, extractSidgadRefs = false) {
+  try {
+    const res = await fetch(url, {
+      redirect: 'manual',
+      headers: {
+        'User-Agent':
+          'Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36',
+        Referer: 'https://www.hockeylinea.fpcv.es/',
+      },
+    });
+    const text = await res.text();
+    const out = {
+      url,
+      status: res.status,
+      location: res.headers.get('location') ? sanitizeUrl(res.headers.get('location')).endpoint : null,
+      contentType: res.headers.get('content-type'),
+      server: res.headers.get('server'),
+      length: text.length,
+      preview: scrubText(text.replace(/\s+/g, ' ').trim().slice(0, 180)),
+    };
+    if (extractSidgadRefs) {
+      const matches = [...text.matchAll(/(?:src|href)=["']([^"']*sidgad[^"']*)["']/gi)].map(
+        (m) => sanitizeUrl(m[1]).endpoint,
+      );
+      out.sidgadRefs = [...new Set(matches)].slice(0, 30);
+    }
+    return out;
+  } catch (err) {
+    return { url, error: scrubText(err?.message || String(err)) };
+  }
+}
+
 async function main() {
   const browser = await chromium.launch({ headless: true });
   const context = await browser.newContext({
@@ -44,6 +84,7 @@ async function main() {
   let calendarInfo = null;
   const observedHlEndpoints = [];
   const relatedResponses = [];
+  const nonOkResponses = [];
   let relatedStaticCount = 0;
   const failedRequests = [];
   const pageErrors = [];
@@ -62,7 +103,7 @@ async function main() {
   });
 
   page.on('requestfailed', (request) => {
-    if (failedRequests.length < 30) {
+    if (failedRequests.length < 40) {
       const meta = sanitizeUrl(request.url());
       failedRequests.push({
         endpoint: meta.endpoint,
@@ -78,6 +119,15 @@ async function main() {
     const meta = sanitizeUrl(rawUrl);
     const status = response.status();
     const resourceType = response.request().resourceType();
+
+    if (status >= 300 && nonOkResponses.length < 40) {
+      nonOkResponses.push({
+        endpoint: meta.endpoint,
+        status,
+        resourceType,
+        contentType: response.headers()['content-type'] ?? null,
+      });
+    }
 
     if (meta.host.includes('sidgad') || meta.host.includes('fpcv')) {
       const isImportant =
@@ -171,6 +221,7 @@ async function main() {
   let pageTitle = null;
   let bodyPreview = null;
   let frameEndpoints = [];
+  let domScripts = [];
 
   try {
     const navResponse = await page.goto(TARGET_URL, {
@@ -192,6 +243,12 @@ async function main() {
     bodyPreview = await page
       .evaluate(() => (document.body?.innerText || '').replace(/\s+/g, ' ').trim().slice(0, 240))
       .catch(() => null);
+    domScripts = await page
+      .evaluate(() => Array.from(document.scripts).map((s) => s.src || '[inline]'))
+      .then((list) =>
+        [...new Set(list.map((s) => (s === '[inline]' ? s : sanitizeUrl(s).endpoint)))].slice(0, 40),
+      )
+      .catch(() => []);
     frameEndpoints = page.frames().map((f) => sanitizeUrl(f.url()).endpoint);
   } finally {
     await browser.close();
@@ -207,6 +264,15 @@ async function main() {
       calendarInfo?.borriolCount > 0,
   );
 
+  let directProbes = null;
+  if (!passed) {
+    directProbes = await Promise.all([
+      probeUrl(TARGET_URL, true),
+      probeUrl('https://www.server2.sidgad.es/new_portal/assets/js/player/sidgad-player-overlay.js'),
+      probeUrl('https://www.server2.sidgad.es/new_portal/assets/js/sidgad-core.js'),
+    ]);
+  }
+
   const report = {
     ok: passed,
     navigation: {
@@ -215,13 +281,16 @@ async function main() {
       title: pageTitle,
       bodyPreview,
       frameEndpoints,
+      domScripts,
     },
     observedHlEndpoints,
     relatedResponses,
     relatedStaticCount,
+    nonOkResponses,
     failedRequests,
     pageErrors,
     consoleErrors,
+    directProbes,
     leagues: leaguesInfo,
     calendar: calendarInfo,
   };
