@@ -13,151 +13,153 @@ function redactSecrets(str) {
     .replace(/([?&](?:jwt|st|se|token)=)([^&\s'"`]+)/gi, '$1[REDACTED]');
 }
 
-function summarizeJsonShape(json) {
-  if (!json || typeof json !== 'object' || Array.isArray(json)) {
-    return { type: Array.isArray(json) ? 'array' : typeof json };
-  }
-  const shape = {};
-  for (const [k, v] of Object.entries(json)) {
-    if (typeof v === 'boolean' || v === null) {
-      shape[k] = v;
-    } else if (typeof v === 'number') {
-      shape[k] = `number(len=${String(v).length})`;
-    } else if (typeof v === 'string') {
-      shape[k] = `string(len=${v.length})`;
-    } else if (Array.isArray(v)) {
-      shape[k] = `array(len=${v.length})`;
-    } else {
-      shape[k] = typeof v;
-    }
-  }
-  return shape;
-}
-
 export default async function handler() {
   const t0 = Date.now();
 
-  const [htmlRes, coreJsRes, tokenBareRes] = await Promise.all([
+  const [htmlRes, coreJsRes] = await Promise.all([
     fetch('https://www.hockeylinea.fpcv.es/?liga=570&equipo=762', {
       headers: BROWSER_HEADERS,
       signal: AbortSignal.timeout(6000),
-    }).then(async (r) => ({ status: r.status, ms: Date.now() - t0, text: await r.text() })),
+    }).then(async (r) => ({ status: r.status, text: await r.text() })),
     fetch('https://www.server2.sidgad.es/new_portal/assets/js/sidgad-core.js', {
       headers: BROWSER_HEADERS,
       signal: AbortSignal.timeout(6000),
-    }).then(async (r) => ({ status: r.status, ms: Date.now() - t0, text: await r.text() })),
-    fetch('https://server2.sidgad.es/sg_token.php', {
-      headers: BROWSER_HEADERS,
-      signal: AbortSignal.timeout(6000),
-    }).then(async (r) => ({ status: r.status, ms: Date.now() - t0, text: await r.text() })),
+    }).then(async (r) => ({ status: r.status, text: await r.text() })),
   ]);
 
-  // 1. Inspect inline config / scripts in portal HTML (secrets redacted)
-  const htmlSnippets = [];
-  const scriptMatches = [...htmlRes.text.matchAll(/<script[^>]*>([\s\S]*?)<\/script>/gi)];
-  for (const m of scriptMatches) {
-    const body = m[1].trim();
-    if (!body) continue;
-    if (/sidgad|sg_token|jwt|fed|api\.|initScorer|idc/i.test(body)) {
-      htmlSnippets.push(redactSecrets(body.replace(/\s+/g, ' ')).slice(0, 500));
-    }
-  }
-
-  // 2. Inspect sidgad-core.js around sg_token.php and api.sidgad.com
-  const coreSnippets = [];
-  for (const needle of ['sg_token.php', 'api.sidgad', 'jwt', 'sv=']) {
-    let idx = coreJsRes.text.indexOf(needle);
-    if (idx !== -1) {
-      const start = Math.max(0, idx - 220);
-      const end = Math.min(coreJsRes.text.length, idx + 450);
-      coreSnippets.push({
-        needle,
-        excerpt: redactSecrets(coreJsRes.text.slice(start, end).replace(/\s+/g, ' ')),
-      });
-    }
-  }
-
-  // 3. Inspect bare sg_token.php JSON keys/types only (no values)
-  let tokenBareShape = null;
-  try {
-    tokenBareShape = summarizeJsonShape(JSON.parse(tokenBareRes.text));
-  } catch {
-    tokenBareShape = { parseError: true, length: tokenBareRes.text.length };
-  }
-
-  // 4. Test if portal HTML contains a fed UUID/jwt and test sg_token.php?jwt=<uuid> + leagues + calendar?id=570
-  let e2eTest = null;
-  const uuidMatch = htmlRes.text.match(/["']([0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12})["']/i);
-  if (uuidMatch) {
-    const fedJwt = uuidMatch[1];
+  // 1. Inspect SIDGAD_API_CONFIG in HTML (values redacted)
+  const apiConfigMatch = htmlRes.text.match(/const\s+SIDGAD_API_CONFIG\s*=\s*(\{[\s\S]*?\});/);
+  let apiConfigInfo = null;
+  let fpcvJwt = null;
+  if (apiConfigMatch) {
+    apiConfigInfo = redactSecrets(apiConfigMatch[1]);
     try {
-      const tTokenStart = Date.now();
+      const parsedCfg = JSON.parse(apiConfigMatch[1]);
+      fpcvJwt = parsedCfg?.jwt || parsedCfg?.fpcv?.jwt || null;
+    } catch {
+      // fallback regex below
+    }
+  }
+  if (!fpcvJwt) {
+    const uuidMatch = htmlRes.text.match(/["']([0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12})["']/i);
+    fpcvJwt = uuidMatch ? uuidMatch[1] : null;
+  }
+
+  // 2. Inspect exact permission & URL signing block in sidgad-core.js
+  const permStart = coreJsRes.text.indexOf('SIDGAD_PERMISO_URL');
+  const permExcerpt =
+    permStart !== -1
+      ? redactSecrets(coreJsRes.text.slice(permStart, permStart + 1800).replace(/\s+/g, ' '))
+      : null;
+
+  // 3. Test token + seasons + leagues + calendar?id=570 + timing for all leagues
+  let e2eTest = null;
+  if (fpcvJwt) {
+    try {
+      const tTok = Date.now();
       const tokRes = await fetch(
-        `https://www.server2.sidgad.es/sg_token.php?jwt=${encodeURIComponent(fedJwt)}`,
-        {
+        `https://www.server2.sidgad.es/sg_token.php?jwt=${encodeURIComponent(fpcvJwt)}`,
+        { headers: BROWSER_HEADERS, signal: AbortSignal.timeout(5000) },
+      );
+      const tokJson = await tokRes.json();
+      const tokenMs = Date.now() - tTok;
+
+      // Test with t2 + sv=2 (and fallback to t if needed)
+      const stValue = tokJson.t2 || tokJson.t;
+      const seValue = tokJson.e;
+      const svValue = tokJson.t2 ? '2' : '1';
+
+      const qs = new URLSearchParams({
+        jwt: fpcvJwt,
+        st: String(stValue),
+        se: String(seValue),
+        sv: svValue,
+      });
+
+      const tApi = Date.now();
+      const [seasonsRes, leaguesRes, cal570Res] = await Promise.all([
+        fetch(`https://api.sidgad.com/fpcv/v1/hl/seasons/?${qs.toString()}`, {
           headers: BROWSER_HEADERS,
           signal: AbortSignal.timeout(5000),
-        },
-      );
-      const tokText = await tokRes.text();
-      const tokJson = JSON.parse(tokText);
-      const tokShape = summarizeJsonShape(tokJson);
+        }),
+        fetch(`https://api.sidgad.com/fpcv/v1/hl/leagues/?${qs.toString()}`, {
+          headers: BROWSER_HEADERS,
+          signal: AbortSignal.timeout(5000),
+        }),
+        fetch(`https://api.sidgad.com/fpcv/v1/hl/calendar/?id=570&${qs.toString()}`, {
+          headers: BROWSER_HEADERS,
+          signal: AbortSignal.timeout(5000),
+        }),
+      ]);
 
-      if (tokJson?.st && tokJson?.se) {
-        const qs = new URLSearchParams({
-          jwt: fedJwt,
-          st: String(tokJson.st),
-          se: String(tokJson.se),
-          sv: '2',
-        });
+      const seasonsJson = await seasonsRes.json().catch(() => null);
+      const leaguesJson = await leaguesRes.json().catch(() => null);
+      const cal570Json = await cal570Res.json().catch(() => null);
+      const initialApiMs = Date.now() - tApi;
 
-        const [leaguesRes, calRes] = await Promise.all([
-          fetch(`https://api.sidgad.com/fpcv/v1/hl/leagues/?${qs.toString()}`, {
-            headers: BROWSER_HEADERS,
-            signal: AbortSignal.timeout(5000),
+      const idcs = Array.isArray(leaguesJson?.idcs) ? leaguesJson.idcs : [];
+      const games570 = Array.isArray(cal570Json?.games) ? cal570Json.games : [];
+
+      // Measure bulk calendar fetch across all idcs in batches of 20 (with budget check)
+      const tBulk = Date.now();
+      let bulkFetched = 0;
+      let bulkOk = 0;
+      let totalGamesAcrossAll = 0;
+      const BATCH_SIZE = 20;
+      for (let i = 0; i < idcs.length; i += BATCH_SIZE) {
+        if (Date.now() - t0 > 7500) break; // keep safely inside Netlify 10s limit
+        const batch = idcs.slice(i, i + BATCH_SIZE);
+        const resList = await Promise.allSettled(
+          batch.map(async (item) => {
+            const r = await fetch(
+              `https://api.sidgad.com/fpcv/v1/hl/calendar/?id=${encodeURIComponent(item.idc)}&${qs.toString()}`,
+              { headers: BROWSER_HEADERS, signal: AbortSignal.timeout(4000) },
+            );
+            if (!r.ok) return null;
+            const j = await r.json();
+            return Array.isArray(j?.games) ? j.games.length : 0;
           }),
-          fetch(`https://api.sidgad.com/fpcv/v1/hl/calendar/?id=570&${qs.toString()}`, {
-            headers: BROWSER_HEADERS,
-            signal: AbortSignal.timeout(5000),
-          }),
-        ]);
-
-        const leaguesJson = await leaguesRes.json().catch(() => null);
-        const calJson = await calRes.json().catch(() => null);
-
-        e2eTest = {
-          tokenStatus: tokRes.status,
-          tokenMs: Date.now() - tTokenStart,
-          tokenShape: tokShape,
-          leaguesStatus: leaguesRes.status,
-          leaguesCount: Array.isArray(leaguesJson?.idcs) ? leaguesJson.idcs.length : null,
-          cal570Status: calRes.status,
-          cal570GamesCount: Array.isArray(calJson?.games) ? calJson.games.length : null,
-          totalElapsedMs: Date.now() - t0,
-        };
-      } else {
-        e2eTest = {
-          tokenStatus: tokRes.status,
-          tokenShape: tokShape,
-          missingStOrSe: true,
-        };
+        );
+        for (const r of resList) {
+          bulkFetched += 1;
+          if (r.status === 'fulfilled' && r.value !== null) {
+            bulkOk += 1;
+            totalGamesAcrossAll += r.value;
+          }
+        }
       }
+
+      e2eTest = {
+        usedT2: Boolean(tokJson.t2),
+        tokenStatus: tokRes.status,
+        tokenMs,
+        initialApiMs,
+        seasonsStatus: seasonsRes.status,
+        seasonsSample: seasonsJson,
+        leaguesStatus: leaguesRes.status,
+        leaguesCount: idcs.length,
+        leagueSampleKeys: idcs[0] ? Object.keys(idcs[0]) : [],
+        cal570Status: cal570Res.status,
+        cal570GamesCount: games570.length,
+        cal570SampleKeys: games570[0] ? Object.keys(games570[0]) : [],
+        bulkTest: {
+          attemptedLeagues: bulkFetched,
+          succeededLeagues: bulkOk,
+          totalGamesFound: totalGamesAcrossAll,
+          bulkMs: Date.now() - tBulk,
+        },
+        totalElapsedMs: Date.now() - t0,
+      };
     } catch (err) {
       e2eTest = { error: redactSecrets(err instanceof Error ? err.message : String(err)) };
     }
-  } else {
-    e2eTest = { uuidInHtmlFound: false };
   }
 
   return new Response(
     JSON.stringify(
       {
-        htmlStatus: htmlRes.status,
-        coreJsStatus: coreJsRes.status,
-        tokenBareStatus: tokenBareRes.status,
-        tokenBareShape,
-        htmlSnippets: htmlSnippets.slice(0, 6),
-        coreSnippets,
+        apiConfigInfo,
+        permExcerpt,
         e2eTest,
       },
       null,
