@@ -1,6 +1,6 @@
 import React, { useEffect } from 'react';
 import { Calendar, Clock, ExternalLink, MapPin, X } from 'lucide-react';
-import { formatResultado, formatSpanishDayHeader } from '../services/search';
+import { formatResultado, formatSpanishDayHeader, getVenueMapsUrl } from '../services/search';
 import type { PartidoEnriquecido } from '../types/sports';
 import { TeamShield } from './TeamShield';
 
@@ -22,6 +22,7 @@ export const MatchDetailModal: React.FC<MatchDetailModalProps> = ({ partido, onC
   if (!partido) return null;
 
   const resultadoTxt = formatResultado(partido.resultado);
+  const mapsUrl = getVenueMapsUrl(partido);
   const showEstado =
     partido.estado &&
     partido.estado.toLowerCase() !== 'pendiente' &&
@@ -127,7 +128,7 @@ export const MatchDetailModal: React.FC<MatchDetailModalProps> = ({ partido, onC
             </dd>
           </div>
 
-          {(partido.sede || partido.venueDireccion || (partido.venueLat !== null && partido.venueLng !== null)) && (
+          {(partido.sede || partido.venueDireccion || mapsUrl) && (
             <div className="flex items-start gap-3 py-3">
               <MapPin className="mt-0.5 h-4 w-4 shrink-0 text-slate-400" aria-hidden="true" />
               <dt className="sr-only">Instalación</dt>
@@ -142,10 +143,10 @@ export const MatchDetailModal: React.FC<MatchDetailModalProps> = ({ partido, onC
                     {partido.venueDireccion}
                   </p>
                 )}
-                {partido.venueLat !== null && partido.venueLng !== null && (
+                {mapsUrl && (
                   <div className="mt-1.5 flex flex-wrap items-center gap-3 text-xs">
                     <a
-                      href={`https://maps.google.com/?q=${partido.venueLat},${partido.venueLng}`}
+                      href={mapsUrl}
                       target="_blank"
                       rel="noopener noreferrer"
                       className="inline-flex items-center gap-1 font-semibold text-red-600 hover:text-red-700"
@@ -153,9 +154,11 @@ export const MatchDetailModal: React.FC<MatchDetailModalProps> = ({ partido, onC
                       <span>Abrir en Google Maps</span>
                       <ExternalLink className="h-3.5 w-3.5" aria-hidden="true" />
                     </a>
-                    <span className="text-slate-400 tabular-nums">
-                      {partido.venueLat.toFixed(5)}, {partido.venueLng.toFixed(5)}
-                    </span>
+                    {partido.venueLat !== null && partido.venueLng !== null && (
+                      <span className="text-slate-400 tabular-nums">
+                        {partido.venueLat.toFixed(5)}, {partido.venueLng.toFixed(5)}
+                      </span>
+                    )}
                   </div>
                 )}
               </dd>

@@ -13,6 +13,7 @@ import {
 import {
   formatResultado,
   formatRouteAsPlainText,
+  getStopMapsUrl,
   type RouteMonthGroup,
 } from '../services/search';
 import type { FiltrosEstado, PartidoEnriquecido } from '../types/sports';
@@ -170,6 +171,7 @@ export const SeasonRoute: React.FC<SeasonRouteProps> = ({
               {month.stops.map((stop) => {
                 const isExpanded = Boolean(expandedStops[stop.key]);
                 const playedCount = stop.partidos.filter((p) => p.tieneResultado).length;
+                const stopMapsUrl = getStopMapsUrl(stop);
 
                 return (
                   <div key={stop.key} className="relative">
@@ -312,14 +314,14 @@ export const SeasonRoute: React.FC<SeasonRouteProps> = ({
                       {/* Lista de partidos de esta parada */}
                       {isExpanded && (
                         <div className="border-t border-slate-100 bg-slate-50/50">
-                          {stop.latitud !== null && stop.longitud !== null && (
+                          {stopMapsUrl && (
                             <div className="flex items-center justify-between gap-2 border-b border-slate-100 px-4 py-2 text-xs">
                               <span className="inline-flex min-w-0 items-center gap-1.5 text-slate-600">
                                 <MapPin className="h-3.5 w-3.5 shrink-0 text-slate-400" aria-hidden="true" />
                                 <span className="truncate">{stop.sede || 'Pabellón'}</span>
                               </span>
                               <a
-                                href={`https://maps.google.com/?q=${stop.latitud},${stop.longitud}`}
+                                href={stopMapsUrl}
                                 target="_blank"
                                 rel="noopener noreferrer"
                                 className="inline-flex shrink-0 items-center gap-1 font-semibold text-red-600 hover:text-red-700"

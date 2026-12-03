@@ -3,7 +3,7 @@
   "actualizado": "2026-12-01T16:40:00+01:00",
   "maestros": {
     "ruta": "maestros.json",
-    "version": 3
+    "version": 4
   },
   "temporadaActual": "2026-2027",
   "temporadas": [

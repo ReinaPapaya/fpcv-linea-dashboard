@@ -1,5 +1,5 @@
 {
-  "version": 3,
+  "version": 4,
   "equipos": [
     {
       "id": "dinos_borriol",
@@ -368,11 +368,11 @@
       "descripcion": "",
       "provincia": "Albacete",
       "localidad": "Albacete",
-      "cp": "02001",
-      "direccion": "",
-      "instalacion": "",
-      "latitud": null,
-      "longitud": null,
+      "cp": "02006",
+      "direccion": "Calle Jorge Juan, s/n, 02006 Albacete",
+      "instalacion": "Polideportivo Jorge Juan",
+      "latitud": 38.989514,
+      "longitud": -1.844746,
       "activo": false,
       "name_short": "ALBA",
       "clubId": "125",
@@ -704,10 +704,10 @@
       "provincia": "Alicante",
       "localidad": "San Vicente del Raspeig",
       "cp": "03690",
-      "direccion": "",
-      "instalacion": "",
-      "latitud": null,
-      "longitud": null,
+      "direccion": "Calle Dénia, 2-4, 03690 San Vicente del Raspeig, Alicante",
+      "instalacion": "Ciudad Deportiva San Vicente",
+      "latitud": 38.40373,
+      "longitud": -0.52292,
       "activo": false,
       "name_short": "SANV",
       "clubId": "92",
@@ -826,7 +826,7 @@
       "localidad": "Mislata",
       "cp": "46920",
       "direccion": "Cam. Molino del Sol, s/n, 46920 Mislata, Valencia",
-      "instalacion": "Pabellón Polideportivo",
+      "instalacion": "Pabellón Polideportivo La Canaleta",
       "latitud": 39.479217025023,
       "longitud": -0.41451845248968,
       "activo": true,
@@ -1933,7 +1933,7 @@
       "localidad": "Mislata",
       "cp": "46920",
       "direccion": "Cam. Molino del Sol, s/n, 46920 Mislata, Valencia",
-      "instalacion": "Pabellón Polideportivo",
+      "instalacion": "Pabellón Polideportivo La Canaleta",
       "latitud": 39.479217025023,
       "longitud": -0.41451845248968,
       "activo": false,
@@ -2341,10 +2341,10 @@
       "provincia": "Murcia",
       "localidad": "Molina de Segura",
       "cp": "30500",
-      "direccion": "",
-      "instalacion": "",
-      "latitud": null,
-      "longitud": null,
+      "direccion": "Calle Olmo, 44, 30500 Ribera de Molina, Molina de Segura, Murcia",
+      "instalacion": "Pabellón Darío Gil Campoy",
+      "latitud": 38.025,
+      "longitud": -1.2091,
       "activo": false,
       "name_short": "PANT",
       "clubId": "404",
@@ -2546,10 +2546,10 @@
       "provincia": "Alicante",
       "localidad": "San Vicente del Raspeig",
       "cp": "03690",
-      "direccion": "",
-      "instalacion": "",
-      "latitud": null,
-      "longitud": null,
+      "direccion": "Calle Dénia, 2-4, 03690 San Vicente del Raspeig, Alicante",
+      "instalacion": "Ciudad Deportiva San Vicente",
+      "latitud": 38.40373,
+      "longitud": -0.52292,
       "activo": false,
       "name_short": "SANV",
       "clubId": "92",
@@ -3722,11 +3722,11 @@
       "descripcion": "",
       "provincia": "Murcia",
       "localidad": "Cartagena",
-      "cp": "30201",
-      "direccion": "",
-      "instalacion": "",
-      "latitud": null,
-      "longitud": null,
+      "cp": "30392",
+      "direccion": "Avenida de Luxemburgo, s/n, 30392 Cartagena, Murcia",
+      "instalacion": "Pabellón Municipal Cabezo Beaza",
+      "latitud": 37.61783,
+      "longitud": -0.95647,
       "activo": false,
       "name_short": "TIBU",
       "clubId": "124",
@@ -4365,6 +4365,439 @@
             "TRES CANTOS PC",
             "TRES CANTOS",
             "KAMIKAZES TRES CANTOS"
+          ]
+        }
+      }
+    },
+    {
+      "id": "cplv_valladolid",
+      "nombre": "CPLV Valladolid",
+      "club": "CPLV Valladolid",
+      "escudo": "",
+      "provincia": "Valladolid",
+      "localidad": "Valladolid",
+      "cp": "47013",
+      "direccion": "Calle General Shelly, 32, 47013 Valladolid",
+      "instalacion": "Polideportivo Canterac",
+      "latitud": 41.633675,
+      "longitud": -4.718951,
+      "activo": false,
+      "name_short": "CPLV",
+      "fuentes": {
+        "rfep": {
+          "aliases": [
+            "CPLV",
+            "CPLV VALLADOLID",
+            "CAJA RURAL CPLV",
+            "MUNIA PANTERAS",
+            "PANTERAS CPLV"
+          ]
+        }
+      }
+    },
+    {
+      "id": "metropolitano_bilbao",
+      "nombre": "Metropolitano HC",
+      "club": "Metropolitano HC",
+      "escudo": "",
+      "provincia": "Bizkaia",
+      "localidad": "Bilbao",
+      "cp": "48013",
+      "direccion": "Calle Hermógenes Rojo, 1, 48013 Bilbao, Bizkaia",
+      "instalacion": "Polideportivo de Zorroza",
+      "latitud": 43.27772,
+      "longitud": -2.97374,
+      "activo": false,
+      "name_short": "MET",
+      "fuentes": {
+        "rfep": {
+          "aliases": [
+            "METROPOLITANO",
+            "METROPOLITANO HC",
+            "METROPOLITANO BILBAO"
+          ]
+        }
+      }
+    },
+    {
+      "id": "chc_las_rozas",
+      "nombre": "CHC Las Rozas",
+      "club": "CHC Las Rozas",
+      "escudo": "",
+      "provincia": "Madrid",
+      "localidad": "Las Rozas de Madrid",
+      "cp": "28231",
+      "direccion": "Calle Comunidad de Aragón, s/n, 28231 Las Rozas de Madrid, Madrid",
+      "instalacion": "Centro de Patinaje Las Rozas (El Abajón)",
+      "latitud": 40.4925,
+      "longitud": -3.8728,
+      "activo": false,
+      "name_short": "ROZ",
+      "fuentes": {
+        "rfep": {
+          "aliases": [
+            "CHC LAS ROZAS",
+            "LAS ROZAS",
+            "CANIBALES LAS ROZAS"
+          ]
+        }
+      }
+    },
+    {
+      "id": "molina_sport_gran_canaria",
+      "nombre": "CH Molina Sport",
+      "club": "CH Molina Sport",
+      "escudo": "",
+      "provincia": "Las Palmas",
+      "localidad": "Las Palmas de Gran Canaria",
+      "cp": "35006",
+      "direccion": "Calle Doctor Jiménez Neyra, 41, 35006 Las Palmas de Gran Canaria",
+      "instalacion": "Pabellón Carlos García San Román",
+      "latitud": 28.11009,
+      "longitud": -15.42888,
+      "activo": false,
+      "name_short": "MOL",
+      "fuentes": {
+        "rfep": {
+          "aliases": [
+            "MOLINA SPORT",
+            "CH MOLINA SPORT",
+            "MOLINA SPORT ACEGC"
+          ]
+        }
+      }
+    },
+    {
+      "id": "tenerife_guanches",
+      "nombre": "Tenerife Guanches",
+      "club": "Tenerife Guanches",
+      "escudo": "",
+      "provincia": "Santa Cruz de Tenerife",
+      "localidad": "Arona",
+      "cp": "38631",
+      "direccion": "Avenida Príncipe Felipe, 20, 38631 Las Galletas, Arona, Tenerife",
+      "instalacion": "Pabellón Municipal de Las Galletas",
+      "latitud": 28.0136,
+      "longitud": -16.6704,
+      "activo": false,
+      "name_short": "GUA",
+      "fuentes": {
+        "rfep": {
+          "aliases": [
+            "TENERIFE GUANCHES",
+            "ARONA TENERIFE GUANCHES",
+            "GUANCHES"
+          ]
+        }
+      }
+    },
+    {
+      "id": "espanya_hc_palma",
+      "nombre": "Espanya HC",
+      "club": "Espanya HC",
+      "escudo": "",
+      "provincia": "Illes Balears",
+      "localidad": "Palma",
+      "cp": "07010",
+      "direccion": "Carrer de l'Uruguai, s/n, 07010 Palma, Illes Balears",
+      "instalacion": "Velòdrom Illes Balears",
+      "latitud": 39.588128,
+      "longitud": 2.643069,
+      "activo": false,
+      "name_short": "ESP",
+      "fuentes": {
+        "rfep": {
+          "aliases": [
+            "ESPANYA HC",
+            "ESPANYA HOCKEY CLUB",
+            "HC ESPANYA"
+          ]
+        }
+      }
+    },
+    {
+      "id": "barcelona_tsunamis",
+      "nombre": "Barcelona Tsunamis",
+      "club": "Barcelona Tsunamis",
+      "escudo": "",
+      "provincia": "Barcelona",
+      "localidad": "Barcelona",
+      "cp": "08018",
+      "direccion": "Carrer d'Andrade, 40, 08018 Barcelona",
+      "instalacion": "Pista El Clot de la Mel",
+      "latitud": 41.41197,
+      "longitud": 2.1947,
+      "activo": false,
+      "name_short": "TSU",
+      "fuentes": {
+        "rfep": {
+          "aliases": [
+            "BARCELONA TSUNAMIS",
+            "CE BARCELONA TSUNAMIS",
+            "TSUNAMIS"
+          ]
+        }
+      }
+    },
+    {
+      "id": "ahl_tucans",
+      "nombre": "AHL Tucans",
+      "club": "AHL Tucans",
+      "escudo": "",
+      "provincia": "Barcelona",
+      "localidad": "Sant Adrià de Besòs",
+      "cp": "08020",
+      "direccion": "Carrer d'Extremadura, s/n, 08020 Barcelona / Sant Adrià de Besòs",
+      "instalacion": "Pavelló Tucans",
+      "latitud": 41.4283,
+      "longitud": 2.2135,
+      "activo": false,
+      "name_short": "TUC",
+      "fuentes": {
+        "rfep": {
+          "aliases": [
+            "TUCANS",
+            "AHL TUCANS",
+            "TUCANS ASME"
+          ]
+        }
+      }
+    },
+    {
+      "id": "chl_meigas_lugo",
+      "nombre": "CHL Meigas Lugo",
+      "club": "CHL Meigas Lugo",
+      "escudo": "",
+      "provincia": "Lugo",
+      "localidad": "Lugo",
+      "cp": "27003",
+      "direccion": "Rúa Gallego Tato, s/n, 27003 Lugo",
+      "instalacion": "Polideportivo Municipal Daniel Cordido",
+      "latitud": 43.02506,
+      "longitud": -7.57058,
+      "activo": false,
+      "name_short": "MEI",
+      "fuentes": {
+        "rfep": {
+          "aliases": [
+            "CHL MEIGAS",
+            "MEIGAS LUGO",
+            "MEIGAS"
+          ]
+        }
+      }
+    },
+    {
+      "id": "erizos_rudos_aranda",
+      "nombre": "Erizos Rudos Aranda",
+      "club": "Erizos Rudos Aranda",
+      "escudo": "",
+      "provincia": "Burgos",
+      "localidad": "Aranda de Duero",
+      "cp": "09400",
+      "direccion": "Calle Vendimia, s/n, 09400 Aranda de Duero, Burgos",
+      "instalacion": "Pabellón Prado Sport",
+      "latitud": 41.65357,
+      "longitud": -3.702077,
+      "activo": false,
+      "name_short": "ERI",
+      "fuentes": {
+        "rfep": {
+          "aliases": [
+            "ERIZOS RUDOS",
+            "CHL ARANDA DE DUERO",
+            "CHL ARANDA",
+            "ERIZOS RUDOS ARANDA"
+          ]
+        }
+      }
+    },
+    {
+      "id": "cpl_madrid_fenix",
+      "nombre": "CPL Madrid Fénix",
+      "club": "CPL Madrid Fénix",
+      "escudo": "",
+      "provincia": "Madrid",
+      "localidad": "Madrid",
+      "cp": "28054",
+      "direccion": "Calle Catorce Olivas, 1, 28054 Madrid",
+      "instalacion": "CDM Francisco Fernández Ochoa",
+      "latitud": 40.36562,
+      "longitud": -3.7533,
+      "activo": false,
+      "name_short": "FEN",
+      "fuentes": {
+        "rfep": {
+          "aliases": [
+            "CPL MADRID",
+            "FENIX MADRID",
+            "CPL MADRID FENIX"
+          ]
+        }
+      }
+    },
+    {
+      "id": "cp_alcobendas_hl",
+      "nombre": "CP Alcobendas",
+      "club": "CP Alcobendas",
+      "escudo": "",
+      "provincia": "Madrid",
+      "localidad": "Alcobendas",
+      "cp": "28108",
+      "direccion": "Av. de la Transición Española, s/n, 28108 Alcobendas, Madrid",
+      "instalacion": "Polideportivo Municipal José Caballero",
+      "latitud": 40.53691,
+      "longitud": -3.61959,
+      "activo": false,
+      "name_short": "ALC",
+      "fuentes": {
+        "rfep": {
+          "aliases": [
+            "CP ALCOBENDAS",
+            "ALCOBENDAS",
+            "MADRIDPATINA ALCOBENDAS"
+          ]
+        }
+      }
+    },
+    {
+      "id": "igualada_hl",
+      "nombre": "Igualada Hoquei Línia",
+      "club": "Igualada Hoquei Línia",
+      "escudo": "",
+      "provincia": "Barcelona",
+      "localidad": "Igualada",
+      "cp": "08700",
+      "direccion": "Carrer de Carles Riba, s/n, 08700 Igualada, Barcelona",
+      "instalacion": "Complex Esportiu Les Comes",
+      "latitud": 41.59567,
+      "longitud": 1.62243,
+      "activo": false,
+      "name_short": "IGU",
+      "fuentes": {
+        "rfep": {
+          "aliases": [
+            "IGUALADA HL",
+            "IGUALADA",
+            "CLUB IGUALADA HOQUEI LINIA"
+          ]
+        }
+      }
+    },
+    {
+      "id": "ce_gadex_sabadell",
+      "nombre": "CE Gadex Sabadell",
+      "club": "CE Gadex Sabadell",
+      "escudo": "",
+      "provincia": "Barcelona",
+      "localidad": "Sabadell",
+      "cp": "08203",
+      "direccion": "Carrer de Sol i Padrís, 59, 08203 Sabadell, Barcelona",
+      "instalacion": "Pavelló Municipal Sol i Padrís",
+      "latitud": 41.53792,
+      "longitud": 2.11741,
+      "activo": false,
+      "name_short": "GAD",
+      "fuentes": {
+        "rfep": {
+          "aliases": [
+            "GADEX",
+            "CE GADEX",
+            "SABADELL"
+          ]
+        }
+      }
+    },
+    {
+      "id": "chl_jujol",
+      "nombre": "CHL Jujol",
+      "club": "CHL Jujol",
+      "escudo": "",
+      "provincia": "Barcelona",
+      "localidad": "Sant Joan Despí",
+      "cp": "08970",
+      "direccion": "Carrer Camí del Mig, 37, 08970 Sant Joan Despí, Barcelona",
+      "instalacion": "Poliesportiu Municipal del Mig",
+      "latitud": 41.36756,
+      "longitud": 2.05542,
+      "activo": false,
+      "name_short": "JUJ",
+      "fuentes": {
+        "rfep": {
+          "aliases": [
+            "CHL JUJOL",
+            "JUJOL",
+            "JUJOL JOKERS"
+          ]
+        }
+      }
+    },
+    {
+      "id": "morcegos_ourense",
+      "nombre": "Morcegos HL Ourense",
+      "club": "Morcegos HL Ourense",
+      "escudo": "",
+      "provincia": "Ourense",
+      "localidad": "Ourense",
+      "cp": "32002",
+      "direccion": "Barriada de A Carballeira, 32002 Ourense",
+      "instalacion": "Pabellón Polideportivo A Carballeira",
+      "latitud": 42.3456,
+      "longitud": -7.8712,
+      "activo": false,
+      "name_short": "MOR",
+      "fuentes": {
+        "rfep": {
+          "aliases": [
+            "MORCEGOS",
+            "MORCEGOS HL",
+            "MORCEGOS OURENSE"
+          ]
+        }
+      }
+    },
+    {
+      "id": "a_guarda_hl",
+      "nombre": "A Guarda HL",
+      "club": "A Guarda HL",
+      "escudo": "",
+      "provincia": "Pontevedra",
+      "localidad": "A Guarda",
+      "cp": "36788",
+      "direccion": "Estr. Circunvalación, 217, Camposancos, 36788 A Guarda, Pontevedra",
+      "instalacion": "Pista Camposancos A Guarda",
+      "latitud": 41.9042,
+      "longitud": -8.8725,
+      "activo": false,
+      "name_short": "GUA",
+      "fuentes": {
+        "rfep": {
+          "aliases": [
+            "A GUARDA HL",
+            "A GUARDA HOCKEY LINA"
+          ]
+        }
+      }
+    },
+    {
+      "id": "cp_alcorcon_hl",
+      "nombre": "CP Alcorcón HL",
+      "club": "CP Alcorcón HL",
+      "escudo": "",
+      "provincia": "Madrid",
+      "localidad": "Alcorcón",
+      "cp": "28922",
+      "direccion": "Av. de Pablo Iglesias, s/n, 28922 Alcorcón, Madrid",
+      "instalacion": "Polideportivo Prado Santo Domingo",
+      "latitud": 40.3478,
+      "longitud": -3.8291,
+      "activo": false,
+      "name_short": "COR",
+      "fuentes": {
+        "rfep": {
+          "aliases": [
+            "CP ALCORCON",
+            "ALCORCON HL"
           ]
         }
       }

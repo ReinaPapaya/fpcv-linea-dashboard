@@ -7,7 +7,7 @@ import type {
   TemporadaData,
   VistaTab,
 } from '../types/sports';
-import { MaestroCatalog, normalizeText, type VenueCandidate } from './teams';
+import { extractVenueTokens, MaestroCatalog, normalizeText, type VenueCandidate } from './teams';
 
 export function formatLocalDateISO(date: Date): string {
   const y = date.getFullYear();
@@ -61,12 +61,21 @@ export function formatLigaDisplayName(nombre: string): string {
   return cleaned || nombre.trim();
 }
 
-function venueMatchesTeam(normSede: string, team: EquipoResuelto): boolean {
-  if (!normSede) return true;
-  const checks = [team.instalacion, team.localidad, team.club, team.nombre]
-    .map((s) => normalizeText(s))
-    .filter((s) => s.length >= 4);
-  return checks.some((token) => normSede.includes(token) || token.includes(normSede));
+function scoreVenueMatch(
+  sedeTokens: string[],
+  candidateTokens: string[],
+  instalacionTokens: string[],
+): number {
+  if (sedeTokens.length === 0 || candidateTokens.length === 0) return 0;
+  let score = 0;
+  for (const st of sedeTokens) {
+    if (instalacionTokens.some((it) => it === st || (st.length >= 5 && it.includes(st)))) {
+      score += 2;
+    } else if (candidateTokens.some((ct) => ct === st || (st.length >= 5 && ct.includes(st)))) {
+      score += 1;
+    }
+  }
+  return score;
 }
 
 function resolveVenueDetails(
@@ -74,36 +83,67 @@ function resolveVenueDetails(
   local: EquipoResuelto,
   venues: VenueCandidate[],
 ): { sede: string; venueLat: number | null; venueLng: number | null; venueDireccion: string } {
-  const cleanRawSede = typeof rawSede === 'string' && rawSede.trim() && rawSede.trim() !== '--' ? rawSede.trim() : '';
+  const cleanRawSede =
+    typeof rawSede === 'string' && rawSede.trim() && rawSede.trim() !== '--' && rawSede.trim() !== '_'
+      ? rawSede.trim()
+      : '';
+  const localDireccion = [local.direccion, local.localidad, local.provincia].filter(Boolean).join(' · ');
 
   if (!cleanRawSede) {
     return {
       sede: local.instalacion || '',
       venueLat: local.latitud,
       venueLng: local.longitud,
-      venueDireccion: [local.direccion, local.localidad, local.provincia].filter(Boolean).join(' · '),
+      venueDireccion: localDireccion,
     };
   }
 
-  const normSede = normalizeText(cleanRawSede);
-  if (local.latitud !== null && local.longitud !== null && venueMatchesTeam(normSede, local)) {
+  const sedeTokens = extractVenueTokens(cleanRawSede);
+
+  // Si SIDGAD solo envía texto genérico ("Pabellón Municipal", "Pista 1"), pertenece a la sede local
+  if (sedeTokens.length === 0 && local.latitud !== null && local.longitud !== null) {
     return {
       sede: cleanRawSede,
       venueLat: local.latitud,
       venueLng: local.longitud,
-      venueDireccion: [local.direccion, local.localidad, local.provincia].filter(Boolean).join(' · '),
+      venueDireccion: localDireccion,
     };
   }
 
-  const matchedVenue = venues.find((v) =>
-    v.tokens.some((tok) => normSede.includes(tok) || (tok.length >= 6 && tok.includes(normSede))),
+  const localInstTokens = extractVenueTokens(local.instalacion);
+  const localAllTokens = extractVenueTokens(
+    [local.instalacion, local.localidad, local.club, local.nombre, local.direccion].join(' '),
   );
-  if (matchedVenue) {
+  const localScore =
+    local.latitud !== null && local.longitud !== null
+      ? scoreVenueMatch(sedeTokens, localAllTokens, localInstTokens)
+      : 0;
+
+  let bestVenue: VenueCandidate | null = null;
+  let bestVenueScore = 0;
+  for (const v of venues) {
+    const sc = scoreVenueMatch(sedeTokens, v.tokens, v.instalacionTokens);
+    if (sc > bestVenueScore) {
+      bestVenueScore = sc;
+      bestVenue = v;
+    }
+  }
+
+  if (local.latitud !== null && local.longitud !== null && localScore > 0 && localScore >= bestVenueScore) {
     return {
       sede: cleanRawSede,
-      venueLat: matchedVenue.latitud,
-      venueLng: matchedVenue.longitud,
-      venueDireccion: matchedVenue.direccion,
+      venueLat: local.latitud,
+      venueLng: local.longitud,
+      venueDireccion: localDireccion,
+    };
+  }
+
+  if (bestVenue && bestVenueScore > 0) {
+    return {
+      sede: cleanRawSede,
+      venueLat: bestVenue.latitud,
+      venueLng: bestVenue.longitud,
+      venueDireccion: bestVenue.direccion,
     };
   }
 
@@ -113,6 +153,17 @@ function resolveVenueDetails(
     venueLng: null,
     venueDireccion: '',
   };
+}
+
+export function getVenueMapsUrl(partido: PartidoEnriquecido): string | null {
+  if (partido.venueLat !== null && partido.venueLng !== null) {
+    return `https://maps.google.com/?q=${partido.venueLat},${partido.venueLng}`;
+  }
+  const queryParts = [partido.sede, partido.venueDireccion || partido.local.localidad]
+    .map((v) => (v || '').trim())
+    .filter(Boolean);
+  if (queryParts.length === 0) return null;
+  return `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(queryParts.join(', '))}`;
 }
 
 export function enrichMatches(temporada: TemporadaData | null, catalog: MaestroCatalog): PartidoEnriquecido[] {
@@ -360,13 +411,14 @@ export function formatAgendaAsPlainText(groups: AgendaGroup[]): string {
       lines.push(`${hora} — ${p.ligaNombre.toUpperCase()}: ${vsPart}.`);
 
       const hasCoords = p.venueLat !== null && p.venueLng !== null;
-      if (p.sede || hasCoords) {
+      const mapsUrl = getVenueMapsUrl(p);
+      if (p.sede || mapsUrl) {
         const parts: string[] = [];
         if (p.sede) parts.push(`Pabellón: ${p.sede}`);
         if (hasCoords && p.venueLat !== null && p.venueLng !== null) {
           parts.push(`Coords: ${p.venueLat.toFixed(6)}, ${p.venueLng.toFixed(6)}`);
-          parts.push(`https://maps.google.com/?q=${p.venueLat},${p.venueLng}`);
         }
+        if (mapsUrl) parts.push(mapsUrl);
         lines.push(`  ${parts.join(' · ')}`);
       }
     }
@@ -616,6 +668,18 @@ export function buildSeasonRoute(
   return [...monthsMap.values()];
 }
 
+export function getStopMapsUrl(stop: RouteStop): string | null {
+  if (stop.latitud !== null && stop.longitud !== null) {
+    return `https://maps.google.com/?q=${stop.latitud},${stop.longitud}`;
+  }
+  const firstWithMaps = stop.partidos.map((p) => getVenueMapsUrl(p)).find(Boolean);
+  if (firstWithMaps) return firstWithMaps;
+  if (stop.sede) {
+    return `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(stop.sede)}`;
+  }
+  return null;
+}
+
 export function formatRouteAsPlainText(months: RouteMonthGroup[], clubLabel?: string): string {
   const lines: string[] = [];
   if (clubLabel) {
@@ -634,10 +698,8 @@ export function formatRouteAsPlainText(months: RouteMonthGroup[], clubLabel?: st
             ? 'Fuera vs '
             : '';
       const venuePart = stop.sede ? ` (${stop.sede})` : '';
-      const coordsPart =
-        stop.latitud !== null && stop.longitud !== null
-          ? ` · https://maps.google.com/?q=${stop.latitud},${stop.longitud}`
-          : '';
+      const mapsUrl = getStopMapsUrl(stop);
+      const coordsPart = mapsUrl ? ` · ${mapsUrl}` : '';
       lines.push(
         `- ${stop.dateRangeText} · ${tag}${side}${stop.title} [${stop.partidos.length} ${
           stop.partidos.length === 1 ? 'partido' : 'partidos'

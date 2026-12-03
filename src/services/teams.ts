@@ -16,6 +16,74 @@ export function normalizeText(value: string | null | undefined): string {
     .trim();
 }
 
+const GENERIC_VENUE_WORDS = new Set([
+  'pabellon',
+  'pavello',
+  'polideportivo',
+  'poliesportiu',
+  'complejo',
+  'complex',
+  'instalaciones',
+  'instalacions',
+  'deportivas',
+  'esportives',
+  'deportivo',
+  'esportiu',
+  'municipal',
+  'municipales',
+  'pista',
+  'pistas',
+  'camp',
+  'campo',
+  'hoquei',
+  'hockey',
+  'patines',
+  'patinaje',
+  'patinatge',
+  'linea',
+  'linia',
+  'club',
+  'ciudad',
+  'ciutat',
+  'central',
+  'cubierta',
+  'cubierto',
+  'centro',
+  'centre',
+  'del',
+  'las',
+  'los',
+  'plana',
+  'mar',
+  'santa',
+  'maria',
+]);
+
+const VENUE_SYNONYMS: Record<string, string> = {
+  castello: 'castellon',
+  elx: 'elche',
+  orpesa: 'oropesa',
+  sagunt: 'sagunto',
+  zorrotza: 'zorroza',
+  vilareal: 'vilareal',
+};
+
+export function extractVenueTokens(value: string | null | undefined): string[] {
+  if (!value) return [];
+  const norm = normalizeText(value)
+    .replace(/vila-real/g, 'vilareal')
+    .replace(/['’\-/,.;:()]+/g, ' ');
+
+  const tokens: string[] = [];
+  for (const rawWord of norm.split(/\s+/)) {
+    const mapped = VENUE_SYNONYMS[rawWord] ?? rawWord;
+    if (mapped.length < 3 || /^\d+$/.test(mapped)) continue;
+    if (GENERIC_VENUE_WORDS.has(mapped)) continue;
+    tokens.push(mapped);
+  }
+  return [...new Set(tokens)];
+}
+
 function buildSearchText(e: EquipoMaestro): string {
   const parts = [
     e.nombre,
@@ -56,6 +124,7 @@ export interface VenueCandidate {
   localidad: string;
   latitud: number;
   longitud: number;
+  instalacionTokens: string[];
   tokens: string[];
 }
 
@@ -135,9 +204,10 @@ export function buildMaestroCatalog(maestros: MaestrosData | null): MaestroCatal
       if (typeof raw.latitud === 'number' && typeof raw.longitud === 'number') {
         const venueKey = `${raw.latitud.toFixed(5)},${raw.longitud.toFixed(5)}`;
         if (!venuesMap.has(venueKey)) {
-          const tokens = [raw.instalacion, raw.localidad, raw.club, raw.nombre]
-            .map((t) => normalizeText(t))
-            .filter((t) => t.length >= 4);
+          const instalacionTokens = extractVenueTokens(raw.instalacion);
+          const tokens = extractVenueTokens(
+            [raw.instalacion, raw.localidad, raw.club, raw.nombre, raw.direccion].join(' '),
+          );
           venuesMap.set(venueKey, {
             club: raw.club || raw.nombre,
             instalacion: raw.instalacion || '',
@@ -145,7 +215,8 @@ export function buildMaestroCatalog(maestros: MaestrosData | null): MaestroCatal
             localidad: raw.localidad || '',
             latitud: raw.latitud,
             longitud: raw.longitud,
-            tokens: [...new Set(tokens)],
+            instalacionTokens,
+            tokens,
           });
         }
       }
