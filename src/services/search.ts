@@ -82,7 +82,7 @@ function resolveVenueDetails(
   rawSede: string | undefined,
   local: EquipoResuelto,
   venues: VenueCandidate[],
-): { sede: string; venueLat: number | null; venueLng: number | null; venueDireccion: string } {
+): { sede: string; venueLat: number | null; venueLng: number | null; venueDireccion: string; venueClub: string } {
   const cleanRawSede =
     typeof rawSede === 'string' && rawSede.trim() && rawSede.trim() !== '--' && rawSede.trim() !== '_'
       ? rawSede.trim()
@@ -95,6 +95,7 @@ function resolveVenueDetails(
       venueLat: local.latitud,
       venueLng: local.longitud,
       venueDireccion: localDireccion,
+      venueClub: local.club || '',
     };
   }
 
@@ -107,6 +108,7 @@ function resolveVenueDetails(
       venueLat: local.latitud,
       venueLng: local.longitud,
       venueDireccion: localDireccion,
+      venueClub: local.club || '',
     };
   }
 
@@ -135,6 +137,7 @@ function resolveVenueDetails(
       venueLat: local.latitud,
       venueLng: local.longitud,
       venueDireccion: localDireccion,
+      venueClub: local.club || '',
     };
   }
 
@@ -144,6 +147,7 @@ function resolveVenueDetails(
       venueLat: bestVenue.latitud,
       venueLng: bestVenue.longitud,
       venueDireccion: bestVenue.direccion,
+      venueClub: bestVenue.club,
     };
   }
 
@@ -152,6 +156,7 @@ function resolveVenueDetails(
     venueLat: null,
     venueLng: null,
     venueDireccion: '',
+    venueClub: '',
   };
 }
 
@@ -201,6 +206,7 @@ export function enrichMatches(temporada: TemporadaData | null, catalog: MaestroC
       venueLat: venue.venueLat,
       venueLng: venue.venueLng,
       venueDireccion: venue.venueDireccion,
+      venueClub: venue.venueClub,
       tieneResultado: hasMatchResult(raw.resultado),
     };
   });
@@ -438,6 +444,7 @@ export interface RouteStop {
   dateRangeText: string;
   jornadaLabel: string | null;
   condicion: 'Local' | 'Visitante' | 'Local / Visitante' | null;
+  venueOverride?: 'home' | 'away' | null;
   title: string;
   rivalEscudo: string;
   rivalShortName: string;
@@ -627,6 +634,19 @@ export function buildSeasonRoute(
       ),
     ];
 
+    let venueOverride: 'home' | 'away' | null = null;
+    if (activeClub && bucket.condicion === 'Visitante') {
+      const hostedAtOwnClub = bucket.partidos.some(
+        (p) => p.venueClub && p.venueClub === activeClub,
+      );
+      if (hostedAtOwnClub) venueOverride = 'home';
+    } else if (activeClub && bucket.condicion === 'Local') {
+      const allElsewhere =
+        bucket.partidos.length > 0 &&
+        bucket.partidos.every((p) => p.venueClub && p.venueClub !== activeClub);
+      if (allElsewhere) venueOverride = 'away';
+    }
+
     allStops.push({
       key: bucket.key,
       stopNumber: stopCounter++,
@@ -637,6 +657,7 @@ export function buildSeasonRoute(
       dateRangeText: dateInfo.dateRangeText,
       jornadaLabel: jornadaValues.length === 1 ? `Jornada ${jornadaValues[0]}` : null,
       condicion: bucket.condicion,
+      venueOverride,
       title: bucket.title,
       rivalEscudo: bucket.rivalEscudo,
       rivalShortName: bucket.rivalShortName,

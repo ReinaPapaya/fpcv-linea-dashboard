@@ -244,33 +244,46 @@ export const SeasonRoute: React.FC<SeasonRouteProps> = ({
                               {stop.jornadaLabel ?? `Parada ${stop.stopNumber}`}
                             </span>
 
-                            {stop.condicion && (
-                              <>
-                                <span className="text-slate-300" aria-hidden="true">·</span>
-                                <span
-                                  className={`inline-flex items-center gap-1 font-bold ${
-                                    stop.condicion === 'Local'
-                                      ? 'text-slate-900'
-                                      : stop.condicion === 'Visitante'
-                                        ? 'text-red-600'
-                                        : 'text-slate-700'
-                                  }`}
-                                >
-                                  {stop.condicion === 'Local' ? (
-                                    <Home className="h-3 w-3" aria-hidden="true" />
-                                  ) : (
-                                    <Plane className="h-3 w-3" aria-hidden="true" />
-                                  )}
-                                  <span>
-                                    {stop.condicion === 'Local'
+                            {stop.condicion && (() => {
+                              const isHomeVenue =
+                                stop.venueOverride === 'home' ||
+                                (!stop.venueOverride && stop.condicion === 'Local');
+                              const isAwayVenue =
+                                stop.venueOverride === 'away' ||
+                                (!stop.venueOverride && stop.condicion === 'Visitante');
+                              const label =
+                                stop.venueOverride === 'home'
+                                  ? 'En casa (sede)'
+                                  : stop.venueOverride === 'away'
+                                    ? 'Sede externa'
+                                    : stop.condicion === 'Local'
                                       ? 'En casa'
                                       : stop.condicion === 'Visitante'
                                         ? 'Fuera'
-                                        : 'Club'}
+                                        : 'Club';
+
+                              return (
+                                <>
+                                  <span className="text-slate-300" aria-hidden="true">·</span>
+                                  <span
+                                    className={`inline-flex items-center gap-1 font-bold ${
+                                      isHomeVenue
+                                        ? 'text-slate-900'
+                                        : isAwayVenue
+                                          ? 'text-red-600'
+                                          : 'text-slate-700'
+                                    }`}
+                                  >
+                                    {isHomeVenue ? (
+                                      <Home className="h-3 w-3" aria-hidden="true" />
+                                    ) : (
+                                      <Plane className="h-3 w-3" aria-hidden="true" />
+                                    )}
+                                    <span>{label}</span>
                                   </span>
-                                </span>
-                              </>
-                            )}
+                                </>
+                              );
+                            })()}
 
                             {stop.isNextUpcoming && (
                               <>

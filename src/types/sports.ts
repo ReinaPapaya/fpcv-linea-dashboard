@@ -139,6 +139,7 @@ export interface PartidoEnriquecido {
   venueLat: number | null;
   venueLng: number | null;
   venueDireccion: string;
+  venueClub?: string;
   tieneResultado: boolean;
 }
 

@@ -1,5 +1,5 @@
 {
-  "version": 4,
+  "version": 5,
   "equipos": [
     {
       "id": "dinos_borriol",
@@ -4798,6 +4798,102 @@
           "aliases": [
             "CP ALCORCON",
             "ALCORCON HL"
+          ]
+        }
+      }
+    },
+    {
+      "id": "fuengirola_lions",
+      "nombre": "Fuengirola Lions",
+      "club": "Fuengirola Lions",
+      "escudo": "",
+      "provincia": "Málaga",
+      "localidad": "Fuengirola",
+      "cp": "29640",
+      "direccion": "Av. Las Salinas, s/n, 29640 Fuengirola, Málaga",
+      "instalacion": "Pabellón Manuel Domínguez Vidarte (Santa Fe)",
+      "latitud": 36.5588,
+      "longitud": -4.621,
+      "activo": false,
+      "name_short": "LIO",
+      "fuentes": {
+        "rfep": {
+          "aliases": [
+            "FUENGIROLA LIONS",
+            "CD LIONS INLINE",
+            "LIONS FUENGIROLA"
+          ]
+        }
+      }
+    },
+    {
+      "id": "los_mamuts_madrid",
+      "nombre": "Los Mamuts",
+      "club": "Los Mamuts",
+      "escudo": "",
+      "provincia": "Madrid",
+      "localidad": "Madrid",
+      "cp": "28021",
+      "direccion": "Av. de los Rosales, 133, 28021 Madrid",
+      "instalacion": "Pista Municipal Los Rosales (Villaverde)",
+      "latitud": 40.3535,
+      "longitud": -3.6872,
+      "activo": false,
+      "name_short": "MAM",
+      "fuentes": {
+        "rfep": {
+          "aliases": [
+            "LOS MAMUTS",
+            "MAMUTS",
+            "CDE MAMUTS HOCKEY"
+          ]
+        }
+      }
+    },
+    {
+      "id": "ciudad_patina_mostoles",
+      "nombre": "Ciudad Patina Móstoles",
+      "club": "Ciudad Patina Móstoles",
+      "escudo": "",
+      "provincia": "Madrid",
+      "localidad": "Móstoles",
+      "cp": "28935",
+      "direccion": "Avda. Iker Casillas, 80A, 28935 Móstoles, Madrid",
+      "instalacion": "Polideportivo Andrés Torrejón (El Soto)",
+      "latitud": 40.3218,
+      "longitud": -3.8824,
+      "activo": false,
+      "name_short": "CPM",
+      "fuentes": {
+        "rfep": {
+          "aliases": [
+            "CIUDAD PATINA",
+            "CDE CIUDAD PATINA",
+            "MOSTOLES"
+          ]
+        }
+      }
+    },
+    {
+      "id": "nomad_hockey_aguilas",
+      "nombre": "Nomad Hockey Águilas",
+      "club": "Nomad Hockey Águilas",
+      "escudo": "",
+      "provincia": "Murcia",
+      "localidad": "Águilas",
+      "cp": "30880",
+      "direccion": "Av. Vicenta Ruano, 46, 30880 Águilas, Murcia",
+      "instalacion": "Polideportivo Municipal de Águilas",
+      "latitud": 37.4065,
+      "longitud": -1.5832,
+      "activo": false,
+      "name_short": "NOM",
+      "fuentes": {
+        "rfep": {
+          "aliases": [
+            "NOMAD HOCKEY",
+            "NOMAD HOCKEY AGUILAS",
+            "AGUILAS"
           ]
         }
       }

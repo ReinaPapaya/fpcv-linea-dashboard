@@ -23,6 +23,9 @@ export const MatchDetailModal: React.FC<MatchDetailModalProps> = ({ partido, onC
 
   const resultadoTxt = formatResultado(partido.resultado);
   const mapsUrl = getVenueMapsUrl(partido);
+  const isConcentratedVenue = Boolean(
+    partido.venueClub && partido.local.club && partido.venueClub !== partido.local.club,
+  );
   const showEstado =
     partido.estado &&
     partido.estado.toLowerCase() !== 'pendiente' &&
@@ -75,8 +78,13 @@ export const MatchDetailModal: React.FC<MatchDetailModalProps> = ({ partido, onC
               {partido.local.nombre}
             </p>
             <p className="mt-0.5 text-xs text-slate-500">
-              Local{partido.local.localidad ? ` · ${partido.local.localidad}` : ''}
+              {isConcentratedVenue ? 'Local (en acta)' : 'Local'}
             </p>
+            {partido.local.localidad && (
+              <p className="text-[11px] text-slate-400">
+                Club de {partido.local.localidad}
+              </p>
+            )}
           </div>
 
           <div className="flex flex-col items-center justify-center px-2 text-center">
@@ -107,8 +115,13 @@ export const MatchDetailModal: React.FC<MatchDetailModalProps> = ({ partido, onC
               {partido.visitante.nombre}
             </p>
             <p className="mt-0.5 text-xs text-slate-500">
-              Visitante{partido.visitante.localidad ? ` · ${partido.visitante.localidad}` : ''}
+              {isConcentratedVenue ? 'Visitante (en acta)' : 'Visitante'}
             </p>
+            {partido.visitante.localidad && (
+              <p className="text-[11px] text-slate-400">
+                Club de {partido.visitante.localidad}
+              </p>
+            )}
           </div>
         </div>
 
@@ -141,6 +154,11 @@ export const MatchDetailModal: React.FC<MatchDetailModalProps> = ({ partido, onC
                 {partido.venueDireccion && (
                   <p className="mt-0.5 text-xs text-slate-500">
                     {partido.venueDireccion}
+                  </p>
+                )}
+                {isConcentratedVenue && (
+                  <p className="mt-1 text-xs font-medium text-amber-700">
+                    Sede concentrada oficial: el encuentro se disputa en esta pista aunque figure otro club como local en el acta.
                   </p>
                 )}
                 {mapsUrl && (
