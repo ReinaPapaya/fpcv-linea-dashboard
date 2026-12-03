@@ -1,5 +1,5 @@
-import React from 'react';
-import { RotateCcw, Search, SlidersHorizontal, X } from 'lucide-react';
+import React, { useState } from 'react';
+import { ChevronDown, RotateCcw, Search, SlidersHorizontal, X } from 'lucide-react';
 import type {
   CondicionFiltro,
   EquipoResuelto,
@@ -20,6 +20,7 @@ interface FilterPanelProps {
   mobileExpanded: boolean;
   onToggleMobileExpanded: () => void;
   onChange: (patch: Partial<FiltrosEstado>) => void;
+  onSelectClub: (club: string) => void;
   onReset: () => void;
 }
 
@@ -33,38 +34,48 @@ export const FilterPanel: React.FC<FilterPanelProps> = ({
   mobileExpanded,
   onToggleMobileExpanded,
   onChange,
+  onSelectClub,
   onReset,
 }) => {
   const equiposVisibles = filtros.club
     ? equipos.filter((e) => e.club === filtros.club)
     : equipos;
 
-  const handleClubChange = (nextClub: string) => {
-    if (filtros.equipoId && nextClub) {
-      const stillMatches = equipos.some(
-        (e) => e.id === filtros.equipoId && e.club === nextClub,
-      );
-      onChange({ club: nextClub, equipoId: stillMatches ? filtros.equipoId : '' });
-      return;
-    }
-    onChange({ club: nextClub });
-  };
-
   const handleModoChange = (modo: ModoFiltro) => {
-    if (modo === 'familia') {
+    if (modo === 'club') {
       onChange({ modo, equipoId: '' });
     } else {
       onChange({ modo });
     }
   };
 
+  const [ligasExpanded, setLigasExpanded] = useState(false);
+
+  const toggleLiga = (ligaId: string) => {
+    const exists = filtros.ligaIds.includes(ligaId);
+    const next = exists
+      ? filtros.ligaIds.filter((id) => id !== ligaId)
+      : [...filtros.ligaIds, ligaId];
+    onChange({ ligaIds: next });
+  };
+
+  const selectedLeagueNames = ligas
+    .filter((l) => filtros.ligaIds.includes(l.id))
+    .map((l) => l.nombre);
+
+  const ligaButtonLabel =
+    filtros.ligaIds.length === 0
+      ? 'Todas las ligas'
+      : selectedLeagueNames.length === 1
+        ? selectedLeagueNames[0]
+        : `${filtros.ligaIds.length} ligas seleccionadas`;
+
   const activeFilterCount = [
-    filtros.club,
     filtros.modo === 'equipo' ? filtros.equipoId : '',
-    filtros.ligaId,
+    filtros.ligaIds.length > 0 ? 'ligas' : '',
     filtros.condicion !== 'todos' ? filtros.condicion : '',
     vista === 'proximos' && filtros.plazo !== 'semana_y_proximos' ? filtros.plazo : '',
-    vista !== 'proximos' && (filtros.fechaDesde || filtros.fechaHasta) ? 'dates' : '',
+    vista === 'resultados' && (filtros.fechaDesde || filtros.fechaHasta) ? 'dates' : '',
   ].filter(Boolean).length;
 
   return (
@@ -81,8 +92,8 @@ export const FilterPanel: React.FC<FilterPanelProps> = ({
               type="search"
               value={filtros.busqueda}
               onChange={(e) => onChange({ busqueda: e.target.value })}
-              placeholder="Buscar club, sigla, localidad…"
-              aria-label="Buscar por club, equipo, abreviatura o localidad"
+              placeholder="Buscar equipo, rival, localidad…"
+              aria-label="Buscar por equipo, club rival, abreviatura o localidad"
               className="h-11 w-full rounded-xl border border-slate-200 bg-slate-50 pl-9 pr-9 text-sm text-slate-900 placeholder:text-slate-400 focus:border-slate-900 focus:bg-white focus:outline-none"
             />
             {filtros.busqueda && (
@@ -108,19 +119,18 @@ export const FilterPanel: React.FC<FilterPanelProps> = ({
           </button>
         </div>
 
-        {/* Selector rápido de familia en móvil cuando el panel completo está plegado */}
+        {/* Selector rápido de club en móvil cuando el panel completo está plegado */}
         {!mobileExpanded && (
           <div className="mt-2.5 flex items-center gap-2 lg:hidden">
             <label htmlFor="mobile-quick-club" className="sr-only">
-              Familia o club
+              Club
             </label>
             <select
               id="mobile-quick-club"
               value={filtros.club}
-              onChange={(e) => handleClubChange(e.target.value)}
+              onChange={(e) => onSelectClub(e.target.value)}
               className="h-11 flex-1 rounded-xl border border-slate-200 bg-slate-50 px-3 text-sm font-medium text-slate-800 focus:border-slate-900 focus:bg-white focus:outline-none"
             >
-              <option value="">Todas las familias / clubes</option>
               {clubs.map((club) => (
                 <option key={club} value={club}>
                   {club}
@@ -142,22 +152,41 @@ export const FilterPanel: React.FC<FilterPanelProps> = ({
 
         {/* Cuerpo completo de filtros (siempre visible en desktop lg:, desplegable en móvil) */}
         <div className={`${mobileExpanded ? 'mt-4 block' : 'hidden'} space-y-4 lg:mt-4 lg:block`}>
-          {/* Modo: Por Familia vs Por Equipo / Liga */}
+          {/* Club consultado */}
+          <div>
+            <label htmlFor="filter-club" className="block text-xs font-semibold text-slate-500">
+              Club
+            </label>
+            <select
+              id="filter-club"
+              value={filtros.club}
+              onChange={(e) => onSelectClub(e.target.value)}
+              className="mt-1.5 h-11 w-full rounded-xl border border-slate-200 bg-slate-50 px-3 text-sm font-medium text-slate-900 focus:border-slate-900 focus:bg-white focus:outline-none"
+            >
+              {clubs.map((club) => (
+                <option key={club} value={club}>
+                  {club}
+                </option>
+              ))}
+            </select>
+          </div>
+
+          {/* Modo: Todo el club vs Equipo específico */}
           <div>
             <span className="block text-xs font-semibold text-slate-500">
-              Tipo de consulta
+              Alcance dentro del club
             </span>
             <div className="mt-1.5 grid grid-cols-2 gap-1 rounded-xl bg-slate-100 p-1">
               <button
                 type="button"
-                onClick={() => handleModoChange('familia')}
+                onClick={() => handleModoChange('club')}
                 className={`min-h-[40px] rounded-lg px-2.5 py-1.5 text-xs font-semibold transition-colors whitespace-nowrap ${
-                  filtros.modo === 'familia'
+                  filtros.modo === 'club'
                     ? 'bg-white text-slate-900 shadow-sm'
                     : 'text-slate-600 hover:text-slate-900'
                 }`}
               >
-                Por familia
+                Todo el club
               </button>
               <button
                 type="button"
@@ -168,36 +197,16 @@ export const FilterPanel: React.FC<FilterPanelProps> = ({
                     : 'text-slate-600 hover:text-slate-900'
                 }`}
               >
-                Equipo y liga
+                Equipo concreto
               </button>
             </div>
-          </div>
-
-          {/* Club / Familia */}
-          <div>
-            <label htmlFor="filter-club" className="block text-xs font-semibold text-slate-500">
-              Familia / Club
-            </label>
-            <select
-              id="filter-club"
-              value={filtros.club}
-              onChange={(e) => handleClubChange(e.target.value)}
-              className="mt-1.5 h-11 w-full rounded-xl border border-slate-200 bg-slate-50 px-3 text-sm font-medium text-slate-900 focus:border-slate-900 focus:bg-white focus:outline-none"
-            >
-              <option value="">Todas las familias</option>
-              {clubs.map((club) => (
-                <option key={club} value={club}>
-                  {club}
-                </option>
-              ))}
-            </select>
           </div>
 
           {/* Equipo específico (solo en modo equipo) */}
           {filtros.modo === 'equipo' && (
             <div>
               <label htmlFor="filter-equipo" className="block text-xs font-semibold text-slate-500">
-                Equipo específico
+                Equipo del club
               </label>
               <select
                 id="filter-equipo"
@@ -205,7 +214,7 @@ export const FilterPanel: React.FC<FilterPanelProps> = ({
                 onChange={(e) => onChange({ equipoId: e.target.value })}
                 className="mt-1.5 h-11 w-full rounded-xl border border-slate-200 bg-slate-50 px-3 text-sm font-medium text-slate-900 focus:border-slate-900 focus:bg-white focus:outline-none"
               >
-                <option value="">Todos los equipos{filtros.club ? ` de ${filtros.club}` : ''}</option>
+                <option value="">Todos los equipos de {filtros.club}</option>
                 {equiposVisibles.map((eq) => (
                   <option key={eq.id} value={eq.id}>
                     {eq.nombre}
@@ -225,24 +234,71 @@ export const FilterPanel: React.FC<FilterPanelProps> = ({
             </div>
           )}
 
-          {/* Liga / Categoría */}
+          {/* Ligas / Categorías (selección múltiple) */}
           <div>
-            <label htmlFor="filter-liga" className="block text-xs font-semibold text-slate-500">
-              Liga / Categoría
-            </label>
-            <select
-              id="filter-liga"
-              value={filtros.ligaId}
-              onChange={(e) => onChange({ ligaId: e.target.value })}
-              className="mt-1.5 h-11 w-full rounded-xl border border-slate-200 bg-slate-50 px-3 text-sm font-medium text-slate-900 focus:border-slate-900 focus:bg-white focus:outline-none"
+            <div className="flex items-center justify-between gap-2">
+              <span className="block text-xs font-semibold text-slate-500">
+                Ligas / Categorías
+              </span>
+              {filtros.ligaIds.length > 0 && (
+                <button
+                  type="button"
+                  onClick={() => onChange({ ligaIds: [] })}
+                  className="text-[11px] font-semibold text-red-600 hover:text-red-700"
+                >
+                  Todas
+                </button>
+              )}
+            </div>
+
+            <button
+              type="button"
+              onClick={() => setLigasExpanded((v) => !v)}
+              aria-expanded={ligasExpanded}
+              className="mt-1.5 flex min-h-[44px] w-full items-center justify-between gap-2 rounded-xl border border-slate-200 bg-slate-50 px-3 text-left text-sm font-medium text-slate-900 transition-colors hover:bg-white focus:border-slate-900 focus:outline-none"
             >
-              <option value="">Todas las ligas</option>
-              {ligas.map((l) => (
-                <option key={l.id} value={l.id}>
-                  {l.nombre}
-                </option>
-              ))}
-            </select>
+              <span className="truncate">{ligaButtonLabel}</span>
+              <ChevronDown
+                className={`h-4 w-4 shrink-0 text-slate-400 transition-transform ${
+                  ligasExpanded ? 'rotate-180' : ''
+                }`}
+                aria-hidden="true"
+              />
+            </button>
+
+            {!ligasExpanded && selectedLeagueNames.length > 1 && (
+              <p className="mt-1.5 line-clamp-2 text-[11px] leading-relaxed text-slate-500">
+                {selectedLeagueNames.join(' · ')}
+              </p>
+            )}
+
+            {ligasExpanded && (
+              <div className="mt-1.5 max-h-56 overflow-y-auto rounded-xl border border-slate-200 bg-white divide-y divide-slate-100">
+                {ligas.length === 0 ? (
+                  <p className="px-3 py-2.5 text-xs text-slate-400">Sin ligas disponibles</p>
+                ) : (
+                  ligas.map((l) => {
+                    const checked = filtros.ligaIds.includes(l.id);
+                    return (
+                      <label
+                        key={l.id}
+                        className={`flex min-h-[40px] cursor-pointer items-center gap-2.5 px-3 py-2 text-xs transition-colors ${
+                          checked ? 'bg-slate-50 font-semibold text-slate-900' : 'text-slate-700 hover:bg-slate-50'
+                        }`}
+                      >
+                        <input
+                          type="checkbox"
+                          checked={checked}
+                          onChange={() => toggleLiga(l.id)}
+                          className="h-4 w-4 shrink-0 rounded border-slate-300 text-slate-900 focus:ring-slate-900"
+                        />
+                        <span className="leading-snug">{l.nombre}</span>
+                      </label>
+                    );
+                  })
+                )}
+              </div>
+            )}
           </div>
 
           {/* Condición Local / Visitante */}
@@ -275,68 +331,70 @@ export const FilterPanel: React.FC<FilterPanelProps> = ({
           </div>
 
           {/* Plazo temporal */}
-          <div>
-            <span className="block text-xs font-semibold text-slate-500">
-              Plazo de tiempo
-            </span>
+          {vista !== 'calendarios' && (
+            <div>
+              <span className="block text-xs font-semibold text-slate-500">
+                Plazo de tiempo
+              </span>
 
-            {vista === 'proximos' && (
-              <div className="mt-1.5 grid grid-cols-2 gap-1.5">
-                {(
-                  [
-                    { id: 'semana_y_proximos', label: 'Semana y próximos' },
-                    { id: 'esta_semana', label: 'Solo esta semana' },
-                    { id: 'toda', label: 'Toda la temporada' },
-                    { id: 'personalizado', label: 'Fechas' },
-                  ] as { id: PlazoFiltro; label: string }[]
-                ).map((opt) => (
-                  <button
-                    key={opt.id}
-                    type="button"
-                    onClick={() => onChange({ plazo: opt.id })}
-                    className={`min-h-[40px] rounded-xl border px-2.5 py-1.5 text-xs font-semibold transition-colors whitespace-nowrap ${
-                      filtros.plazo === opt.id
-                        ? 'border-slate-900 bg-slate-900 text-white'
-                        : 'border-slate-200 bg-white text-slate-700 hover:bg-slate-50'
-                    }`}
-                  >
-                    {opt.label}
-                  </button>
-                ))}
-              </div>
-            )}
-
-            {(vista !== 'proximos' || filtros.plazo === 'personalizado') && (
-              <div className="mt-2 grid grid-cols-2 gap-2">
-                <div>
-                  <label htmlFor="filter-desde" className="block text-[11px] font-medium text-slate-500">
-                    Desde
-                  </label>
-                  <input
-                    id="filter-desde"
-                    type="date"
-                    value={filtros.fechaDesde}
-                    onChange={(e) => onChange({ fechaDesde: e.target.value })}
-                    className="mt-1 h-11 w-full rounded-xl border border-slate-200 bg-slate-50 px-2.5 text-xs font-medium text-slate-900 focus:border-slate-900 focus:bg-white focus:outline-none"
-                  />
+              {vista === 'proximos' && (
+                <div className="mt-1.5 grid grid-cols-2 gap-1.5">
+                  {(
+                    [
+                      { id: 'semana_y_proximos', label: 'Semana y próximos' },
+                      { id: 'esta_semana', label: 'Solo esta semana' },
+                      { id: 'toda', label: 'Toda la temporada' },
+                      { id: 'personalizado', label: 'Fechas' },
+                    ] as { id: PlazoFiltro; label: string }[]
+                  ).map((opt) => (
+                    <button
+                      key={opt.id}
+                      type="button"
+                      onClick={() => onChange({ plazo: opt.id })}
+                      className={`min-h-[40px] rounded-xl border px-2.5 py-1.5 text-xs font-semibold transition-colors whitespace-nowrap ${
+                        filtros.plazo === opt.id
+                          ? 'border-slate-900 bg-slate-900 text-white'
+                          : 'border-slate-200 bg-white text-slate-700 hover:bg-slate-50'
+                      }`}
+                    >
+                      {opt.label}
+                    </button>
+                  ))}
                 </div>
-                <div>
-                  <label htmlFor="filter-hasta" className="block text-[11px] font-medium text-slate-500">
-                    Hasta
-                  </label>
-                  <input
-                    id="filter-hasta"
-                    type="date"
-                    value={filtros.fechaHasta}
-                    onChange={(e) => onChange({ fechaHasta: e.target.value })}
-                    className="mt-1 h-11 w-full rounded-xl border border-slate-200 bg-slate-50 px-2.5 text-xs font-medium text-slate-900 focus:border-slate-900 focus:bg-white focus:outline-none"
-                  />
-                </div>
-              </div>
-            )}
-          </div>
+              )}
 
-          {/* Limpiar filtros */}
+              {(vista === 'resultados' || filtros.plazo === 'personalizado') && (
+                <div className="mt-2 grid grid-cols-2 gap-2">
+                  <div>
+                    <label htmlFor="filter-desde" className="block text-[11px] font-medium text-slate-500">
+                      Desde
+                    </label>
+                    <input
+                      id="filter-desde"
+                      type="date"
+                      value={filtros.fechaDesde}
+                      onChange={(e) => onChange({ fechaDesde: e.target.value })}
+                      className="mt-1 h-11 w-full rounded-xl border border-slate-200 bg-slate-50 px-2.5 text-xs font-medium text-slate-900 focus:border-slate-900 focus:bg-white focus:outline-none"
+                    />
+                  </div>
+                  <div>
+                    <label htmlFor="filter-hasta" className="block text-[11px] font-medium text-slate-500">
+                      Hasta
+                    </label>
+                    <input
+                      id="filter-hasta"
+                      type="date"
+                      value={filtros.fechaHasta}
+                      onChange={(e) => onChange({ fechaHasta: e.target.value })}
+                      className="mt-1 h-11 w-full rounded-xl border border-slate-200 bg-slate-50 px-2.5 text-xs font-medium text-slate-900 focus:border-slate-900 focus:bg-white focus:outline-none"
+                    />
+                  </div>
+                </div>
+              )}
+            </div>
+          )}
+
+          {/* Limpiar filtros secundarios (conservando el club seleccionado) */}
           {hasActiveFilters && (
             <button
               type="button"

@@ -1,0 +1,162 @@
+[
+  {
+    "id": 1,
+    "nombre": "ALAS SAGUNTO",
+    "detalles": [
+      "Pistas de hockey patines de Sagunto",
+      "46500 Sagunto, Valencia"
+    ],
+    "url_mapa": "https://www.google.com/maps/search/?api=1&query=39.675012539662774,-0.24977211184086384",
+    "url_ficha": null
+  },
+  {
+    "id": 2,
+    "nombre": "BERSERKERS JÖRMUNDGANDER",
+    "detalles": [
+      "Polideportivo El Toscar",
+      "Carrer Sax, 3, 03206 Elx, Alicante"
+    ],
+    "url_mapa": "https://www.google.com/maps/search/?api=1&query=38.276062001029295,-0.7176194554904288",
+    "url_ficha": null
+  },
+  {
+    "id": 3,
+    "nombre": "DIABLOS MISLATA",
+    "detalles": [
+      "Pabellón Polideportivo",
+      "Cam. Molino del Sol, s/n, 46920 Mislata, Valencia"
+    ],
+    "url_mapa": "https://www.google.com/maps/search/?api=1&query=39.479217025023,-0.41451845248968",
+    "url_ficha": null
+  },
+  {
+    "id": 4,
+    "nombre": "DINOS BORRIOL",
+    "detalles": [
+      "Poliesportiu municipal",
+      "C. d'Henri Bouché, 27, 12190 Borriol, Castelló"
+    ],
+    "url_mapa": "https://www.google.com/maps/search/?api=1&query=40.04511154241379,-0.06492911758751474",
+    "url_ficha": null
+  },
+  {
+    "id": 5,
+    "nombre": "DRAGONS EL PUIG",
+    "detalles": [
+      "Polideportivo La Pedrera",
+      "Av. de l'Esport, 46540 El Puig de Santa Maria, Valencia"
+    ],
+    "url_mapa": "https://www.google.com/maps/search/?api=1&query=39.592295352276984,-0.2954984426739969",
+    "url_ficha": null
+  },
+  {
+    "id": 6,
+    "nombre": "HALCONES TORREVIEJA",
+    "detalles": [
+      "Pavelló Cecilio Gallego",
+      "Av. Monge y Bielsa, 8, 03181 Torrevieja, Alicante"
+    ],
+    "url_mapa": "https://www.google.com/maps/search/?api=1&query=37.994514131858736,-0.6751788614878128",
+    "url_ficha": null
+  },
+  {
+    "id": 7,
+    "nombre": "HCR CENT PATINS",
+    "detalles": [
+      "POLIDEPORTIVO FRANCESC CALVO",
+      "Pista esportiva Francesc Calvo, Passeig de les Torres, s/n, 08191 Rubí, Barcelona"
+    ],
+    "url_mapa": "https://www.google.com/maps/search/?api=1&query=41.48453005998281,2.0304192989819163",
+    "url_ficha": null
+  },
+  {
+    "id": 8,
+    "nombre": "HOCKEY LINEA CASTELLON",
+    "detalles": [
+      "Instalaciones Deportivas Gaetà Huguet",
+      "Calle Ctra. Ribesalbes, s/n, 12006 Castellón de la Plana, Castellón"
+    ],
+    "url_mapa": "https://www.google.com/maps/search/?api=1&query=39.982535251437355,-0.062081890024188326",
+    "url_ficha": null
+  },
+  {
+    "id": 9,
+    "nombre": "HOCKEY SESSION MISLATA",
+    "detalles": [
+      "Pabellón Polideportivo",
+      "Cam. Molino del Sol, s/n, 46920 Mislata, Valencia"
+    ],
+    "url_mapa": "https://www.google.com/maps/search/?api=1&query=39.479217025023,-0.41451845248968",
+    "url_ficha": null
+  },
+  {
+    "id": 10,
+    "nombre": "LLOPS VILA-REAL",
+    "detalles": [
+      "Pabellón Melilla",
+      "Carrer Riu Anna, S/N, 12540 Vila-real, Castelló"
+    ],
+    "url_mapa": "https://www.google.com/maps/search/?api=1&query=39.944226575933754,-0.11310158973168077",
+    "url_ficha": null
+  },
+  {
+    "id": 11,
+    "nombre": "ORCAS OROPESA",
+    "detalles": [
+      "POLIDEPORTIVO CARLOS TAULÉ",
+      "Avinguda de la Mar, 18, 12594 Orpesa, Castelló"
+    ],
+    "url_mapa": "https://www.google.com/maps/search/?api=1&query=40.09395238099817,0.14008979078132539",
+    "url_ficha": null
+  },
+  {
+    "id": 12,
+    "nombre": "ROLLING LEMONS VALLADOLID",
+    "detalles": [
+      "Complejo Deportivo Los Cerros",
+      "C. Oriental, 8, 47009 Valladolid"
+    ],
+    "url_mapa": "https://www.google.com/maps/search/?api=1&query=41.656243931299066,-4.744375016847306",
+    "url_ficha": null
+  },
+  {
+    "id": 13,
+    "nombre": "SKULLS ALMASSERA",
+    "detalles": [
+      "Camp d'hoquei d'Almàssera",
+      "Avinguda Drets Humans, 72, 46132 Almàssera, Valencia"
+    ],
+    "url_mapa": "https://www.google.com/maps/search/?api=1&query=39.51553127590253,-0.3583942625470869",
+    "url_ficha": null
+  },
+  {
+    "id": 14,
+    "nombre": "TAURONS NULES",
+    "detalles": [
+      "Club patinatge Taurons de Nules",
+      "Carrer Rambleta, 12520 Nules, Castelló"
+    ],
+    "url_mapa": "https://www.google.com/maps/search/?api=1&query=39.84694063959087,-0.16266880871203432",
+    "url_ficha": null
+  },
+  {
+    "id": 15,
+    "nombre": "TITANES ELCHE",
+    "detalles": [
+      "Polideportivo El Toscar",
+      "Carrer Sax, 3, 03206 Elx, Alicante"
+    ],
+    "url_mapa": "https://www.google.com/maps/search/?api=1&query=38.276062001029295,-0.7176194554904288",
+    "url_ficha": null
+  },
+  {
+    "id": 16,
+    "nombre": "TRES CANTOS PC",
+    "detalles": [
+      "POLIDEPORTIVO LAURA OTER",
+      "Av. de los Labradores, 15, 28760 Tres Cantos, Madrid"
+    ],
+    "url_mapa": "https://www.google.com/maps/search/?api=1&query=40.60157084189376,-3.699560319233253",
+    "url_ficha": null
+  }
+]

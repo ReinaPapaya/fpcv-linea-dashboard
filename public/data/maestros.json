@@ -1,5 +1,5 @@
 {
-  "version": 1,
+  "version": 3,
   "equipos": [
     {
       "id": "dinos_borriol",
@@ -11,10 +11,10 @@
       "provincia": "Castellón",
       "localidad": "Borriol",
       "cp": "12190",
-      "direccion": "",
-      "instalacion": "Pista de Borriol",
-      "latitud": null,
-      "longitud": null,
+      "direccion": "C. d'Henri Bouché, 27, 12190 Borriol, Castelló",
+      "instalacion": "Poliesportiu municipal",
+      "latitud": 40.04511154241379,
+      "longitud": -0.06492911758751474,
       "activo": true,
       "name_short": "DINO",
       "clubId": "115",
@@ -52,7 +52,65 @@
         "58",
         "181",
         "196"
-      ]
+      ],
+      "fuentes": {
+        "fpcv": {
+          "clubIds": [
+            "115"
+          ],
+          "teamIds": [
+            "846",
+            "813",
+            "806",
+            "793",
+            "788",
+            "766",
+            "762",
+            "672",
+            "683",
+            "658",
+            "700",
+            "707",
+            "741",
+            "525",
+            "613",
+            "618",
+            "557",
+            "635",
+            "417",
+            "429",
+            "434",
+            "455",
+            "241",
+            "261",
+            "276",
+            "375",
+            "350",
+            "357",
+            "39",
+            "58",
+            "181",
+            "196"
+          ],
+          "aliases": [
+            "Dinos Borriol"
+          ]
+        },
+        "rfep": {
+          "clubIds": [
+            "779",
+            "836"
+          ],
+          "teamIds": [
+            "3854",
+            "3866"
+          ],
+          "aliases": [
+            "CP BORRIOL",
+            "DINOS BORRIOL"
+          ]
+        }
+      }
     },
     {
       "id": "alas_sagunto",
@@ -64,10 +122,10 @@
       "provincia": "Valencia",
       "localidad": "Sagunto",
       "cp": "46500",
-      "direccion": "",
-      "instalacion": "",
-      "latitud": null,
-      "longitud": null,
+      "direccion": "46500 Sagunto, Valencia",
+      "instalacion": "Pistas de hockey patines de Sagunto",
+      "latitud": 39.675012539662774,
+      "longitud": -0.24977211184086384,
       "activo": true,
       "name_short": "ALAS",
       "clubId": "10",
@@ -125,7 +183,85 @@
         "209",
         "222",
         "229"
-      ]
+      ],
+      "fuentes": {
+        "fpcv": {
+          "clubIds": [
+            "10"
+          ],
+          "teamIds": [
+            "835",
+            "809",
+            "789",
+            "776",
+            "769",
+            "757",
+            "661",
+            "677",
+            "701",
+            "710",
+            "727",
+            "753",
+            "520",
+            "531",
+            "542",
+            "554",
+            "565",
+            "575",
+            "589",
+            "649",
+            "419",
+            "430",
+            "442",
+            "457",
+            "472",
+            "236",
+            "242",
+            "253",
+            "277",
+            "286",
+            "324",
+            "367",
+            "337",
+            "347",
+            "366",
+            "328",
+            "354",
+            "402",
+            "403",
+            "30",
+            "40",
+            "47",
+            "72",
+            "78",
+            "139",
+            "143",
+            "161",
+            "171",
+            "198",
+            "209",
+            "222",
+            "229"
+          ],
+          "aliases": [
+            "Alas Sagunto"
+          ]
+        },
+        "rfep": {
+          "clubIds": [
+            "55"
+          ],
+          "teamIds": [
+            "3738",
+            "3821",
+            "3822"
+          ],
+          "aliases": [
+            "CP ALAS DE SAGUNTO",
+            "ALAS SAGUNTO"
+          ]
+        }
+      }
     },
     {
       "id": "alas_sagunto_green",
@@ -137,10 +273,10 @@
       "provincia": "Valencia",
       "localidad": "Sagunto",
       "cp": "46500",
-      "direccion": "",
-      "instalacion": "",
-      "latitud": null,
-      "longitud": null,
+      "direccion": "46500 Sagunto, Valencia",
+      "instalacion": "Pistas de hockey patines de Sagunto",
+      "latitud": 39.675012539662774,
+      "longitud": -0.24977211184086384,
       "activo": true,
       "name_short": "ALASG",
       "clubId": "10",
@@ -153,7 +289,26 @@
         "63",
         "92",
         "191"
-      ]
+      ],
+      "fuentes": {
+        "fpcv": {
+          "clubIds": [
+            "10"
+          ],
+          "teamIds": [
+            "799",
+            "689",
+            "266",
+            "291",
+            "63",
+            "92",
+            "191"
+          ],
+          "aliases": [
+            "Alas Sagunto Green"
+          ]
+        }
+      }
     },
     {
       "id": "alas_sagunto_white",
@@ -165,10 +320,10 @@
       "provincia": "Valencia",
       "localidad": "Sagunto",
       "cp": "46500",
-      "direccion": "",
-      "instalacion": "",
-      "latitud": null,
-      "longitud": null,
+      "direccion": "46500 Sagunto, Valencia",
+      "instalacion": "Pistas de hockey patines de Sagunto",
+      "latitud": 39.675012539662774,
+      "longitud": -0.24977211184086384,
       "activo": true,
       "name_short": "ALASW",
       "clubId": "10",
@@ -182,7 +337,27 @@
         "68",
         "93",
         "187"
-      ]
+      ],
+      "fuentes": {
+        "fpcv": {
+          "clubIds": [
+            "10"
+          ],
+          "teamIds": [
+            "800",
+            "695",
+            "517",
+            "268",
+            "292",
+            "68",
+            "93",
+            "187"
+          ],
+          "aliases": [
+            "Alas Sagunto White"
+          ]
+        }
+      }
     },
     {
       "id": "albacete_hc",
@@ -209,7 +384,25 @@
         "407",
         "262",
         "345"
-      ]
+      ],
+      "fuentes": {
+        "fpcv": {
+          "clubIds": [
+            "125"
+          ],
+          "teamIds": [
+            "558",
+            "435",
+            "456",
+            "407",
+            "262",
+            "345"
+          ],
+          "aliases": [
+            "Albacete HC"
+          ]
+        }
+      }
     },
     {
       "id": "angels_sagunto",
@@ -221,10 +414,10 @@
       "provincia": "Valencia",
       "localidad": "Sagunto",
       "cp": "46500",
-      "direccion": "",
-      "instalacion": "",
-      "latitud": null,
-      "longitud": null,
+      "direccion": "46500 Sagunto, Valencia",
+      "instalacion": "Pistas de hockey patines de Sagunto",
+      "latitud": 39.675012539662774,
+      "longitud": -0.24977211184086384,
       "activo": true,
       "name_short": "ANG",
       "clubId": "10",
@@ -238,7 +431,38 @@
         "397",
         "85",
         "217"
-      ]
+      ],
+      "fuentes": {
+        "fpcv": {
+          "clubIds": [
+            "10"
+          ],
+          "teamIds": [
+            "817",
+            "717",
+            "581",
+            "487",
+            "300",
+            "397",
+            "85",
+            "217"
+          ],
+          "aliases": [
+            "Angels Sagunto"
+          ]
+        },
+        "rfep": {
+          "clubIds": [
+            "55"
+          ],
+          "teamIds": [
+            "3737"
+          ],
+          "aliases": [
+            "ANGELS SAGUNTO"
+          ]
+        }
+      }
     },
     {
       "id": "berserkers",
@@ -247,13 +471,13 @@
       "escudo": "https://sidgad.cloud/fpcv/images/logos_clubes/116_2.png",
       "web": "",
       "descripcion": "",
-      "provincia": "",
-      "localidad": "",
-      "cp": "",
-      "direccion": "",
-      "instalacion": "",
-      "latitud": null,
-      "longitud": null,
+      "provincia": "Alicante",
+      "localidad": "Elche",
+      "cp": "03206",
+      "direccion": "Carrer Sax, 3, 03206 Elx, Alicante",
+      "instalacion": "Polideportivo El Toscar",
+      "latitud": 38.276062001029295,
+      "longitud": -0.7176194554904288,
       "activo": true,
       "name_short": "BER",
       "clubId": "116",
@@ -267,7 +491,27 @@
         "314",
         "108",
         "228"
-      ]
+      ],
+      "fuentes": {
+        "fpcv": {
+          "clubIds": [
+            "116"
+          ],
+          "teamIds": [
+            "833",
+            "742",
+            "750",
+            "636",
+            "608",
+            "314",
+            "108",
+            "228"
+          ],
+          "aliases": [
+            "Berserkers"
+          ]
+        }
+      }
     },
     {
       "id": "berserkers_jormundgander",
@@ -276,20 +520,33 @@
       "escudo": "https://sidgad.cloud/fpcv/images/logos_clubes/116_2.png",
       "web": "",
       "descripcion": "",
-      "provincia": "",
-      "localidad": "",
-      "cp": "",
-      "direccion": "",
-      "instalacion": "",
-      "latitud": null,
-      "longitud": null,
+      "provincia": "Alicante",
+      "localidad": "Elche",
+      "cp": "03206",
+      "direccion": "Carrer Sax, 3, 03206 Elx, Alicante",
+      "instalacion": "Polideportivo El Toscar",
+      "latitud": 38.276062001029295,
+      "longitud": -0.7176194554904288,
       "activo": false,
       "name_short": "BER",
       "clubId": "116",
       "teamId_actual": "485",
       "teamIds_historicos": [
         "485"
-      ]
+      ],
+      "fuentes": {
+        "fpcv": {
+          "clubIds": [
+            "116"
+          ],
+          "teamIds": [
+            "485"
+          ],
+          "aliases": [
+            "Berserkers Jörmundgander"
+          ]
+        }
+      }
     },
     {
       "id": "berserkers_loki",
@@ -298,13 +555,13 @@
       "escudo": "https://sidgad.cloud/fpcv/images/logos_clubes/402.png",
       "web": "",
       "descripcion": "",
-      "provincia": "",
-      "localidad": "",
-      "cp": "",
-      "direccion": "",
-      "instalacion": "",
-      "latitud": null,
-      "longitud": null,
+      "provincia": "Alicante",
+      "localidad": "Elche",
+      "cp": "03206",
+      "direccion": "Carrer Sax, 3, 03206 Elx, Alicante",
+      "instalacion": "Polideportivo El Toscar",
+      "latitud": 38.276062001029295,
+      "longitud": -0.7176194554904288,
       "activo": false,
       "name_short": "LOKI",
       "clubId": "402",
@@ -313,7 +570,22 @@
         "640",
         "506",
         "379"
-      ]
+      ],
+      "fuentes": {
+        "fpcv": {
+          "clubIds": [
+            "402"
+          ],
+          "teamIds": [
+            "640",
+            "506",
+            "379"
+          ],
+          "aliases": [
+            "Berserkers Loki"
+          ]
+        }
+      }
     },
     {
       "id": "berserkers_odin",
@@ -322,13 +594,13 @@
       "escudo": "https://sidgad.cloud/fpcv/images/logos_clubes/400.png",
       "web": "",
       "descripcion": "",
-      "provincia": "",
-      "localidad": "",
-      "cp": "",
-      "direccion": "",
-      "instalacion": "",
-      "latitud": null,
-      "longitud": null,
+      "provincia": "Alicante",
+      "localidad": "Elche",
+      "cp": "03206",
+      "direccion": "Carrer Sax, 3, 03206 Elx, Alicante",
+      "instalacion": "Polideportivo El Toscar",
+      "latitud": 38.276062001029295,
+      "longitud": -0.7176194554904288,
       "activo": false,
       "name_short": "ODIN",
       "clubId": "400",
@@ -336,7 +608,21 @@
       "teamIds_historicos": [
         "507",
         "378"
-      ]
+      ],
+      "fuentes": {
+        "fpcv": {
+          "clubIds": [
+            "400"
+          ],
+          "teamIds": [
+            "507",
+            "378"
+          ],
+          "aliases": [
+            "Berserkers Odin"
+          ]
+        }
+      }
     },
     {
       "id": "berserkers_ragnarok",
@@ -345,20 +631,33 @@
       "escudo": "https://sidgad.cloud/fpcv/images/logos_clubes/116_2.png",
       "web": "",
       "descripcion": "",
-      "provincia": "",
-      "localidad": "",
-      "cp": "",
-      "direccion": "",
-      "instalacion": "",
-      "latitud": null,
-      "longitud": null,
+      "provincia": "Alicante",
+      "localidad": "Elche",
+      "cp": "03206",
+      "direccion": "Carrer Sax, 3, 03206 Elx, Alicante",
+      "instalacion": "Polideportivo El Toscar",
+      "latitud": 38.276062001029295,
+      "longitud": -0.7176194554904288,
       "activo": false,
       "name_short": "BER",
       "clubId": "116",
       "teamId_actual": "500",
       "teamIds_historicos": [
         "500"
-      ]
+      ],
+      "fuentes": {
+        "fpcv": {
+          "clubIds": [
+            "116"
+          ],
+          "teamIds": [
+            "500"
+          ],
+          "aliases": [
+            "Berserkers Ragnarok"
+          ]
+        }
+      }
     },
     {
       "id": "berserkers_thor",
@@ -367,20 +666,33 @@
       "escudo": "https://sidgad.cloud/fpcv/images/logos_clubes/116_2.png",
       "web": "",
       "descripcion": "",
-      "provincia": "",
-      "localidad": "",
-      "cp": "",
-      "direccion": "",
-      "instalacion": "",
-      "latitud": null,
-      "longitud": null,
+      "provincia": "Alicante",
+      "localidad": "Elche",
+      "cp": "03206",
+      "direccion": "Carrer Sax, 3, 03206 Elx, Alicante",
+      "instalacion": "Polideportivo El Toscar",
+      "latitud": 38.276062001029295,
+      "longitud": -0.7176194554904288,
       "activo": false,
       "name_short": "THOR",
       "clubId": "116",
       "teamId_actual": "380",
       "teamIds_historicos": [
         "380"
-      ]
+      ],
+      "fuentes": {
+        "fpcv": {
+          "clubIds": [
+            "116"
+          ],
+          "teamIds": [
+            "380"
+          ],
+          "aliases": [
+            "Berserkers Thor"
+          ]
+        }
+      }
     },
     {
       "id": "chl_san_vicente",
@@ -404,7 +716,22 @@
         "69",
         "118",
         "86"
-      ]
+      ],
+      "fuentes": {
+        "fpcv": {
+          "clubIds": [
+            "92"
+          ],
+          "teamIds": [
+            "69",
+            "118",
+            "86"
+          ],
+          "aliases": [
+            "CHL San Vicente"
+          ]
+        }
+      }
     },
     {
       "id": "cph_skulls_plata",
@@ -416,10 +743,10 @@
       "provincia": "Valencia",
       "localidad": "Almàssera",
       "cp": "46132",
-      "direccion": "",
-      "instalacion": "",
-      "latitud": null,
-      "longitud": null,
+      "direccion": "Avinguda Drets Humans, 72, 46132 Almàssera, Valencia",
+      "instalacion": "Camp d'hoquei d'Almàssera",
+      "latitud": 39.51553127590253,
+      "longitud": -0.3583942625470869,
       "activo": false,
       "name_short": "SKUL",
       "clubId": "70",
@@ -427,7 +754,21 @@
       "teamIds_historicos": [
         "734",
         "594"
-      ]
+      ],
+      "fuentes": {
+        "fpcv": {
+          "clubIds": [
+            "70"
+          ],
+          "teamIds": [
+            "734",
+            "594"
+          ],
+          "aliases": [
+            "CPH Skulls Plata"
+          ]
+        }
+      }
     },
     {
       "id": "crackens_mislata",
@@ -439,10 +780,10 @@
       "provincia": "Valencia",
       "localidad": "Mislata",
       "cp": "46920",
-      "direccion": "",
-      "instalacion": "",
-      "latitud": null,
-      "longitud": null,
+      "direccion": "Cam. Molino del Sol, s/n, 46920 Mislata, Valencia",
+      "instalacion": "Pabellón Polideportivo",
+      "latitud": 39.479217025023,
+      "longitud": -0.41451845248968,
       "activo": true,
       "name_short": "CRACK",
       "clubId": "24",
@@ -454,7 +795,25 @@
         "724",
         "634",
         "609"
-      ]
+      ],
+      "fuentes": {
+        "fpcv": {
+          "clubIds": [
+            "24"
+          ],
+          "teamIds": [
+            "834",
+            "832",
+            "735",
+            "724",
+            "634",
+            "609"
+          ],
+          "aliases": [
+            "Crackens Mislata"
+          ]
+        }
+      }
     },
     {
       "id": "diablos_mislata",
@@ -466,10 +825,10 @@
       "provincia": "Valencia",
       "localidad": "Mislata",
       "cp": "46920",
-      "direccion": "",
-      "instalacion": "",
-      "latitud": null,
-      "longitud": null,
+      "direccion": "Cam. Molino del Sol, s/n, 46920 Mislata, Valencia",
+      "instalacion": "Pabellón Polideportivo",
+      "latitud": 39.479217025023,
+      "longitud": -0.41451845248968,
       "activo": true,
       "name_short": "DIA",
       "clubId": "112",
@@ -515,7 +874,72 @@
         "177",
         "194",
         "197"
-      ]
+      ],
+      "fuentes": {
+        "fpcv": {
+          "clubIds": [
+            "112"
+          ],
+          "teamIds": [
+            "838",
+            "796",
+            "777",
+            "764",
+            "759",
+            "663",
+            "679",
+            "655",
+            "697",
+            "723",
+            "523",
+            "532",
+            "621",
+            "622",
+            "607",
+            "414",
+            "423",
+            "439",
+            "447",
+            "476",
+            "497",
+            "239",
+            "247",
+            "259",
+            "272",
+            "296",
+            "304",
+            "310",
+            "371",
+            "338",
+            "365",
+            "376",
+            "43",
+            "53",
+            "65",
+            "98",
+            "105",
+            "177",
+            "194",
+            "197"
+          ],
+          "aliases": [
+            "Diablos Mislata"
+          ]
+        },
+        "rfep": {
+          "clubIds": [
+            "16"
+          ],
+          "teamIds": [
+            "3781",
+            "3782"
+          ],
+          "aliases": [
+            "CH LOS DIABLOS DE MISLATA",
+            "DIABLOS MISLATA"
+          ]
+        }
+      }
     },
     {
       "id": "diablos_mislata_a",
@@ -527,10 +951,10 @@
       "provincia": "Valencia",
       "localidad": "Mislata",
       "cp": "46920",
-      "direccion": "",
-      "instalacion": "",
-      "latitud": null,
-      "longitud": null,
+      "direccion": "Cam. Molino del Sol, s/n, 46920 Mislata, Valencia",
+      "instalacion": "Pabellón Polideportivo",
+      "latitud": 39.479217025023,
+      "longitud": -0.41451845248968,
       "activo": false,
       "name_short": "DIA",
       "clubId": "112",
@@ -538,7 +962,21 @@
       "teamIds_historicos": [
         "730",
         "631"
-      ]
+      ],
+      "fuentes": {
+        "fpcv": {
+          "clubIds": [
+            "112"
+          ],
+          "teamIds": [
+            "730",
+            "631"
+          ],
+          "aliases": [
+            "Diablos Mislata A"
+          ]
+        }
+      }
     },
     {
       "id": "diablos_mislata_b",
@@ -550,17 +988,30 @@
       "provincia": "Valencia",
       "localidad": "Mislata",
       "cp": "46920",
-      "direccion": "",
-      "instalacion": "",
-      "latitud": null,
-      "longitud": null,
+      "direccion": "Cam. Molino del Sol, s/n, 46920 Mislata, Valencia",
+      "instalacion": "Pabellón Polideportivo",
+      "latitud": 39.479217025023,
+      "longitud": -0.41451845248968,
       "activo": false,
       "name_short": "DIAB",
       "clubId": "112",
       "teamId_actual": "632",
       "teamIds_historicos": [
         "632"
-      ]
+      ],
+      "fuentes": {
+        "fpcv": {
+          "clubIds": [
+            "112"
+          ],
+          "teamIds": [
+            "632"
+          ],
+          "aliases": [
+            "Diablos Mislata B"
+          ]
+        }
+      }
     },
     {
       "id": "diablos_mislata_blanco",
@@ -572,17 +1023,30 @@
       "provincia": "Valencia",
       "localidad": "Mislata",
       "cp": "46920",
-      "direccion": "",
-      "instalacion": "",
-      "latitud": null,
-      "longitud": null,
+      "direccion": "Cam. Molino del Sol, s/n, 46920 Mislata, Valencia",
+      "instalacion": "Pabellón Polideportivo",
+      "latitud": 39.479217025023,
+      "longitud": -0.41451845248968,
       "activo": false,
       "name_short": "MISB",
       "clubId": "112",
       "teamId_actual": "159",
       "teamIds_historicos": [
         "159"
-      ]
+      ],
+      "fuentes": {
+        "fpcv": {
+          "clubIds": [
+            "112"
+          ],
+          "teamIds": [
+            "159"
+          ],
+          "aliases": [
+            "Diablos Mislata Blanco"
+          ]
+        }
+      }
     },
     {
       "id": "diablos_mislata_rojo",
@@ -594,17 +1058,30 @@
       "provincia": "Valencia",
       "localidad": "Mislata",
       "cp": "46920",
-      "direccion": "",
-      "instalacion": "",
-      "latitud": null,
-      "longitud": null,
+      "direccion": "Cam. Molino del Sol, s/n, 46920 Mislata, Valencia",
+      "instalacion": "Pabellón Polideportivo",
+      "latitud": 39.479217025023,
+      "longitud": -0.41451845248968,
       "activo": false,
       "name_short": "MISR",
       "clubId": "112",
       "teamId_actual": "160",
       "teamIds_historicos": [
         "160"
-      ]
+      ],
+      "fuentes": {
+        "fpcv": {
+          "clubIds": [
+            "112"
+          ],
+          "teamIds": [
+            "160"
+          ],
+          "aliases": [
+            "Diablos Mislata Rojo"
+          ]
+        }
+      }
     },
     {
       "id": "dinos_borriol_a",
@@ -616,17 +1093,30 @@
       "provincia": "Castellón",
       "localidad": "Borriol",
       "cp": "12190",
-      "direccion": "",
-      "instalacion": "Pista de Borriol",
-      "latitud": null,
-      "longitud": null,
+      "direccion": "C. d'Henri Bouché, 27, 12190 Borriol, Castelló",
+      "instalacion": "Poliesportiu municipal",
+      "latitud": 40.04511154241379,
+      "longitud": -0.06492911758751474,
       "activo": false,
       "name_short": "DINOA",
       "clubId": "115",
       "teamId_actual": "514",
       "teamIds_historicos": [
         "514"
-      ]
+      ],
+      "fuentes": {
+        "fpcv": {
+          "clubIds": [
+            "115"
+          ],
+          "teamIds": [
+            "514"
+          ],
+          "aliases": [
+            "Dinos Borriol A"
+          ]
+        }
+      }
     },
     {
       "id": "dinos_borriol_b",
@@ -638,17 +1128,30 @@
       "provincia": "Castellón",
       "localidad": "Borriol",
       "cp": "12190",
-      "direccion": "",
-      "instalacion": "Pista de Borriol",
-      "latitud": null,
-      "longitud": null,
+      "direccion": "C. d'Henri Bouché, 27, 12190 Borriol, Castelló",
+      "instalacion": "Poliesportiu municipal",
+      "latitud": 40.04511154241379,
+      "longitud": -0.06492911758751474,
       "activo": false,
       "name_short": "DINOB",
       "clubId": "115",
       "teamId_actual": "515",
       "teamIds_historicos": [
         "515"
-      ]
+      ],
+      "fuentes": {
+        "fpcv": {
+          "clubIds": [
+            "115"
+          ],
+          "teamIds": [
+            "515"
+          ],
+          "aliases": [
+            "Dinos Borriol B"
+          ]
+        }
+      }
     },
     {
       "id": "dragons_el_puig",
@@ -660,10 +1163,10 @@
       "provincia": "Valencia",
       "localidad": "El Puig de Santa Maria",
       "cp": "46540",
-      "direccion": "",
-      "instalacion": "",
-      "latitud": null,
-      "longitud": null,
+      "direccion": "Av. de l'Esport, 46540 El Puig de Santa Maria, Valencia",
+      "instalacion": "Polideportivo La Pedrera",
+      "latitud": 39.592295352276984,
+      "longitud": -0.2954984426739969,
       "activo": true,
       "name_short": "PUIG",
       "clubId": "114",
@@ -704,7 +1207,54 @@
         "183",
         "214",
         "224"
-      ]
+      ],
+      "fuentes": {
+        "fpcv": {
+          "clubIds": [
+            "114"
+          ],
+          "teamIds": [
+            "805",
+            "797",
+            "761",
+            "849",
+            "664",
+            "682",
+            "699",
+            "524",
+            "534",
+            "619",
+            "625",
+            "427",
+            "440",
+            "453",
+            "483",
+            "408",
+            "250",
+            "255",
+            "275",
+            "307",
+            "312",
+            "373",
+            "335",
+            "349",
+            "363",
+            "390",
+            "38",
+            "55",
+            "67",
+            "90",
+            "107",
+            "178",
+            "183",
+            "214",
+            "224"
+          ],
+          "aliases": [
+            "Dragons el Puig"
+          ]
+        }
+      }
     },
     {
       "id": "dragons_el_puig_blanco",
@@ -716,10 +1266,10 @@
       "provincia": "Valencia",
       "localidad": "El Puig de Santa Maria",
       "cp": "46540",
-      "direccion": "",
-      "instalacion": "",
-      "latitud": null,
-      "longitud": null,
+      "direccion": "Av. de l'Esport, 46540 El Puig de Santa Maria, Valencia",
+      "instalacion": "Polideportivo La Pedrera",
+      "latitud": 39.592295352276984,
+      "longitud": -0.2954984426739969,
       "activo": true,
       "name_short": "PUIGB",
       "clubId": "114",
@@ -729,7 +1279,23 @@
         "848",
         "748",
         "644"
-      ]
+      ],
+      "fuentes": {
+        "fpcv": {
+          "clubIds": [
+            "114"
+          ],
+          "teamIds": [
+            "783",
+            "848",
+            "748",
+            "644"
+          ],
+          "aliases": [
+            "Dragons el Puig Blanco"
+          ]
+        }
+      }
     },
     {
       "id": "dragons_el_puig_negro",
@@ -741,10 +1307,10 @@
       "provincia": "Valencia",
       "localidad": "El Puig de Santa Maria",
       "cp": "46540",
-      "direccion": "",
-      "instalacion": "",
-      "latitud": null,
-      "longitud": null,
+      "direccion": "Av. de l'Esport, 46540 El Puig de Santa Maria, Valencia",
+      "instalacion": "Polideportivo La Pedrera",
+      "latitud": 39.592295352276984,
+      "longitud": -0.2954984426739969,
       "activo": true,
       "name_short": "PUIGN",
       "clubId": "114",
@@ -755,7 +1321,24 @@
         "657",
         "645",
         "204"
-      ]
+      ],
+      "fuentes": {
+        "fpcv": {
+          "clubIds": [
+            "114"
+          ],
+          "teamIds": [
+            "784",
+            "765",
+            "657",
+            "645",
+            "204"
+          ],
+          "aliases": [
+            "Dragons el Puig Negro"
+          ]
+        }
+      }
     },
     {
       "id": "dragons_el_puig_rojo",
@@ -767,17 +1350,30 @@
       "provincia": "Valencia",
       "localidad": "El Puig de Santa Maria",
       "cp": "46540",
-      "direccion": "",
-      "instalacion": "",
-      "latitud": null,
-      "longitud": null,
+      "direccion": "Av. de l'Esport, 46540 El Puig de Santa Maria, Valencia",
+      "instalacion": "Polideportivo La Pedrera",
+      "latitud": 39.592295352276984,
+      "longitud": -0.2954984426739969,
       "activo": false,
       "name_short": "PUIGR",
       "clubId": "114",
       "teamId_actual": "203",
       "teamIds_historicos": [
         "203"
-      ]
+      ],
+      "fuentes": {
+        "fpcv": {
+          "clubIds": [
+            "114"
+          ],
+          "teamIds": [
+            "203"
+          ],
+          "aliases": [
+            "Dragons el Puig Rojo"
+          ]
+        }
+      }
     },
     {
       "id": "fighters_vila_real",
@@ -789,10 +1385,10 @@
       "provincia": "Castellón",
       "localidad": "Vila-real",
       "cp": "12540",
-      "direccion": "",
-      "instalacion": "",
-      "latitud": null,
-      "longitud": null,
+      "direccion": "Carrer Riu Anna, S/N, 12540 Vila-real, Castelló",
+      "instalacion": "Pabellón Melilla",
+      "latitud": 39.944226575933754,
+      "longitud": -0.11310158973168077,
       "activo": true,
       "name_short": "VILA",
       "clubId": "94",
@@ -806,7 +1402,27 @@
         "385",
         "87",
         "216"
-      ]
+      ],
+      "fuentes": {
+        "fpcv": {
+          "clubIds": [
+            "94"
+          ],
+          "teamIds": [
+            "818",
+            "718",
+            "488",
+            "301",
+            "319",
+            "385",
+            "87",
+            "216"
+          ],
+          "aliases": [
+            "Fighters Vila-real"
+          ]
+        }
+      }
     },
     {
       "id": "hc_barracudas",
@@ -818,17 +1434,30 @@
       "provincia": "Castellón",
       "localidad": "Oropesa del Mar",
       "cp": "12594",
-      "direccion": "",
-      "instalacion": "",
-      "latitud": null,
-      "longitud": null,
+      "direccion": "Avinguda de la Mar, 18, 12594 Orpesa, Castelló",
+      "instalacion": "POLIDEPORTIVO CARLOS TAULÉ",
+      "latitud": 40.09395238099817,
+      "longitud": 0.14008979078132539,
       "activo": true,
       "name_short": "HCB",
       "clubId": "100",
       "teamId_actual": "843",
       "teamIds_historicos": [
         "843"
-      ]
+      ],
+      "fuentes": {
+        "fpcv": {
+          "clubIds": [
+            "100"
+          ],
+          "teamIds": [
+            "843"
+          ],
+          "aliases": [
+            "HC Barracudas"
+          ]
+        }
+      }
     },
     {
       "id": "hc_castellon",
@@ -840,10 +1469,10 @@
       "provincia": "Castellón",
       "localidad": "Castellón de la Plana",
       "cp": "12001",
-      "direccion": "",
-      "instalacion": "",
-      "latitud": null,
-      "longitud": null,
+      "direccion": "Calle Ctra. Ribesalbes, s/n, 12006 Castellón de la Plana, Castellón",
+      "instalacion": "Instalaciones Deportivas Gaetà Huguet",
+      "latitud": 39.982535251437355,
+      "longitud": -0.062081890024188326,
       "activo": true,
       "name_short": "HCC",
       "clubId": "75",
@@ -887,7 +1516,70 @@
         "182",
         "207",
         "232"
-      ]
+      ],
+      "fuentes": {
+        "fpcv": {
+          "clubIds": [
+            "75"
+          ],
+          "teamIds": [
+            "841",
+            "814",
+            "807",
+            "798",
+            "782",
+            "772",
+            "671",
+            "687",
+            "692",
+            "702",
+            "711",
+            "728",
+            "611",
+            "620",
+            "623",
+            "566",
+            "576",
+            "588",
+            "420",
+            "436",
+            "443",
+            "458",
+            "466",
+            "473",
+            "243",
+            "263",
+            "278",
+            "287",
+            "293",
+            "31",
+            "73",
+            "79",
+            "94",
+            "136",
+            "141",
+            "182",
+            "207",
+            "232"
+          ],
+          "aliases": [
+            "HC Castellón"
+          ]
+        },
+        "rfep": {
+          "clubIds": [
+            "4"
+          ],
+          "teamIds": [
+            "3722"
+          ],
+          "aliases": [
+            "HOCKEY CLUB CASTELLON",
+            "HOCKEY LINEA CASTELLON",
+            "HC CASTELLON"
+          ]
+        }
+      }
     },
     {
       "id": "hc_castellon_a",
@@ -899,17 +1591,30 @@
       "provincia": "Castellón",
       "localidad": "Castellón de la Plana",
       "cp": "12001",
-      "direccion": "",
-      "instalacion": "",
-      "latitud": null,
-      "longitud": null,
+      "direccion": "Calle Ctra. Ribesalbes, s/n, 12006 Castellón de la Plana, Castellón",
+      "instalacion": "Instalaciones Deportivas Gaetà Huguet",
+      "latitud": 39.982535251437355,
+      "longitud": -0.062081890024188326,
       "activo": false,
       "name_short": "HCCA",
       "clubId": "75",
       "teamId_actual": "59",
       "teamIds_historicos": [
         "59"
-      ]
+      ],
+      "fuentes": {
+        "fpcv": {
+          "clubIds": [
+            "75"
+          ],
+          "teamIds": [
+            "59"
+          ],
+          "aliases": [
+            "HC Castellón A"
+          ]
+        }
+      }
     },
     {
       "id": "hc_castellon_b",
@@ -921,17 +1626,30 @@
       "provincia": "Castellón",
       "localidad": "Castellón de la Plana",
       "cp": "12001",
-      "direccion": "",
-      "instalacion": "",
-      "latitud": null,
-      "longitud": null,
+      "direccion": "Calle Ctra. Ribesalbes, s/n, 12006 Castellón de la Plana, Castellón",
+      "instalacion": "Instalaciones Deportivas Gaetà Huguet",
+      "latitud": 39.982535251437355,
+      "longitud": -0.062081890024188326,
       "activo": false,
       "name_short": "HCCB",
       "clubId": "75",
       "teamId_actual": "117",
       "teamIds_historicos": [
         "117"
-      ]
+      ],
+      "fuentes": {
+        "fpcv": {
+          "clubIds": [
+            "75"
+          ],
+          "teamIds": [
+            "117"
+          ],
+          "aliases": [
+            "HC Castellón B"
+          ]
+        }
+      }
     },
     {
       "id": "halcones_torrevieja",
@@ -943,10 +1661,10 @@
       "provincia": "Alicante",
       "localidad": "Torrevieja",
       "cp": "03181",
-      "direccion": "",
-      "instalacion": "",
-      "latitud": null,
-      "longitud": null,
+      "direccion": "Av. Monge y Bielsa, 8, 03181 Torrevieja, Alicante",
+      "instalacion": "Pavelló Cecilio Gallego",
+      "latitud": 37.994514131858736,
+      "longitud": -0.6751788614878128,
       "activo": true,
       "name_short": "HAL",
       "clubId": "113",
@@ -993,7 +1711,60 @@
         "173",
         "206",
         "219"
-      ]
+      ],
+      "fuentes": {
+        "fpcv": {
+          "clubIds": [
+            "113"
+          ],
+          "teamIds": [
+            "819",
+            "811",
+            "791",
+            "787",
+            "767",
+            "760",
+            "666",
+            "688",
+            "713",
+            "754",
+            "614",
+            "541",
+            "555",
+            "570",
+            "579",
+            "646",
+            "426",
+            "432",
+            "448",
+            "462",
+            "469",
+            "477",
+            "248",
+            "256",
+            "273",
+            "283",
+            "297",
+            "348",
+            "362",
+            "331",
+            "352",
+            "400",
+            "36",
+            "52",
+            "76",
+            "82",
+            "99",
+            "142",
+            "173",
+            "206",
+            "219"
+          ],
+          "aliases": [
+            "Halcones Torrevieja"
+          ]
+        }
+      }
     },
     {
       "id": "halcones_torrevieja_a",
@@ -1005,17 +1776,30 @@
       "provincia": "Alicante",
       "localidad": "Torrevieja",
       "cp": "03181",
-      "direccion": "",
-      "instalacion": "",
-      "latitud": null,
-      "longitud": null,
+      "direccion": "Av. Monge y Bielsa, 8, 03181 Torrevieja, Alicante",
+      "instalacion": "Pavelló Cecilio Gallego",
+      "latitud": 37.994514131858736,
+      "longitud": -0.6751788614878128,
       "activo": false,
       "name_short": "HALA",
       "clubId": "113",
       "teamId_actual": "590",
       "teamIds_historicos": [
         "590"
-      ]
+      ],
+      "fuentes": {
+        "fpcv": {
+          "clubIds": [
+            "113"
+          ],
+          "teamIds": [
+            "590"
+          ],
+          "aliases": [
+            "Halcones Torrevieja A"
+          ]
+        }
+      }
     },
     {
       "id": "halcones_torrevieja_b",
@@ -1027,17 +1811,30 @@
       "provincia": "Alicante",
       "localidad": "Torrevieja",
       "cp": "03181",
-      "direccion": "",
-      "instalacion": "",
-      "latitud": null,
-      "longitud": null,
+      "direccion": "Av. Monge y Bielsa, 8, 03181 Torrevieja, Alicante",
+      "instalacion": "Pavelló Cecilio Gallego",
+      "latitud": 37.994514131858736,
+      "longitud": -0.6751788614878128,
       "activo": false,
       "name_short": "HALB",
       "clubId": "113",
       "teamId_actual": "591",
       "teamIds_historicos": [
         "591"
-      ]
+      ],
+      "fuentes": {
+        "fpcv": {
+          "clubIds": [
+            "113"
+          ],
+          "teamIds": [
+            "591"
+          ],
+          "aliases": [
+            "Halcones Torrevieja B"
+          ]
+        }
+      }
     },
     {
       "id": "halcones_torrevieja_blue",
@@ -1049,10 +1846,10 @@
       "provincia": "Alicante",
       "localidad": "Torrevieja",
       "cp": "03181",
-      "direccion": "",
-      "instalacion": "",
-      "latitud": null,
-      "longitud": null,
+      "direccion": "Av. Monge y Bielsa, 8, 03181 Torrevieja, Alicante",
+      "instalacion": "Pavelló Cecilio Gallego",
+      "latitud": 37.994514131858736,
+      "longitud": -0.6751788614878128,
       "activo": true,
       "name_short": "HALB",
       "clubId": "113",
@@ -1063,7 +1860,24 @@
         "690",
         "704",
         "731"
-      ]
+      ],
+      "fuentes": {
+        "fpcv": {
+          "clubIds": [
+            "113"
+          ],
+          "teamIds": [
+            "839",
+            "802",
+            "690",
+            "704",
+            "731"
+          ],
+          "aliases": [
+            "Halcones Torrevieja Blue"
+          ]
+        }
+      }
     },
     {
       "id": "halcones_torrevieja_white",
@@ -1075,10 +1889,10 @@
       "provincia": "Alicante",
       "localidad": "Torrevieja",
       "cp": "03181",
-      "direccion": "",
-      "instalacion": "",
-      "latitud": null,
-      "longitud": null,
+      "direccion": "Av. Monge y Bielsa, 8, 03181 Torrevieja, Alicante",
+      "instalacion": "Pavelló Cecilio Gallego",
+      "latitud": 37.994514131858736,
+      "longitud": -0.6751788614878128,
       "activo": true,
       "name_short": "HALW",
       "clubId": "113",
@@ -1089,7 +1903,24 @@
         "698",
         "744",
         "738"
-      ]
+      ],
+      "fuentes": {
+        "fpcv": {
+          "clubIds": [
+            "113"
+          ],
+          "teamIds": [
+            "840",
+            "803",
+            "698",
+            "744",
+            "738"
+          ],
+          "aliases": [
+            "Halcones Torrevieja White"
+          ]
+        }
+      }
     },
     {
       "id": "hockey_sesion_mislata",
@@ -1101,10 +1932,10 @@
       "provincia": "Valencia",
       "localidad": "Mislata",
       "cp": "46920",
-      "direccion": "",
-      "instalacion": "",
-      "latitud": null,
-      "longitud": null,
+      "direccion": "Cam. Molino del Sol, s/n, 46920 Mislata, Valencia",
+      "instalacion": "Pabellón Polideportivo",
+      "latitud": 39.479217025023,
+      "longitud": -0.41451845248968,
       "activo": false,
       "name_short": "HSM",
       "clubId": "24",
@@ -1125,7 +1956,34 @@
         "162",
         "180",
         "205"
-      ]
+      ],
+      "fuentes": {
+        "fpcv": {
+          "clubIds": [
+            "24"
+          ],
+          "teamIds": [
+            "441",
+            "428",
+            "499",
+            "251",
+            "260",
+            "313",
+            "374",
+            "334",
+            "346",
+            "381",
+            "57",
+            "91",
+            "162",
+            "180",
+            "205"
+          ],
+          "aliases": [
+            "Hockey Sesion Mislata"
+          ]
+        }
+      }
     },
     {
       "id": "las_fieras",
@@ -1147,7 +2005,20 @@
       "teamId_actual": "513",
       "teamIds_historicos": [
         "513"
-      ]
+      ],
+      "fuentes": {
+        "fpcv": {
+          "clubIds": [
+            "405"
+          ],
+          "teamIds": [
+            "513"
+          ],
+          "aliases": [
+            "Las Fieras"
+          ]
+        }
+      }
     },
     {
       "id": "llops_vila_real",
@@ -1159,10 +2030,10 @@
       "provincia": "Castellón",
       "localidad": "Vila-real",
       "cp": "12540",
-      "direccion": "",
-      "instalacion": "",
-      "latitud": null,
-      "longitud": null,
+      "direccion": "Carrer Riu Anna, S/N, 12540 Vila-real, Castelló",
+      "instalacion": "Pabellón Melilla",
+      "latitud": 39.944226575933754,
+      "longitud": -0.11310158973168077,
       "activo": true,
       "name_short": "VILA",
       "clubId": "94",
@@ -1221,7 +2092,86 @@
         "211",
         "226",
         "233"
-      ]
+      ],
+      "fuentes": {
+        "fpcv": {
+          "clubIds": [
+            "94"
+          ],
+          "teamIds": [
+            "801",
+            "790",
+            "786",
+            "775",
+            "816",
+            "662",
+            "678",
+            "693",
+            "703",
+            "712",
+            "612",
+            "617",
+            "624",
+            "567",
+            "577",
+            "653",
+            "411",
+            "421",
+            "438",
+            "505",
+            "460",
+            "467",
+            "237",
+            "245",
+            "258",
+            "264",
+            "280",
+            "294",
+            "309",
+            "368",
+            "340",
+            "343",
+            "364",
+            "332",
+            "353",
+            "406",
+            "393",
+            "33",
+            "41",
+            "51",
+            "62",
+            "74",
+            "80",
+            "96",
+            "104",
+            "137",
+            "163",
+            "176",
+            "185",
+            "199",
+            "211",
+            "226",
+            "233"
+          ],
+          "aliases": [
+            "Llops Vila-real"
+          ]
+        },
+        "rfep": {
+          "clubIds": [
+            "23"
+          ],
+          "teamIds": [
+            "3810",
+            "3811"
+          ],
+          "aliases": [
+            "CP VILA-REAL",
+            "LLOPS CP VILA-REAL",
+            "LLOPS VILA-REAL"
+          ]
+        }
+      }
     },
     {
       "id": "llops_vila_real_a",
@@ -1233,10 +2183,10 @@
       "provincia": "Castellón",
       "localidad": "Vila-real",
       "cp": "12540",
-      "direccion": "",
-      "instalacion": "",
-      "latitud": null,
-      "longitud": null,
+      "direccion": "Carrer Riu Anna, S/N, 12540 Vila-real, Castelló",
+      "instalacion": "Pabellón Melilla",
+      "latitud": 39.944226575933754,
+      "longitud": -0.11310158973168077,
       "activo": true,
       "name_short": "VILA",
       "clubId": "94",
@@ -1247,7 +2197,24 @@
         "592",
         "647",
         "474"
-      ]
+      ],
+      "fuentes": {
+        "fpcv": {
+          "clubIds": [
+            "94"
+          ],
+          "teamIds": [
+            "836",
+            "729",
+            "592",
+            "647",
+            "474"
+          ],
+          "aliases": [
+            "Llops Vila-real A"
+          ]
+        }
+      }
     },
     {
       "id": "llops_vila_real_b",
@@ -1259,10 +2226,10 @@
       "provincia": "Castellón",
       "localidad": "Vila-real",
       "cp": "12540",
-      "direccion": "",
-      "instalacion": "",
-      "latitud": null,
-      "longitud": null,
+      "direccion": "Carrer Riu Anna, S/N, 12540 Vila-real, Castelló",
+      "instalacion": "Pabellón Melilla",
+      "latitud": 39.944226575933754,
+      "longitud": -0.11310158973168077,
       "activo": true,
       "name_short": "VILAB",
       "clubId": "94",
@@ -1273,7 +2240,24 @@
         "593",
         "648",
         "481"
-      ]
+      ],
+      "fuentes": {
+        "fpcv": {
+          "clubIds": [
+            "94"
+          ],
+          "teamIds": [
+            "837",
+            "736",
+            "593",
+            "648",
+            "481"
+          ],
+          "aliases": [
+            "Llops Vila-real B"
+          ]
+        }
+      }
     },
     {
       "id": "llops_vila_real_c",
@@ -1285,17 +2269,30 @@
       "provincia": "Castellón",
       "localidad": "Vila-real",
       "cp": "12540",
-      "direccion": "",
-      "instalacion": "",
-      "latitud": null,
-      "longitud": null,
+      "direccion": "Carrer Riu Anna, S/N, 12540 Vila-real, Castelló",
+      "instalacion": "Pabellón Melilla",
+      "latitud": 39.944226575933754,
+      "longitud": -0.11310158973168077,
       "activo": false,
       "name_short": "VILAC",
       "clubId": "94",
       "teamId_actual": "747",
       "teamIds_historicos": [
         "747"
-      ]
+      ],
+      "fuentes": {
+        "fpcv": {
+          "clubIds": [
+            "94"
+          ],
+          "teamIds": [
+            "747"
+          ],
+          "aliases": [
+            "Llops Vila-real C"
+          ]
+        }
+      }
     },
     {
       "id": "megalodons_nules",
@@ -1307,10 +2304,10 @@
       "provincia": "Castellón",
       "localidad": "Nules",
       "cp": "12520",
-      "direccion": "",
-      "instalacion": "",
-      "latitud": null,
-      "longitud": null,
+      "direccion": "Carrer Rambleta, 12520 Nules, Castelló",
+      "instalacion": "Club patinatge Taurons de Nules",
+      "latitud": 39.84694063959087,
+      "longitud": -0.16266880871203432,
       "activo": false,
       "name_short": "MEGA",
       "clubId": "111",
@@ -1318,7 +2315,21 @@
       "teamIds_historicos": [
         "70",
         "193"
-      ]
+      ],
+      "fuentes": {
+        "fpcv": {
+          "clubIds": [
+            "111"
+          ],
+          "teamIds": [
+            "70",
+            "193"
+          ],
+          "aliases": [
+            "Megalodons Nules"
+          ]
+        }
+      }
     },
     {
       "id": "molina_panthers",
@@ -1342,7 +2353,22 @@
         "749",
         "642",
         "510"
-      ]
+      ],
+      "fuentes": {
+        "fpcv": {
+          "clubIds": [
+            "404"
+          ],
+          "teamIds": [
+            "749",
+            "642",
+            "510"
+          ],
+          "aliases": [
+            "Molina Panthers"
+          ]
+        }
+      }
     },
     {
       "id": "orcas_oropesa",
@@ -1354,10 +2380,10 @@
       "provincia": "Castellón",
       "localidad": "Oropesa del Mar",
       "cp": "12594",
-      "direccion": "",
-      "instalacion": "",
-      "latitud": null,
-      "longitud": null,
+      "direccion": "Avinguda de la Mar, 18, 12594 Orpesa, Castelló",
+      "instalacion": "POLIDEPORTIVO CARLOS TAULÉ",
+      "latitud": 40.09395238099817,
+      "longitud": 0.14008979078132539,
       "activo": false,
       "name_short": "ORCAS",
       "clubId": "100",
@@ -1371,7 +2397,27 @@
         "452",
         "471",
         "479"
-      ]
+      ],
+      "fuentes": {
+        "fpcv": {
+          "clubIds": [
+            "100"
+          ],
+          "teamIds": [
+            "706",
+            "715",
+            "756",
+            "572",
+            "595",
+            "452",
+            "471",
+            "479"
+          ],
+          "aliases": [
+            "Orcas Oropesa"
+          ]
+        }
+      }
     },
     {
       "id": "orcas_oropesa_a",
@@ -1383,17 +2429,30 @@
       "provincia": "Castellón",
       "localidad": "Oropesa del Mar",
       "cp": "12594",
-      "direccion": "",
-      "instalacion": "",
-      "latitud": null,
-      "longitud": null,
+      "direccion": "Avinguda de la Mar, 18, 12594 Orpesa, Castelló",
+      "instalacion": "POLIDEPORTIVO CARLOS TAULÉ",
+      "latitud": 40.09395238099817,
+      "longitud": 0.14008979078132539,
       "activo": false,
       "name_short": "ORCA",
       "clubId": "100",
       "teamId_actual": "733",
       "teamIds_historicos": [
         "733"
-      ]
+      ],
+      "fuentes": {
+        "fpcv": {
+          "clubIds": [
+            "100"
+          ],
+          "teamIds": [
+            "733"
+          ],
+          "aliases": [
+            "Orcas Oropesa A"
+          ]
+        }
+      }
     },
     {
       "id": "orcas_oropesa_b",
@@ -1405,17 +2464,30 @@
       "provincia": "Castellón",
       "localidad": "Oropesa del Mar",
       "cp": "12594",
-      "direccion": "",
-      "instalacion": "",
-      "latitud": null,
-      "longitud": null,
+      "direccion": "Avinguda de la Mar, 18, 12594 Orpesa, Castelló",
+      "instalacion": "POLIDEPORTIVO CARLOS TAULÉ",
+      "latitud": 40.09395238099817,
+      "longitud": 0.14008979078132539,
       "activo": false,
       "name_short": "ORCB",
       "clubId": "100",
       "teamId_actual": "740",
       "teamIds_historicos": [
         "740"
-      ]
+      ],
+      "fuentes": {
+        "fpcv": {
+          "clubIds": [
+            "100"
+          ],
+          "teamIds": [
+            "740"
+          ],
+          "aliases": [
+            "Orcas Oropesa B"
+          ]
+        }
+      }
     },
     {
       "id": "orcas_playas_de_oropesa",
@@ -1427,10 +2499,10 @@
       "provincia": "Castellón",
       "localidad": "Oropesa del Mar",
       "cp": "12594",
-      "direccion": "",
-      "instalacion": "",
-      "latitud": null,
-      "longitud": null,
+      "direccion": "Avinguda de la Mar, 18, 12594 Orpesa, Castelló",
+      "instalacion": "POLIDEPORTIVO CARLOS TAULÉ",
+      "latitud": 40.09395238099817,
+      "longitud": 0.14008979078132539,
       "activo": false,
       "name_short": "ORCA",
       "clubId": "100",
@@ -1443,7 +2515,26 @@
         "84",
         "101",
         "140"
-      ]
+      ],
+      "fuentes": {
+        "fpcv": {
+          "clubIds": [
+            "100"
+          ],
+          "teamIds": [
+            "290",
+            "274",
+            "299",
+            "54",
+            "84",
+            "101",
+            "140"
+          ],
+          "aliases": [
+            "Orcas Playas de Oropesa"
+          ]
+        }
+      }
     },
     {
       "id": "paquet_expres_san_vicente",
@@ -1466,7 +2557,21 @@
       "teamIds_historicos": [
         "190",
         "218"
-      ]
+      ],
+      "fuentes": {
+        "fpcv": {
+          "clubIds": [
+            "92"
+          ],
+          "teamIds": [
+            "190",
+            "218"
+          ],
+          "aliases": [
+            "Paquet Expres San Vicente"
+          ]
+        }
+      }
     },
     {
       "id": "puticornios",
@@ -1490,7 +2595,22 @@
         "751",
         "641",
         "512"
-      ]
+      ],
+      "fuentes": {
+        "fpcv": {
+          "clubIds": [
+            "6"
+          ],
+          "teamIds": [
+            "751",
+            "641",
+            "512"
+          ],
+          "aliases": [
+            "Puticornios"
+          ]
+        }
+      }
     },
     {
       "id": "roller_queen",
@@ -1512,7 +2632,20 @@
       "teamId_actual": "511",
       "teamIds_historicos": [
         "511"
-      ]
+      ],
+      "fuentes": {
+        "fpcv": {
+          "clubIds": [
+            "5"
+          ],
+          "teamIds": [
+            "511"
+          ],
+          "aliases": [
+            "Roller Queen"
+          ]
+        }
+      }
     },
     {
       "id": "roller_taurons",
@@ -1524,17 +2657,30 @@
       "provincia": "Castellón",
       "localidad": "Nules",
       "cp": "12520",
-      "direccion": "",
-      "instalacion": "",
-      "latitud": null,
-      "longitud": null,
+      "direccion": "Carrer Rambleta, 12520 Nules, Castelló",
+      "instalacion": "Club patinatge Taurons de Nules",
+      "latitud": 39.84694063959087,
+      "longitud": -0.16266880871203432,
       "activo": false,
       "name_short": "ROL",
       "clubId": "111",
       "teamId_actual": "755",
       "teamIds_historicos": [
         "755"
-      ]
+      ],
+      "fuentes": {
+        "fpcv": {
+          "clubIds": [
+            "111"
+          ],
+          "teamIds": [
+            "755"
+          ],
+          "aliases": [
+            "Roller Taurons"
+          ]
+        }
+      }
     },
     {
       "id": "seahorses",
@@ -1556,7 +2702,20 @@
       "teamId_actual": "639",
       "teamIds_historicos": [
         "639"
-      ]
+      ],
+      "fuentes": {
+        "fpcv": {
+          "clubIds": [
+            "407"
+          ],
+          "teamIds": [
+            "639"
+          ],
+          "aliases": [
+            "Seahorses"
+          ]
+        }
+      }
     },
     {
       "id": "skulls_2014",
@@ -1568,17 +2727,30 @@
       "provincia": "Valencia",
       "localidad": "Almàssera",
       "cp": "46132",
-      "direccion": "",
-      "instalacion": "",
-      "latitud": null,
-      "longitud": null,
+      "direccion": "Avinguda Drets Humans, 72, 46132 Almàssera, Valencia",
+      "instalacion": "Camp d'hoquei d'Almàssera",
+      "latitud": 39.51553127590253,
+      "longitud": -0.3583942625470869,
       "activo": true,
       "name_short": "SKUL14",
       "clubId": "70",
       "teamId_actual": "780",
       "teamIds_historicos": [
         "780"
-      ]
+      ],
+      "fuentes": {
+        "fpcv": {
+          "clubIds": [
+            "70"
+          ],
+          "teamIds": [
+            "780"
+          ],
+          "aliases": [
+            "Skulls 2014"
+          ]
+        }
+      }
     },
     {
       "id": "skulls_2015",
@@ -1590,10 +2762,10 @@
       "provincia": "Valencia",
       "localidad": "Almàssera",
       "cp": "46132",
-      "direccion": "",
-      "instalacion": "",
-      "latitud": null,
-      "longitud": null,
+      "direccion": "Avinguda Drets Humans, 72, 46132 Almàssera, Valencia",
+      "instalacion": "Camp d'hoquei d'Almàssera",
+      "latitud": 39.51553127590253,
+      "longitud": -0.3583942625470869,
       "activo": true,
       "name_short": "SKUL15",
       "clubId": "70",
@@ -1601,7 +2773,21 @@
       "teamIds_historicos": [
         "781",
         "670"
-      ]
+      ],
+      "fuentes": {
+        "fpcv": {
+          "clubIds": [
+            "70"
+          ],
+          "teamIds": [
+            "781",
+            "670"
+          ],
+          "aliases": [
+            "Skulls 2015"
+          ]
+        }
+      }
     },
     {
       "id": "skulls_2016",
@@ -1613,10 +2799,10 @@
       "provincia": "Valencia",
       "localidad": "Almàssera",
       "cp": "46132",
-      "direccion": "",
-      "instalacion": "",
-      "latitud": null,
-      "longitud": null,
+      "direccion": "Avinguda Drets Humans, 72, 46132 Almàssera, Valencia",
+      "instalacion": "Camp d'hoquei d'Almàssera",
+      "latitud": 39.51553127590253,
+      "longitud": -0.3583942625470869,
       "activo": true,
       "name_short": "SKUL16",
       "clubId": "70",
@@ -1624,7 +2810,21 @@
       "teamIds_historicos": [
         "774",
         "669"
-      ]
+      ],
+      "fuentes": {
+        "fpcv": {
+          "clubIds": [
+            "70"
+          ],
+          "teamIds": [
+            "774",
+            "669"
+          ],
+          "aliases": [
+            "Skulls 2016"
+          ]
+        }
+      }
     },
     {
       "id": "skulls_2017",
@@ -1636,17 +2836,30 @@
       "provincia": "Valencia",
       "localidad": "Almàssera",
       "cp": "46132",
-      "direccion": "",
-      "instalacion": "",
-      "latitud": null,
-      "longitud": null,
+      "direccion": "Avinguda Drets Humans, 72, 46132 Almàssera, Valencia",
+      "instalacion": "Camp d'hoquei d'Almàssera",
+      "latitud": 39.51553127590253,
+      "longitud": -0.3583942625470869,
       "activo": true,
       "name_short": "SKUL17",
       "clubId": "70",
       "teamId_actual": "773",
       "teamIds_historicos": [
         "773"
-      ]
+      ],
+      "fuentes": {
+        "fpcv": {
+          "clubIds": [
+            "70"
+          ],
+          "teamIds": [
+            "773"
+          ],
+          "aliases": [
+            "Skulls 2017"
+          ]
+        }
+      }
     },
     {
       "id": "skulls_almassera",
@@ -1658,10 +2871,10 @@
       "provincia": "Valencia",
       "localidad": "Almàssera",
       "cp": "46132",
-      "direccion": "",
-      "instalacion": "",
-      "latitud": null,
-      "longitud": null,
+      "direccion": "Avinguda Drets Humans, 72, 46132 Almàssera, Valencia",
+      "instalacion": "Camp d'hoquei d'Almàssera",
+      "latitud": 39.51553127590253,
+      "longitud": -0.3583942625470869,
       "activo": true,
       "name_short": "SKUL",
       "clubId": "70",
@@ -1705,7 +2918,74 @@
         "221",
         "231",
         "234"
-      ]
+      ],
+      "fuentes": {
+        "fpcv": {
+          "clubIds": [
+            "70"
+          ],
+          "teamIds": [
+            "842",
+            "815",
+            "808",
+            "763",
+            "660",
+            "716",
+            "721",
+            "578",
+            "582",
+            "431",
+            "461",
+            "468",
+            "475",
+            "238",
+            "246",
+            "288",
+            "295",
+            "317",
+            "321",
+            "323",
+            "325",
+            "336",
+            "392",
+            "396",
+            "401",
+            "34",
+            "42",
+            "75",
+            "81",
+            "88",
+            "97",
+            "138",
+            "157",
+            "210",
+            "213",
+            "221",
+            "231",
+            "234"
+          ],
+          "aliases": [
+            "Skulls Almàssera"
+          ]
+        },
+        "rfep": {
+          "clubIds": [
+            "223"
+          ],
+          "teamIds": [
+            "3729",
+            "3730",
+            "3844",
+            "3845",
+            "3846",
+            "3847"
+          ],
+          "aliases": [
+            "CPH SKULLS ALMASSERA",
+            "SKULLS ALMASSERA"
+          ]
+        }
+      }
     },
     {
       "id": "skulls_almassera_alpha",
@@ -1717,10 +2997,10 @@
       "provincia": "Valencia",
       "localidad": "Almàssera",
       "cp": "46132",
-      "direccion": "",
-      "instalacion": "",
-      "latitud": null,
-      "longitud": null,
+      "direccion": "Avinguda Drets Humans, 72, 46132 Almàssera, Valencia",
+      "instalacion": "Camp d'hoquei d'Almàssera",
+      "latitud": 39.51553127590253,
+      "longitud": -0.3583942625470869,
       "activo": false,
       "name_short": "SKUA",
       "clubId": "70",
@@ -1733,7 +3013,26 @@
         "369",
         "360",
         "386"
-      ]
+      ],
+      "fuentes": {
+        "fpcv": {
+          "clubIds": [
+            "70"
+          ],
+          "teamIds": [
+            "412",
+            "422",
+            "445",
+            "489",
+            "369",
+            "360",
+            "386"
+          ],
+          "aliases": [
+            "Skulls Almàssera Alpha"
+          ]
+        }
+      }
     },
     {
       "id": "skulls_almassera_alpha_2",
@@ -1745,17 +3044,30 @@
       "provincia": "Valencia",
       "localidad": "Almàssera",
       "cp": "46132",
-      "direccion": "",
-      "instalacion": "",
-      "latitud": null,
-      "longitud": null,
+      "direccion": "Avinguda Drets Humans, 72, 46132 Almàssera, Valencia",
+      "instalacion": "Camp d'hoquei d'Almàssera",
+      "latitud": 39.51553127590253,
+      "longitud": -0.3583942625470869,
       "activo": false,
       "name_short": "SKUA2",
       "clubId": "70",
       "teamId_actual": "450",
       "teamIds_historicos": [
         "450"
-      ]
+      ],
+      "fuentes": {
+        "fpcv": {
+          "clubIds": [
+            "70"
+          ],
+          "teamIds": [
+            "450"
+          ],
+          "aliases": [
+            "Skulls Almàssera Alpha 2"
+          ]
+        }
+      }
     },
     {
       "id": "skulls_almassera_beginning",
@@ -1767,10 +3079,10 @@
       "provincia": "Valencia",
       "localidad": "Almàssera",
       "cp": "46132",
-      "direccion": "",
-      "instalacion": "",
-      "latitud": null,
-      "longitud": null,
+      "direccion": "Avinguda Drets Humans, 72, 46132 Almàssera, Valencia",
+      "instalacion": "Camp d'hoquei d'Almàssera",
+      "latitud": 39.51553127590253,
+      "longitud": -0.3583942625470869,
       "activo": false,
       "name_short": "SKUBE",
       "clubId": "70",
@@ -1779,7 +3091,22 @@
         "271",
         "56",
         "202"
-      ]
+      ],
+      "fuentes": {
+        "fpcv": {
+          "clubIds": [
+            "70"
+          ],
+          "teamIds": [
+            "271",
+            "56",
+            "202"
+          ],
+          "aliases": [
+            "Skulls Almàssera Beginning"
+          ]
+        }
+      }
     },
     {
       "id": "skulls_almassera_beta",
@@ -1791,10 +3118,10 @@
       "provincia": "Valencia",
       "localidad": "Almàssera",
       "cp": "46132",
-      "direccion": "",
-      "instalacion": "",
-      "latitud": null,
-      "longitud": null,
+      "direccion": "Avinguda Drets Humans, 72, 46132 Almàssera, Valencia",
+      "instalacion": "Camp d'hoquei d'Almàssera",
+      "latitud": 39.51553127590253,
+      "longitud": -0.3583942625470869,
       "activo": false,
       "name_short": "SKUB",
       "clubId": "70",
@@ -1803,7 +3130,22 @@
         "370",
         "359",
         "387"
-      ]
+      ],
+      "fuentes": {
+        "fpcv": {
+          "clubIds": [
+            "70"
+          ],
+          "teamIds": [
+            "370",
+            "359",
+            "387"
+          ],
+          "aliases": [
+            "Skulls Almàssera Beta"
+          ]
+        }
+      }
     },
     {
       "id": "skulls_almassera_blanco",
@@ -1815,10 +3157,10 @@
       "provincia": "Valencia",
       "localidad": "Almàssera",
       "cp": "46132",
-      "direccion": "",
-      "instalacion": "",
-      "latitud": null,
-      "longitud": null,
+      "direccion": "Avinguda Drets Humans, 72, 46132 Almàssera, Valencia",
+      "instalacion": "Camp d'hoquei d'Almàssera",
+      "latitud": 39.51553127590253,
+      "longitud": -0.3583942625470869,
       "activo": false,
       "name_short": "SKUB",
       "clubId": "70",
@@ -1834,7 +3176,29 @@
         "179",
         "186",
         "201"
-      ]
+      ],
+      "fuentes": {
+        "fpcv": {
+          "clubIds": [
+            "70"
+          ],
+          "teamIds": [
+            "254",
+            "269",
+            "282",
+            "303",
+            "341",
+            "49",
+            "66",
+            "179",
+            "186",
+            "201"
+          ],
+          "aliases": [
+            "Skulls Almàssera Blanco"
+          ]
+        }
+      }
     },
     {
       "id": "skulls_almassera_c",
@@ -1846,17 +3210,30 @@
       "provincia": "Valencia",
       "localidad": "Almàssera",
       "cp": "46132",
-      "direccion": "",
-      "instalacion": "",
-      "latitud": null,
-      "longitud": null,
+      "direccion": "Avinguda Drets Humans, 72, 46132 Almàssera, Valencia",
+      "instalacion": "Camp d'hoquei d'Almàssera",
+      "latitud": 39.51553127590253,
+      "longitud": -0.3583942625470869,
       "activo": false,
       "name_short": "SKULC",
       "clubId": "70",
       "teamId_actual": "518",
       "teamIds_historicos": [
         "518"
-      ]
+      ],
+      "fuentes": {
+        "fpcv": {
+          "clubIds": [
+            "70"
+          ],
+          "teamIds": [
+            "518"
+          ],
+          "aliases": [
+            "Skulls Almàssera C"
+          ]
+        }
+      }
     },
     {
       "id": "skulls_almassera_gamma",
@@ -1868,10 +3245,10 @@
       "provincia": "Valencia",
       "localidad": "Almàssera",
       "cp": "46132",
-      "direccion": "",
-      "instalacion": "",
-      "latitud": null,
-      "longitud": null,
+      "direccion": "Avinguda Drets Humans, 72, 46132 Almàssera, Valencia",
+      "instalacion": "Camp d'hoquei d'Almàssera",
+      "latitud": 39.51553127590253,
+      "longitud": -0.3583942625470869,
       "activo": false,
       "name_short": "SKUG",
       "clubId": "70",
@@ -1882,7 +3259,24 @@
         "446",
         "490",
         "358"
-      ]
+      ],
+      "fuentes": {
+        "fpcv": {
+          "clubIds": [
+            "70"
+          ],
+          "teamIds": [
+            "413",
+            "425",
+            "446",
+            "490",
+            "358"
+          ],
+          "aliases": [
+            "Skulls Almàssera Gamma"
+          ]
+        }
+      }
     },
     {
       "id": "skulls_almassera_gamma_2",
@@ -1894,17 +3288,30 @@
       "provincia": "Valencia",
       "localidad": "Almàssera",
       "cp": "46132",
-      "direccion": "",
-      "instalacion": "",
-      "latitud": null,
-      "longitud": null,
+      "direccion": "Avinguda Drets Humans, 72, 46132 Almàssera, Valencia",
+      "instalacion": "Camp d'hoquei d'Almàssera",
+      "latitud": 39.51553127590253,
+      "longitud": -0.3583942625470869,
       "activo": false,
       "name_short": "SKUG2",
       "clubId": "70",
       "teamId_actual": "451",
       "teamIds_historicos": [
         "451"
-      ]
+      ],
+      "fuentes": {
+        "fpcv": {
+          "clubIds": [
+            "70"
+          ],
+          "teamIds": [
+            "451"
+          ],
+          "aliases": [
+            "Skulls Almàssera Gamma 2"
+          ]
+        }
+      }
     },
     {
       "id": "skulls_almassera_naranja",
@@ -1916,10 +3323,10 @@
       "provincia": "Valencia",
       "localidad": "Almàssera",
       "cp": "46132",
-      "direccion": "",
-      "instalacion": "",
-      "latitud": null,
-      "longitud": null,
+      "direccion": "Avinguda Drets Humans, 72, 46132 Almàssera, Valencia",
+      "instalacion": "Camp d'hoquei d'Almàssera",
+      "latitud": 39.51553127590253,
+      "longitud": -0.3583942625470869,
       "activo": false,
       "name_short": "SKUN",
       "clubId": "70",
@@ -1935,7 +3342,29 @@
         "172",
         "188",
         "195"
-      ]
+      ],
+      "fuentes": {
+        "fpcv": {
+          "clubIds": [
+            "70"
+          ],
+          "teamIds": [
+            "252",
+            "265",
+            "281",
+            "302",
+            "344",
+            "46",
+            "60",
+            "172",
+            "188",
+            "195"
+          ],
+          "aliases": [
+            "Skulls Almàssera Naranja"
+          ]
+        }
+      }
     },
     {
       "id": "skulls_alpha",
@@ -1947,10 +3376,10 @@
       "provincia": "Valencia",
       "localidad": "Almàssera",
       "cp": "46132",
-      "direccion": "",
-      "instalacion": "",
-      "latitud": null,
-      "longitud": null,
+      "direccion": "Avinguda Drets Humans, 72, 46132 Almàssera, Valencia",
+      "instalacion": "Camp d'hoquei d'Almàssera",
+      "latitud": 39.51553127590253,
+      "longitud": -0.3583942625470869,
       "activo": true,
       "name_short": "SKUA",
       "clubId": "70",
@@ -1969,7 +3398,32 @@
         "543",
         "552",
         "568"
-      ]
+      ],
+      "fuentes": {
+        "fpcv": {
+          "clubIds": [
+            "70"
+          ],
+          "teamIds": [
+            "822",
+            "794",
+            "779",
+            "768",
+            "665",
+            "681",
+            "691",
+            "708",
+            "521",
+            "529",
+            "543",
+            "552",
+            "568"
+          ],
+          "aliases": [
+            "Skulls Alpha"
+          ]
+        }
+      }
     },
     {
       "id": "skulls_beta",
@@ -1981,10 +3435,10 @@
       "provincia": "Valencia",
       "localidad": "Almàssera",
       "cp": "46132",
-      "direccion": "",
-      "instalacion": "",
-      "latitud": null,
-      "longitud": null,
+      "direccion": "Avinguda Drets Humans, 72, 46132 Almàssera, Valencia",
+      "instalacion": "Camp d'hoquei d'Almàssera",
+      "latitud": 39.51553127590253,
+      "longitud": -0.3583942625470869,
       "activo": true,
       "name_short": "SKULB",
       "clubId": "70",
@@ -1993,7 +3447,22 @@
         "823",
         "795",
         "685"
-      ]
+      ],
+      "fuentes": {
+        "fpcv": {
+          "clubIds": [
+            "70"
+          ],
+          "teamIds": [
+            "823",
+            "795",
+            "685"
+          ],
+          "aliases": [
+            "Skulls Beta"
+          ]
+        }
+      }
     },
     {
       "id": "skulls_gamma",
@@ -2005,10 +3474,10 @@
       "provincia": "Valencia",
       "localidad": "Almàssera",
       "cp": "46132",
-      "direccion": "",
-      "instalacion": "",
-      "latitud": null,
-      "longitud": null,
+      "direccion": "Avinguda Drets Humans, 72, 46132 Almàssera, Valencia",
+      "instalacion": "Camp d'hoquei d'Almàssera",
+      "latitud": 39.51553127590253,
+      "longitud": -0.3583942625470869,
       "activo": false,
       "name_short": "SKULG",
       "clubId": "70",
@@ -2022,7 +3491,27 @@
         "544",
         "553",
         "569"
-      ]
+      ],
+      "fuentes": {
+        "fpcv": {
+          "clubIds": [
+            "70"
+          ],
+          "teamIds": [
+            "686",
+            "696",
+            "709",
+            "522",
+            "530",
+            "544",
+            "553",
+            "569"
+          ],
+          "aliases": [
+            "Skulls Gamma"
+          ]
+        }
+      }
     },
     {
       "id": "taurons_nules",
@@ -2034,10 +3523,10 @@
       "provincia": "Castellón",
       "localidad": "Nules",
       "cp": "12520",
-      "direccion": "",
-      "instalacion": "",
-      "latitud": null,
-      "longitud": null,
+      "direccion": "Carrer Rambleta, 12520 Nules, Castelló",
+      "instalacion": "Club patinatge Taurons de Nules",
+      "latitud": 39.84694063959087,
+      "longitud": -0.16266880871203432,
       "activo": true,
       "name_short": "TAU",
       "clubId": "111",
@@ -2072,7 +3561,48 @@
         "189",
         "208",
         "225"
-      ]
+      ],
+      "fuentes": {
+        "fpcv": {
+          "clubIds": [
+            "111"
+          ],
+          "teamIds": [
+            "830",
+            "668",
+            "684",
+            "726",
+            "615",
+            "545",
+            "606",
+            "650",
+            "504",
+            "437",
+            "459",
+            "480",
+            "495",
+            "244",
+            "270",
+            "279",
+            "308",
+            "339",
+            "361",
+            "329",
+            "382",
+            "32",
+            "64",
+            "95",
+            "103",
+            "174",
+            "189",
+            "208",
+            "225"
+          ],
+          "aliases": [
+            "Taurons Nules"
+          ]
+        }
+      }
     },
     {
       "id": "taurons_nules_a",
@@ -2084,17 +3614,30 @@
       "provincia": "Castellón",
       "localidad": "Nules",
       "cp": "12520",
-      "direccion": "",
-      "instalacion": "",
-      "latitud": null,
-      "longitud": null,
+      "direccion": "Carrer Rambleta, 12520 Nules, Castelló",
+      "instalacion": "Club patinatge Taurons de Nules",
+      "latitud": 39.84694063959087,
+      "longitud": -0.16266880871203432,
       "activo": false,
       "name_short": "TAU",
       "clubId": "111",
       "teamId_actual": "629",
       "teamIds_historicos": [
         "629"
-      ]
+      ],
+      "fuentes": {
+        "fpcv": {
+          "clubIds": [
+            "111"
+          ],
+          "teamIds": [
+            "629"
+          ],
+          "aliases": [
+            "Taurons Nules A"
+          ]
+        }
+      }
     },
     {
       "id": "taurons_nules_b",
@@ -2106,17 +3649,30 @@
       "provincia": "Castellón",
       "localidad": "Nules",
       "cp": "12520",
-      "direccion": "",
-      "instalacion": "",
-      "latitud": null,
-      "longitud": null,
+      "direccion": "Carrer Rambleta, 12520 Nules, Castelló",
+      "instalacion": "Club patinatge Taurons de Nules",
+      "latitud": 39.84694063959087,
+      "longitud": -0.16266880871203432,
       "activo": false,
       "name_short": "TAUB",
       "clubId": "111",
       "teamId_actual": "630",
       "teamIds_historicos": [
         "630"
-      ]
+      ],
+      "fuentes": {
+        "fpcv": {
+          "clubIds": [
+            "111"
+          ],
+          "teamIds": [
+            "630"
+          ],
+          "aliases": [
+            "Taurons Nules B"
+          ]
+        }
+      }
     },
     {
       "id": "taurons_nules_oropesa",
@@ -2128,10 +3684,10 @@
       "provincia": "Castellón",
       "localidad": "Nules",
       "cp": "12520",
-      "direccion": "",
-      "instalacion": "",
-      "latitud": null,
-      "longitud": null,
+      "direccion": "Carrer Rambleta, 12520 Nules, Castelló",
+      "instalacion": "Club patinatge Taurons de Nules",
+      "latitud": 39.84694063959087,
+      "longitud": -0.16266880871203432,
       "activo": true,
       "name_short": "TAU",
       "clubId": "111",
@@ -2140,7 +3696,22 @@
         "785",
         "770",
         "758"
-      ]
+      ],
+      "fuentes": {
+        "fpcv": {
+          "clubIds": [
+            "111"
+          ],
+          "teamIds": [
+            "785",
+            "770",
+            "758"
+          ],
+          "aliases": [
+            "Taurons Nules Oropesa"
+          ]
+        }
+      }
     },
     {
       "id": "tiburones_cartagena",
@@ -2166,7 +3737,24 @@
         "509",
         "391",
         "235"
-      ]
+      ],
+      "fuentes": {
+        "fpcv": {
+          "clubIds": [
+            "124"
+          ],
+          "teamIds": [
+            "752",
+            "643",
+            "509",
+            "391",
+            "235"
+          ],
+          "aliases": [
+            "Tiburones Cartagena"
+          ]
+        }
+      }
     },
     {
       "id": "titanes_elche",
@@ -2178,10 +3766,10 @@
       "provincia": "Alicante",
       "localidad": "Elche",
       "cp": "03201",
-      "direccion": "",
-      "instalacion": "",
-      "latitud": null,
-      "longitud": null,
+      "direccion": "Carrer Sax, 3, 03206 Elx, Alicante",
+      "instalacion": "Polideportivo El Toscar",
+      "latitud": 38.276062001029295,
+      "longitud": -0.7176194554904288,
       "activo": true,
       "name_short": "TITA",
       "clubId": "21",
@@ -2238,7 +3826,70 @@
         "215",
         "220",
         "227"
-      ]
+      ],
+      "fuentes": {
+        "fpcv": {
+          "clubIds": [
+            "21"
+          ],
+          "teamIds": [
+            "812",
+            "804",
+            "792",
+            "778",
+            "771",
+            "667",
+            "680",
+            "694",
+            "705",
+            "714",
+            "533",
+            "546",
+            "556",
+            "571",
+            "580",
+            "424",
+            "433",
+            "449",
+            "470",
+            "519",
+            "240",
+            "249",
+            "257",
+            "267",
+            "289",
+            "298",
+            "311",
+            "322",
+            "372",
+            "333",
+            "342",
+            "351",
+            "384",
+            "394",
+            "399",
+            "404",
+            "37",
+            "44",
+            "50",
+            "77",
+            "83",
+            "89",
+            "100",
+            "106",
+            "158",
+            "175",
+            "200",
+            "212",
+            "215",
+            "220",
+            "227"
+          ],
+          "aliases": [
+            "Titanes Elche"
+          ]
+        }
+      }
     },
     {
       "id": "titanes_elche_a",
@@ -2250,10 +3901,10 @@
       "provincia": "Alicante",
       "localidad": "Elche",
       "cp": "03201",
-      "direccion": "",
-      "instalacion": "",
-      "latitud": null,
-      "longitud": null,
+      "direccion": "Carrer Sax, 3, 03206 Elx, Alicante",
+      "instalacion": "Polideportivo El Toscar",
+      "latitud": 38.276062001029295,
+      "longitud": -0.7176194554904288,
       "activo": true,
       "name_short": "TITA",
       "clubId": "21",
@@ -2264,7 +3915,24 @@
         "596",
         "61",
         "192"
-      ]
+      ],
+      "fuentes": {
+        "fpcv": {
+          "clubIds": [
+            "21"
+          ],
+          "teamIds": [
+            "844",
+            "732",
+            "596",
+            "61",
+            "192"
+          ],
+          "aliases": [
+            "Titanes Elche A"
+          ]
+        }
+      }
     },
     {
       "id": "titanes_elche_b",
@@ -2276,10 +3944,10 @@
       "provincia": "Alicante",
       "localidad": "Elche",
       "cp": "03201",
-      "direccion": "",
-      "instalacion": "",
-      "latitud": null,
-      "longitud": null,
+      "direccion": "Carrer Sax, 3, 03206 Elx, Alicante",
+      "instalacion": "Polideportivo El Toscar",
+      "latitud": 38.276062001029295,
+      "longitud": -0.7176194554904288,
       "activo": true,
       "name_short": "TITB",
       "clubId": "21",
@@ -2290,7 +3958,24 @@
         "628",
         "71",
         "184"
-      ]
+      ],
+      "fuentes": {
+        "fpcv": {
+          "clubIds": [
+            "21"
+          ],
+          "teamIds": [
+            "845",
+            "739",
+            "628",
+            "71",
+            "184"
+          ],
+          "aliases": [
+            "Titanes Elche B"
+          ]
+        }
+      }
     },
     {
       "id": "titanes_elche_black",
@@ -2302,10 +3987,10 @@
       "provincia": "Alicante",
       "localidad": "Elche",
       "cp": "03201",
-      "direccion": "",
-      "instalacion": "",
-      "latitud": null,
-      "longitud": null,
+      "direccion": "Carrer Sax, 3, 03206 Elx, Alicante",
+      "instalacion": "Polideportivo El Toscar",
+      "latitud": 38.276062001029295,
+      "longitud": -0.7176194554904288,
       "activo": false,
       "name_short": "TITB",
       "clubId": "21",
@@ -2316,7 +4001,24 @@
         "284",
         "355",
         "326"
-      ]
+      ],
+      "fuentes": {
+        "fpcv": {
+          "clubIds": [
+            "21"
+          ],
+          "teamIds": [
+            "478",
+            "463",
+            "284",
+            "355",
+            "326"
+          ],
+          "aliases": [
+            "Titanes Elche Black"
+          ]
+        }
+      }
     },
     {
       "id": "titanes_elche_c",
@@ -2328,17 +4030,30 @@
       "provincia": "Alicante",
       "localidad": "Elche",
       "cp": "03201",
-      "direccion": "",
-      "instalacion": "",
-      "latitud": null,
-      "longitud": null,
+      "direccion": "Carrer Sax, 3, 03206 Elx, Alicante",
+      "instalacion": "Polideportivo El Toscar",
+      "latitud": 38.276062001029295,
+      "longitud": -0.7176194554904288,
       "activo": false,
       "name_short": "TITC",
       "clubId": "21",
       "teamId_actual": "633",
       "teamIds_historicos": [
         "633"
-      ]
+      ],
+      "fuentes": {
+        "fpcv": {
+          "clubIds": [
+            "21"
+          ],
+          "teamIds": [
+            "633"
+          ],
+          "aliases": [
+            "Titanes Elche C"
+          ]
+        }
+      }
     },
     {
       "id": "titanes_elche_white",
@@ -2350,10 +4065,10 @@
       "provincia": "Alicante",
       "localidad": "Elche",
       "cp": "03201",
-      "direccion": "",
-      "instalacion": "",
-      "latitud": null,
-      "longitud": null,
+      "direccion": "Carrer Sax, 3, 03206 Elx, Alicante",
+      "instalacion": "Polideportivo El Toscar",
+      "latitud": 38.276062001029295,
+      "longitud": -0.7176194554904288,
       "activo": false,
       "name_short": "TITW",
       "clubId": "21",
@@ -2364,7 +4079,24 @@
         "285",
         "356",
         "327"
-      ]
+      ],
+      "fuentes": {
+        "fpcv": {
+          "clubIds": [
+            "21"
+          ],
+          "teamIds": [
+            "482",
+            "464",
+            "285",
+            "356",
+            "327"
+          ],
+          "aliases": [
+            "Titanes Elche White"
+          ]
+        }
+      }
     },
     {
       "id": "titanides_black",
@@ -2376,17 +4108,30 @@
       "provincia": "Alicante",
       "localidad": "Elche",
       "cp": "03201",
-      "direccion": "",
-      "instalacion": "",
-      "latitud": null,
-      "longitud": null,
+      "direccion": "Carrer Sax, 3, 03206 Elx, Alicante",
+      "instalacion": "Polideportivo El Toscar",
+      "latitud": 38.276062001029295,
+      "longitud": -0.7176194554904288,
       "activo": false,
       "name_short": "TITB",
       "clubId": "21",
       "teamId_actual": "305",
       "teamIds_historicos": [
         "305"
-      ]
+      ],
+      "fuentes": {
+        "fpcv": {
+          "clubIds": [
+            "21"
+          ],
+          "teamIds": [
+            "305"
+          ],
+          "aliases": [
+            "Titanides Black"
+          ]
+        }
+      }
     },
     {
       "id": "titanides_elche",
@@ -2398,10 +4143,10 @@
       "provincia": "Alicante",
       "localidad": "Elche",
       "cp": "03201",
-      "direccion": "",
-      "instalacion": "",
-      "latitud": null,
-      "longitud": null,
+      "direccion": "Carrer Sax, 3, 03206 Elx, Alicante",
+      "instalacion": "Polideportivo El Toscar",
+      "latitud": 38.276062001029295,
+      "longitud": -0.7176194554904288,
       "activo": true,
       "name_short": "TITA",
       "clubId": "21",
@@ -2412,7 +4157,35 @@
         "583",
         "320",
         "398"
-      ]
+      ],
+      "fuentes": {
+        "fpcv": {
+          "clubIds": [
+            "21"
+          ],
+          "teamIds": [
+            "847",
+            "719",
+            "583",
+            "320",
+            "398"
+          ],
+          "aliases": [
+            "Titanides Elche"
+          ]
+        },
+        "rfep": {
+          "clubIds": [
+            "349"
+          ],
+          "teamIds": [
+            "3832"
+          ],
+          "aliases": [
+            "TITANIDES ELCHE"
+          ]
+        }
+      }
     },
     {
       "id": "titanides_elche_black",
@@ -2424,10 +4197,10 @@
       "provincia": "Alicante",
       "localidad": "Elche",
       "cp": "03201",
-      "direccion": "",
-      "instalacion": "",
-      "latitud": null,
-      "longitud": null,
+      "direccion": "Carrer Sax, 3, 03206 Elx, Alicante",
+      "instalacion": "Polideportivo El Toscar",
+      "latitud": 38.276062001029295,
+      "longitud": -0.7176194554904288,
       "activo": false,
       "name_short": "TITB",
       "clubId": "21",
@@ -2435,7 +4208,21 @@
       "teamIds_historicos": [
         "491",
         "388"
-      ]
+      ],
+      "fuentes": {
+        "fpcv": {
+          "clubIds": [
+            "21"
+          ],
+          "teamIds": [
+            "491",
+            "388"
+          ],
+          "aliases": [
+            "Titanides Elche Black"
+          ]
+        }
+      }
     },
     {
       "id": "titanides_elche_white",
@@ -2447,10 +4234,10 @@
       "provincia": "Alicante",
       "localidad": "Elche",
       "cp": "03201",
-      "direccion": "",
-      "instalacion": "",
-      "latitud": null,
-      "longitud": null,
+      "direccion": "Carrer Sax, 3, 03206 Elx, Alicante",
+      "instalacion": "Polideportivo El Toscar",
+      "latitud": 38.276062001029295,
+      "longitud": -0.7176194554904288,
       "activo": false,
       "name_short": "TITW",
       "clubId": "21",
@@ -2458,7 +4245,21 @@
       "teamIds_historicos": [
         "492",
         "389"
-      ]
+      ],
+      "fuentes": {
+        "fpcv": {
+          "clubIds": [
+            "21"
+          ],
+          "teamIds": [
+            "492",
+            "389"
+          ],
+          "aliases": [
+            "Titanides Elche White"
+          ]
+        }
+      }
     },
     {
       "id": "titanides_white",
@@ -2470,17 +4271,103 @@
       "provincia": "Alicante",
       "localidad": "Elche",
       "cp": "03201",
-      "direccion": "",
-      "instalacion": "",
-      "latitud": null,
-      "longitud": null,
+      "direccion": "Carrer Sax, 3, 03206 Elx, Alicante",
+      "instalacion": "Polideportivo El Toscar",
+      "latitud": 38.276062001029295,
+      "longitud": -0.7176194554904288,
       "activo": false,
       "name_short": "TITW",
       "clubId": "21",
       "teamId_actual": "306",
       "teamIds_historicos": [
         "306"
-      ]
+      ],
+      "fuentes": {
+        "fpcv": {
+          "clubIds": [
+            "21"
+          ],
+          "teamIds": [
+            "306"
+          ],
+          "aliases": [
+            "Titanides White"
+          ]
+        }
+      }
+    },
+    {
+      "id": "hcr_cent_patins",
+      "nombre": "HCR Cent Patins",
+      "club": "HCR Cent Patins",
+      "escudo": "",
+      "web": "",
+      "descripcion": "",
+      "provincia": "Barcelona",
+      "localidad": "Rubí",
+      "cp": "08191",
+      "direccion": "Pista esportiva Francesc Calvo, Passeig de les Torres, s/n, 08191 Rubí, Barcelona",
+      "instalacion": "POLIDEPORTIVO FRANCESC CALVO",
+      "latitud": 41.48453005998281,
+      "longitud": 2.0304192989819163,
+      "activo": false,
+      "fuentes": {
+        "rfep": {
+          "aliases": [
+            "HCR CENT PATINS",
+            "CENT PATINS"
+          ]
+        }
+      }
+    },
+    {
+      "id": "rolling_lemons_valladolid",
+      "nombre": "Rolling Lemons Valladolid",
+      "club": "Rolling Lemons Valladolid",
+      "escudo": "",
+      "web": "",
+      "descripcion": "",
+      "provincia": "Valladolid",
+      "localidad": "Valladolid",
+      "cp": "47009",
+      "direccion": "C. Oriental, 8, 47009 Valladolid",
+      "instalacion": "Complejo Deportivo Los Cerros",
+      "latitud": 41.656243931299066,
+      "longitud": -4.744375016847306,
+      "activo": false,
+      "fuentes": {
+        "rfep": {
+          "aliases": [
+            "ROLLING LEMONS",
+            "ROLLING LEMONS VALLADOLID"
+          ]
+        }
+      }
+    },
+    {
+      "id": "tres_cantos_pc",
+      "nombre": "Tres Cantos PC",
+      "club": "Tres Cantos PC",
+      "escudo": "",
+      "web": "",
+      "descripcion": "",
+      "provincia": "Madrid",
+      "localidad": "Tres Cantos",
+      "cp": "28760",
+      "direccion": "Av. de los Labradores, 15, 28760 Tres Cantos, Madrid",
+      "instalacion": "POLIDEPORTIVO LAURA OTER",
+      "latitud": 40.60157084189376,
+      "longitud": -3.699560319233253,
+      "activo": false,
+      "fuentes": {
+        "rfep": {
+          "aliases": [
+            "TRES CANTOS PC",
+            "TRES CANTOS",
+            "KAMIKAZES TRES CANTOS"
+          ]
+        }
+      }
     }
   ]
 }

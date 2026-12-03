@@ -1,3 +1,11 @@
+export type FuentePortal = 'fpcv' | 'rfep';
+
+export interface FuenteEquipoConfig {
+  clubIds?: string[];
+  teamIds?: string[];
+  aliases?: string[];
+}
+
 export interface EquipoMaestro {
   id: string;
   nombre: string;
@@ -18,6 +26,10 @@ export interface EquipoMaestro {
   teamId_actual?: string;
   teamIds_historicos?: string[];
   alias?: string[];
+  fuentes?: {
+    fpcv?: FuenteEquipoConfig;
+    rfep?: FuenteEquipoConfig;
+  };
 }
 
 export interface MaestrosData {
@@ -47,6 +59,7 @@ export interface DatosIndex {
 export interface Liga {
   id: string;
   nombre: string;
+  fuente?: FuentePortal;
   categoriaId?: string | number;
   zona?: string;
 }
@@ -67,6 +80,7 @@ export interface PartidoRaw {
   fecha: string | null;
   hora?: string | null;
   ligaId: string;
+  fuente?: FuentePortal;
   localId: string | null;
   visitanteId: string | null;
   resultado?: PartidoResultado;
@@ -85,6 +99,7 @@ export interface PartidoRaw {
 export interface TemporadaData {
   schemaVersion: number;
   temporada: string;
+  club?: string;
   generado: string;
   ligas: Liga[];
   partidos: PartidoRaw[];
@@ -99,6 +114,8 @@ export interface EquipoResuelto {
   provincia: string;
   instalacion: string;
   direccion: string;
+  latitud: number | null;
+  longitud: number | null;
   name_short: string;
   activo: boolean;
   isOrphan: boolean;
@@ -112,17 +129,21 @@ export interface PartidoEnriquecido {
   hora: string | null;
   ligaId: string;
   ligaNombre: string;
+  fuente?: FuentePortal;
   local: EquipoResuelto;
   visitante: EquipoResuelto;
   resultado: PartidoResultado;
   estado: string;
   jornada?: number | string;
   sede: string;
+  venueLat: number | null;
+  venueLng: number | null;
+  venueDireccion: string;
   tieneResultado: boolean;
 }
 
 export type VistaTab = 'proximos' | 'resultados' | 'calendarios';
-export type ModoFiltro = 'familia' | 'equipo';
+export type ModoFiltro = 'club' | 'equipo';
 export type CondicionFiltro = 'todos' | 'local' | 'visitante';
 export type PlazoFiltro = 'semana_y_proximos' | 'esta_semana' | 'toda' | 'personalizado';
 
@@ -131,7 +152,7 @@ export interface FiltrosEstado {
   modo: ModoFiltro;
   club: string;
   equipoId: string;
-  ligaId: string;
+  ligaIds: string[];
   condicion: CondicionFiltro;
   plazo: PlazoFiltro;
   fechaDesde: string;

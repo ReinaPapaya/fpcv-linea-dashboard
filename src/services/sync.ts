@@ -10,7 +10,7 @@ import {
 
 export const DATA_BASE_URL = (import.meta.env.VITE_DATA_BASE_URL as string | undefined)?.replace(/\/+$/, '') || '/data';
 export const CACHE_TTL_MS = 6 * 60 * 60 * 1000; // 6 horas para datos dinámicos de temporada activa
-export const MAESTROS_TTL_MS = 30 * 24 * 60 * 60 * 1000; // 30 días para datos fijos de equipos/clubes
+export const MAESTROS_TTL_MS = 30 * 24 * 60 * 60 * 1000; // 30 días para datos fijos de clubes/equipos
 
 export function isExpired(fetchedAt: number | undefined | null, ttlMs = CACHE_TTL_MS): boolean {
   if (!fetchedAt) return true;
@@ -125,10 +125,14 @@ async function fetchValidatedJson<T>(
 
 async function fetchSeasonJson(
   temporadaId: string,
+  club: string,
   fallbackRelativePath: string,
   forceBypassCache: boolean,
 ): Promise<TemporadaData> {
   const params = new URLSearchParams({ id: temporadaId });
+  if (club.trim()) {
+    params.set('club', club.trim());
+  }
   if (forceBypassCache) {
     params.set('force', '1');
     params.set('_ts', String(Date.now()));
@@ -136,9 +140,14 @@ async function fetchSeasonJson(
   const fnUrl = `/.netlify/functions/temporada?${params.toString()}`;
 
   try {
-    return await fetchValidatedFromUrl(fnUrl, `temporada ${temporadaId}`, validateTemporada, 12000);
+    return await fetchValidatedFromUrl(
+      fnUrl,
+      `temporada ${temporadaId}${club ? ` (${club})` : ''}`,
+      validateTemporada,
+      12000,
+    );
   } catch (err) {
-    // Si no estamos en runtime de Netlify (p. ej. vista previa local de Vite -> 404/HTML), usamos el JSON estático de respaldo
+    // En entorno local Vite sin Netlify Functions devolvemos el JSON estático de respaldo
     if (err instanceof MissingEndpointError) {
       return fetchValidatedJson(fallbackRelativePath, validateTemporada, forceBypassCache);
     }
@@ -152,10 +161,14 @@ export interface LoadInitialResult {
   temporada: TemporadaData | null;
   temporadaId: string | null;
   lastUpdatedAt: number | null;
-  needsBackgroundRefresh: boolean;
+  needsMetadataRefresh: boolean;
+  needsSeasonRefresh: boolean;
 }
 
-export async function readLocalBundle(preferredTemporadaId?: string): Promise<LoadInitialResult> {
+export async function readLocalBundle(
+  preferredTemporadaId?: string,
+  club?: string,
+): Promise<LoadInitialResult> {
   const [storedIndex, storedMaestros] = await Promise.all([
     getStoredIndex(),
     getStoredMaestros(),
@@ -168,7 +181,8 @@ export async function readLocalBundle(preferredTemporadaId?: string): Promise<Lo
       temporada: null,
       temporadaId: null,
       lastUpdatedAt: null,
-      needsBackgroundRefresh: true,
+      needsMetadataRefresh: true,
+      needsSeasonRefresh: Boolean(club && club.trim()),
     };
   }
 
@@ -177,49 +191,40 @@ export async function readLocalBundle(preferredTemporadaId?: string): Promise<Lo
       ? preferredTemporadaId
       : storedIndex.data.temporadaActual;
 
-  const storedSeason = await getStoredTemporada(targetId);
+  const cleanClub = (club ?? '').trim();
+  const storedSeason = cleanClub ? await getStoredTemporada(targetId, cleanClub) : null;
   const seasonMeta = storedIndex.data.temporadas.find((t) => t.id === targetId);
   const isClosed = Boolean(seasonMeta?.cerrada);
 
-  const needsBackgroundRefresh =
+  const needsMetadataRefresh =
+    isExpired(storedIndex.fetchedAt, CACHE_TTL_MS) ||
     isExpired(storedMaestros.fetchedAt, MAESTROS_TTL_MS) ||
-    !storedSeason ||
-    (!isClosed && (isExpired(storedSeason.fetchedAt, CACHE_TTL_MS) || isExpired(storedIndex.fetchedAt, CACHE_TTL_MS)));
+    storedMaestros.data.version !== storedIndex.data.maestros.version;
+
+  const needsSeasonRefresh = Boolean(
+    cleanClub &&
+      (!storedSeason || (!isClosed && isExpired(storedSeason.fetchedAt, CACHE_TTL_MS))),
+  );
 
   return {
     index: storedIndex.data,
     maestros: storedMaestros.data,
     temporada: storedSeason?.data ?? null,
     temporadaId: targetId,
-    lastUpdatedAt: storedSeason?.fetchedAt ?? storedMaestros.fetchedAt,
-    needsBackgroundRefresh,
+    lastUpdatedAt: storedSeason?.fetchedAt ?? null,
+    needsMetadataRefresh,
+    needsSeasonRefresh,
   };
 }
 
-export interface SyncOutcome {
+export async function syncMetadataOnly(force = false): Promise<{
   index: DatosIndex;
   maestros: MaestrosData;
-  temporada: TemporadaData;
-  temporadaId: string;
-  updatedAt: number;
-  changed: boolean;
-}
-
-export async function syncRemoteData(options: {
-  temporadaId?: string;
-  force?: boolean;
-  currentIndex?: DatosIndex | null;
-  currentMaestros?: MaestrosData | null;
-  currentTemporada?: TemporadaData | null;
-}): Promise<SyncOutcome> {
-  const force = Boolean(options.force);
+}> {
   const now = Date.now();
-
-  // 1. Descargar y validar índice (si falla y ya tenemos uno en caché cuando no es manual, no rompe nada)
   const freshIndex = await fetchValidatedJson('datos-index.json', validateIndex, force);
   await saveStoredIndex(freshIndex, now);
 
-  // 2. Maestros es fijo durante la temporada: solo se descarga si falta, cambia la versión, caduca a los 30 días o se fuerza manualmente
   const storedMaestros = await getStoredMaestros();
   const shouldFetchMaestros =
     force ||
@@ -227,26 +232,59 @@ export async function syncRemoteData(options: {
     storedMaestros.data.version !== freshIndex.maestros.version ||
     isExpired(storedMaestros.fetchedAt, MAESTROS_TTL_MS);
 
-  let finalMaestros: MaestrosData;
+  const finalMaestros = shouldFetchMaestros
+    ? await fetchValidatedJson(freshIndex.maestros.ruta, validateMaestros, force)
+    : storedMaestros.data;
+
   if (shouldFetchMaestros) {
-    finalMaestros = await fetchValidatedJson(freshIndex.maestros.ruta, validateMaestros, force);
     await saveStoredMaestros(finalMaestros, now);
-  } else {
-    finalMaestros = storedMaestros.data;
   }
 
-  // 3. Resolver temporada objetivo
+  return { index: freshIndex, maestros: finalMaestros };
+}
+
+export interface SyncOutcome {
+  index: DatosIndex;
+  maestros: MaestrosData;
+  temporada: TemporadaData | null;
+  temporadaId: string;
+  updatedAt: number | null;
+  changed: boolean;
+}
+
+export async function syncRemoteData(options: {
+  club?: string;
+  temporadaId?: string;
+  force?: boolean;
+}): Promise<SyncOutcome> {
+  const force = Boolean(options.force);
+  const cleanClub = (options.club ?? '').trim();
+  const now = Date.now();
+
+  const { index: freshIndex, maestros: finalMaestros } = await syncMetadataOnly(force);
+
   const targetId =
     options.temporadaId && freshIndex.temporadas.some((t) => t.id === options.temporadaId)
       ? options.temporadaId
       : freshIndex.temporadaActual;
+
+  if (!cleanClub) {
+    return {
+      index: freshIndex,
+      maestros: finalMaestros,
+      temporada: null,
+      temporadaId: targetId,
+      updatedAt: null,
+      changed: false,
+    };
+  }
 
   const seasonMeta = freshIndex.temporadas.find((t) => t.id === targetId);
   if (!seasonMeta) {
     throw new Error(`Temporada ${targetId} no registrada en datos-index.json`);
   }
 
-  const storedSeason = await getStoredTemporada(targetId);
+  const storedSeason = await getStoredTemporada(targetId, cleanClub);
   const isClosed = Boolean(seasonMeta.cerrada);
   const indexSaysNewer =
     Boolean(seasonMeta.generado && storedSeason?.data.generado && seasonMeta.generado !== storedSeason.data.generado);
@@ -261,9 +299,9 @@ export async function syncRemoteData(options: {
   let changed = false;
 
   if (shouldFetchSeason) {
-    finalSeason = await fetchSeasonJson(targetId, seasonMeta.ruta, force);
+    finalSeason = await fetchSeasonJson(targetId, cleanClub, seasonMeta.ruta, force);
     changed = hasSeasonContentChanged(storedSeason?.data, finalSeason);
-    await saveStoredTemporada(targetId, finalSeason, now);
+    await saveStoredTemporada(targetId, finalSeason, now, cleanClub);
     updatedAt = now;
   } else {
     finalSeason = storedSeason.data;
@@ -281,10 +319,12 @@ export async function syncRemoteData(options: {
 
 export async function loadSeasonFromCacheOrNetwork(
   temporadaId: string,
+  club: string,
   index: DatosIndex,
   force = false,
 ): Promise<{ temporada: TemporadaData; updatedAt: number; fromNetwork: boolean }> {
-  const stored = await getStoredTemporada(temporadaId);
+  const cleanClub = club.trim();
+  const stored = await getStoredTemporada(temporadaId, cleanClub);
   const meta = index.temporadas.find((t) => t.id === temporadaId);
 
   if (stored && !force) {
@@ -302,9 +342,9 @@ export async function loadSeasonFromCacheOrNetwork(
   }
 
   try {
-    const fresh = await fetchSeasonJson(temporadaId, meta.ruta, force);
+    const fresh = await fetchSeasonJson(temporadaId, cleanClub, meta.ruta, force);
     const now = Date.now();
-    await saveStoredTemporada(temporadaId, fresh, now);
+    await saveStoredTemporada(temporadaId, fresh, now, cleanClub);
     return { temporada: fresh, updatedAt: now, fromNetwork: true };
   } catch (err) {
     if (stored && !force) {

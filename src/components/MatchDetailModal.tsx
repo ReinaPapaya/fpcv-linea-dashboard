@@ -1,5 +1,5 @@
 import React, { useEffect } from 'react';
-import { Calendar, Clock, MapPin, X } from 'lucide-react';
+import { Calendar, Clock, ExternalLink, MapPin, X } from 'lucide-react';
 import { formatResultado, formatSpanishDayHeader } from '../services/search';
 import type { PartidoEnriquecido } from '../types/sports';
 import { TeamShield } from './TeamShield';
@@ -127,22 +127,36 @@ export const MatchDetailModal: React.FC<MatchDetailModalProps> = ({ partido, onC
             </dd>
           </div>
 
-          {(partido.sede || partido.local.direccion || partido.local.localidad) && (
+          {(partido.sede || partido.venueDireccion || (partido.venueLat !== null && partido.venueLng !== null)) && (
             <div className="flex items-start gap-3 py-3">
               <MapPin className="mt-0.5 h-4 w-4 shrink-0 text-slate-400" aria-hidden="true" />
               <dt className="sr-only">Instalación</dt>
-              <dd className="text-slate-700">
+              <dd className="min-w-0 flex-1 text-slate-700">
                 {partido.sede ? (
                   <span className="font-medium text-slate-900">{partido.sede}</span>
                 ) : (
                   <span>Pista por confirmar</span>
                 )}
-                {(partido.local.direccion || partido.local.localidad) && (
-                  <p className="text-xs text-slate-500">
-                    {[partido.local.direccion, partido.local.localidad, partido.local.provincia]
-                      .filter(Boolean)
-                      .join(' · ')}
+                {partido.venueDireccion && (
+                  <p className="mt-0.5 text-xs text-slate-500">
+                    {partido.venueDireccion}
                   </p>
+                )}
+                {partido.venueLat !== null && partido.venueLng !== null && (
+                  <div className="mt-1.5 flex flex-wrap items-center gap-3 text-xs">
+                    <a
+                      href={`https://maps.google.com/?q=${partido.venueLat},${partido.venueLng}`}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="inline-flex items-center gap-1 font-semibold text-red-600 hover:text-red-700"
+                    >
+                      <span>Abrir en Google Maps</span>
+                      <ExternalLink className="h-3.5 w-3.5" aria-hidden="true" />
+                    </a>
+                    <span className="text-slate-400 tabular-nums">
+                      {partido.venueLat.toFixed(5)}, {partido.venueLng.toFixed(5)}
+                    </span>
+                  </div>
                 )}
               </dd>
             </div>

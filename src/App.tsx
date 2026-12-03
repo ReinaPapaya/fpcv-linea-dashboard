@@ -1,32 +1,84 @@
-import React, { useMemo, useState } from 'react';
+import React, { useEffect, useMemo, useState } from 'react';
 import { CalendarDays, CalendarRange, RefreshCw, Trophy } from 'lucide-react';
+import { ClubSelectorScreen } from './components/ClubSelectorScreen';
 import { FilterPanel } from './components/FilterPanel';
 import { MatchAgenda } from './components/MatchAgenda';
 import { MatchDetailModal } from './components/MatchDetailModal';
 import { OfflineIndicator } from './components/OfflineIndicator';
 import { PWAInstallButton } from './components/PWAInstallButton';
+import { SeasonRoute } from './components/SeasonRoute';
 import { useSportsData } from './hooks/useSportsData';
 import {
+  buildSeasonRoute,
   enrichMatches,
   filterAndSortMatches,
   formatLigaDisplayName,
   groupMatchesForAgenda,
 } from './services/search';
-import { buildMaestroCatalog, getClubsAndTeamsForSeason } from './services/teams';
+import {
+  buildMaestroCatalog,
+  getActiveClubs,
+  getClubsAndTeamsForSeason,
+} from './services/teams';
 import type { FiltrosEstado, PartidoEnriquecido, VistaTab } from './types/sports';
+
+const PREFS_STORAGE_KEY = 'fpcv_preferencias_v1';
 
 const INITIAL_FILTERS: FiltrosEstado = {
   busqueda: '',
-  modo: 'familia',
+  modo: 'club',
   club: '',
   equipoId: '',
-  ligaId: '',
+  ligaIds: [],
   condicion: 'todos',
   plazo: 'semana_y_proximos',
   fechaDesde: '',
   fechaHasta: '',
   incluirHistoricos: false,
 };
+
+function loadSavedPreferences(): { vista: VistaTab; filtros: FiltrosEstado } {
+  try {
+    const raw = window.localStorage.getItem(PREFS_STORAGE_KEY);
+    if (!raw) return { vista: 'proximos', filtros: INITIAL_FILTERS };
+    const parsed = JSON.parse(raw) as {
+      vista?: unknown;
+      filtros?: Record<string, unknown>;
+    };
+
+    const vista: VistaTab =
+      parsed.vista === 'proximos' || parsed.vista === 'resultados' || parsed.vista === 'calendarios'
+        ? parsed.vista
+        : 'proximos';
+
+    const f = parsed.filtros ?? {};
+    const legacyLigaId = typeof f.ligaId === 'string' && f.ligaId ? [f.ligaId] : [];
+    const ligaIds = Array.isArray(f.ligaIds)
+      ? f.ligaIds.filter((x): x is string => typeof x === 'string' && x.length > 0)
+      : legacyLigaId;
+
+    const filtros: FiltrosEstado = {
+      busqueda: typeof f.busqueda === 'string' ? f.busqueda : '',
+      modo: f.modo === 'equipo' ? 'equipo' : 'club',
+      club: typeof f.club === 'string' ? f.club : '',
+      equipoId: typeof f.equipoId === 'string' ? f.equipoId : '',
+      ligaIds,
+      condicion:
+        f.condicion === 'local' || f.condicion === 'visitante' ? f.condicion : 'todos',
+      plazo:
+        f.plazo === 'esta_semana' || f.plazo === 'toda' || f.plazo === 'personalizado'
+          ? f.plazo
+          : 'semana_y_proximos',
+      fechaDesde: typeof f.fechaDesde === 'string' ? f.fechaDesde : '',
+      fechaHasta: typeof f.fechaHasta === 'string' ? f.fechaHasta : '',
+      incluirHistoricos: Boolean(f.incluirHistoricos),
+    };
+
+    return { vista, filtros };
+  } catch {
+    return { vista: 'proximos', filtros: INITIAL_FILTERS };
+  }
+}
 
 function formatLastUpdated(ts: number | null): string {
   if (!ts) return '';
@@ -43,6 +95,12 @@ function formatLastUpdated(ts: number | null): string {
 }
 
 export default function App() {
+  const [initialPrefs] = useState(loadSavedPreferences);
+  const [vista, setVista] = useState<VistaTab>(initialPrefs.vista);
+  const [filtros, setFiltros] = useState<FiltrosEstado>(initialPrefs.filtros);
+  const [mobileFiltersOpen, setMobileFiltersOpen] = useState(false);
+  const [selectedPartido, setSelectedPartido] = useState<PartidoEnriquecido | null>(null);
+
   const {
     index,
     maestros,
@@ -50,20 +108,28 @@ export default function App() {
     temporadaId,
     lastUpdatedAt,
     initialLoading,
+    seasonLoading,
     refreshing,
     blockingError,
     notice,
     retryInitial,
     selectTemporada,
     manualRefresh,
-  } = useSportsData();
+  } = useSportsData(filtros.club);
 
-  const [vista, setVista] = useState<VistaTab>('proximos');
-  const [filtros, setFiltros] = useState<FiltrosEstado>(INITIAL_FILTERS);
-  const [mobileFiltersOpen, setMobileFiltersOpen] = useState(false);
-  const [selectedPartido, setSelectedPartido] = useState<PartidoEnriquecido | null>(null);
+  useEffect(() => {
+    try {
+      window.localStorage.setItem(
+        PREFS_STORAGE_KEY,
+        JSON.stringify({ vista, filtros }),
+      );
+    } catch {
+      // Ignorar si el almacenamiento está restringido
+    }
+  }, [vista, filtros]);
 
   const catalog = useMemo(() => buildMaestroCatalog(maestros), [maestros]);
+  const activeClubSummaries = useMemo(() => getActiveClubs(catalog), [catalog]);
 
   const { clubs, equipos } = useMemo(
     () =>
@@ -90,6 +156,11 @@ export default function App() {
     [partidosFiltrados, filtros],
   );
 
+  const routeMonths = useMemo(
+    () => buildSeasonRoute(partidosFiltrados, filtros),
+    [partidosFiltrados, filtros],
+  );
+
   const ligasOrdenadas = useMemo(() => {
     const list = (temporada?.ligas ?? []).map((liga) => ({
       ...liga,
@@ -102,23 +173,34 @@ export default function App() {
     setFiltros((prev) => ({ ...prev, ...patch }));
   };
 
-  const resetFilters = () => {
-    setFiltros(INITIAL_FILTERS);
+  const handleSelectClub = (club: string) => {
+    setFiltros((prev) => ({
+      ...prev,
+      club,
+      modo: 'club',
+      equipoId: '',
+      ligaIds: [],
+    }));
+  };
+
+  const resetSecondaryFilters = () => {
+    setFiltros((prev) => ({
+      ...INITIAL_FILTERS,
+      club: prev.club,
+    }));
   };
 
   const hasActiveFilters = Boolean(
     filtros.busqueda ||
-      filtros.club ||
       filtros.equipoId ||
-      filtros.ligaId ||
+      filtros.ligaIds.length > 0 ||
       filtros.condicion !== 'todos' ||
       (vista === 'proximos' && filtros.plazo !== 'semana_y_proximos') ||
-      filtros.fechaDesde ||
-      filtros.fechaHasta,
+      (vista === 'resultados' && (filtros.fechaDesde || filtros.fechaHasta)),
   );
 
   const handleSelectTemporada = (nextId: string) => {
-    setFiltros((prev) => ({ ...prev, equipoId: '', ligaId: '' }));
+    setFiltros((prev) => ({ ...prev, equipoId: '', ligaIds: [] }));
     void selectTemporada(nextId);
   };
 
@@ -135,7 +217,7 @@ export default function App() {
             onClick={(e) => {
               e.preventDefault();
               setVista('proximos');
-              resetFilters();
+              resetSecondaryFilters();
             }}
             className="font-display text-xl font-bold tracking-tight text-white whitespace-nowrap shrink-0"
           >
@@ -194,12 +276,12 @@ export default function App() {
             <button
               type="button"
               onClick={() => void manualRefresh()}
-              disabled={refreshing}
+              disabled={refreshing || seasonLoading}
               aria-label="Actualizar datos ahora"
               className="inline-flex h-9 min-w-[40px] items-center justify-center gap-1.5 rounded-lg border border-slate-700 bg-slate-800 px-2.5 text-xs font-medium text-slate-100 transition-colors hover:bg-slate-700 disabled:opacity-60 whitespace-nowrap shrink-0"
             >
               <RefreshCw
-                className={`h-3.5 w-3.5 ${refreshing ? 'animate-spin' : ''}`}
+                className={`h-3.5 w-3.5 ${refreshing || seasonLoading ? 'animate-spin' : ''}`}
                 aria-hidden="true"
               />
               <span className="hidden sm:inline">Actualizar</span>
@@ -211,37 +293,39 @@ export default function App() {
       </header>
 
       {/* Navegación móvil bajo la barra superior (deja libre la esquina inferior derecha) */}
-      <nav
-        aria-label="Navegación móvil"
-        className="sticky top-14 z-20 border-b border-slate-200 bg-white/95 backdrop-blur-md md:hidden"
-      >
-        <div className="mx-auto grid h-11 max-w-6xl grid-cols-3 px-2">
-          {(
-            [
-              { id: 'proximos', label: 'Próximos', Icon: CalendarDays },
-              { id: 'resultados', label: 'Resultados', Icon: Trophy },
-              { id: 'calendarios', label: 'Calendarios', Icon: CalendarRange },
-            ] as const
-          ).map(({ id, label, Icon }) => {
-            const active = vista === id;
-            return (
-              <button
-                key={id}
-                type="button"
-                onClick={() => setVista(id)}
-                className={`relative flex items-center justify-center gap-1.5 text-xs font-semibold transition-colors whitespace-nowrap ${
-                  active
-                    ? 'text-slate-900 after:absolute after:inset-x-3 after:bottom-0 after:h-0.5 after:bg-red-600'
-                    : 'text-slate-500 hover:text-slate-900'
-                }`}
-              >
-                <Icon className={`h-4 w-4 ${active ? 'text-red-600' : 'text-slate-400'}`} aria-hidden="true" />
-                <span>{label}</span>
-              </button>
-            );
-          })}
-        </div>
-      </nav>
+      {filtros.club && (
+        <nav
+          aria-label="Navegación móvil"
+          className="sticky top-14 z-20 border-b border-slate-200 bg-white/95 backdrop-blur-md md:hidden"
+        >
+          <div className="mx-auto grid h-11 max-w-6xl grid-cols-3 px-2">
+            {(
+              [
+                { id: 'proximos', label: 'Próximos', Icon: CalendarDays },
+                { id: 'resultados', label: 'Resultados', Icon: Trophy },
+                { id: 'calendarios', label: 'Calendarios', Icon: CalendarRange },
+              ] as const
+            ).map(({ id, label, Icon }) => {
+              const active = vista === id;
+              return (
+                <button
+                  key={id}
+                  type="button"
+                  onClick={() => setVista(id)}
+                  className={`relative flex items-center justify-center gap-1.5 text-xs font-semibold transition-colors whitespace-nowrap ${
+                    active
+                      ? 'text-slate-900 after:absolute after:inset-x-3 after:bottom-0 after:h-0.5 after:bg-red-600'
+                      : 'text-slate-500 hover:text-slate-900'
+                  }`}
+                >
+                  <Icon className={`h-4 w-4 ${active ? 'text-red-600' : 'text-slate-400'}`} aria-hidden="true" />
+                  <span>{label}</span>
+                </button>
+              );
+            })}
+          </div>
+        </nav>
+      )}
 
       <OfflineIndicator />
 
@@ -267,7 +351,7 @@ export default function App() {
           <div className="rounded-2xl border border-slate-200 bg-white p-10 text-center">
             <RefreshCw className="mx-auto h-7 w-7 animate-spin text-slate-400" aria-hidden="true" />
             <p className="mt-3 text-sm font-medium text-slate-700">
-              Cargando calendario y equipos…
+              Cargando catálogo de clubes…
             </p>
           </div>
         ) : blockingError ? (
@@ -284,6 +368,11 @@ export default function App() {
               Reintentar
             </button>
           </div>
+        ) : !filtros.club ? (
+          <ClubSelectorScreen
+            clubs={activeClubSummaries}
+            onSelectClub={handleSelectClub}
+          />
         ) : (
           <div className="grid grid-cols-1 gap-6 lg:grid-cols-[310px_1fr] lg:items-start">
             {/* Columna izquierda: Filtros */}
@@ -298,11 +387,12 @@ export default function App() {
                 mobileExpanded={mobileFiltersOpen}
                 onToggleMobileExpanded={() => setMobileFiltersOpen((v) => !v)}
                 onChange={updateFilters}
-                onReset={resetFilters}
+                onSelectClub={handleSelectClub}
+                onReset={resetSecondaryFilters}
               />
             </div>
 
-            {/* Columna derecha: Agenda de partidos */}
+            {/* Columna derecha: Agenda o Ruta de temporada */}
             <div className="min-w-0 space-y-4">
               <div className="flex flex-wrap items-baseline justify-between gap-2 px-1">
                 <h1 className="font-display text-2xl font-bold tracking-tight text-slate-900 sm:text-3xl">
@@ -310,7 +400,7 @@ export default function App() {
                     ? 'Próximos partidos'
                     : vista === 'resultados'
                       ? 'Resultados'
-                      : 'Calendario completo'}
+                      : 'Ruta de temporada'}
                 </h1>
                 <p className="text-xs text-slate-500">
                   {activeSeasonMeta?.nombre || temporada?.temporada}
@@ -319,14 +409,33 @@ export default function App() {
                 </p>
               </div>
 
-              <MatchAgenda
-                groups={agendaGroups}
-                totalPartidos={partidosFiltrados.length}
-                vista={vista}
-                filtros={filtros}
-                onSelectPartido={setSelectedPartido}
-                onResetFilters={resetFilters}
-              />
+              {seasonLoading && !temporada ? (
+                <div className="rounded-2xl border border-slate-200 bg-white p-10 text-center">
+                  <RefreshCw className="mx-auto h-7 w-7 animate-spin text-slate-400" aria-hidden="true" />
+                  <p className="mt-3 text-sm font-medium text-slate-700">
+                    Descargando competiciones FPCV y RFEP de {filtros.club}…
+                  </p>
+                </div>
+              ) : vista === 'calendarios' ? (
+                <SeasonRoute
+                  months={routeMonths}
+                  totalPartidos={partidosFiltrados.length}
+                  clubs={clubs}
+                  filtros={filtros}
+                  onSelectClub={handleSelectClub}
+                  onSelectPartido={setSelectedPartido}
+                  onResetFilters={resetSecondaryFilters}
+                />
+              ) : (
+                <MatchAgenda
+                  groups={agendaGroups}
+                  totalPartidos={partidosFiltrados.length}
+                  vista={vista}
+                  filtros={filtros}
+                  onSelectPartido={setSelectedPartido}
+                  onResetFilters={resetSecondaryFilters}
+                />
+              )}
             </div>
           </div>
         )}
@@ -335,7 +444,7 @@ export default function App() {
       {/* Pie discreto evitando la esquina inferior derecha */}
       <footer className="border-t border-slate-200 bg-white py-4 text-xs text-slate-500">
         <div className="mx-auto flex max-w-6xl flex-col gap-1 px-4 pr-20 sm:flex-row sm:items-center sm:justify-between sm:px-6 md:pr-24">
-          <span>FPCV Hockey Línea · Consulta offline de calendarios y resultados</span>
+          <span>FPCV · RFEP Hockey Línea · Consulta offline de calendarios y resultados</span>
           {temporada?.generado ? (
             <span>Datos generados: {temporada.generado.slice(0, 16).replace('T', ' ')}</span>
           ) : null}

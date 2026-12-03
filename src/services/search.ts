@@ -1,4 +1,5 @@
 import type {
+  EquipoResuelto,
   FiltrosEstado,
   Liga,
   PartidoEnriquecido,
@@ -6,7 +7,7 @@ import type {
   TemporadaData,
   VistaTab,
 } from '../types/sports';
-import { MaestroCatalog, normalizeText } from './teams';
+import { MaestroCatalog, normalizeText, type VenueCandidate } from './teams';
 
 export function formatLocalDateISO(date: Date): string {
   const y = date.getFullYear();
@@ -53,9 +54,65 @@ export function formatResultado(resultado: PartidoResultado | undefined): string
 
 export function formatLigaDisplayName(nombre: string): string {
   const cleaned = nombre
-    .replace(/^\s*ll?iga\s+fpcv\b[\s\-:–]*/i, '')
+    .replace(/^\s*(?:RFEP\s*·\s*)?ll?iga\s+fpcv\b[\s\-:–]*/i, (match) =>
+      /^RFEP/i.test(match) ? 'RFEP · ' : '',
+    )
     .trim();
   return cleaned || nombre.trim();
+}
+
+function venueMatchesTeam(normSede: string, team: EquipoResuelto): boolean {
+  if (!normSede) return true;
+  const checks = [team.instalacion, team.localidad, team.club, team.nombre]
+    .map((s) => normalizeText(s))
+    .filter((s) => s.length >= 4);
+  return checks.some((token) => normSede.includes(token) || token.includes(normSede));
+}
+
+function resolveVenueDetails(
+  rawSede: string | undefined,
+  local: EquipoResuelto,
+  venues: VenueCandidate[],
+): { sede: string; venueLat: number | null; venueLng: number | null; venueDireccion: string } {
+  const cleanRawSede = typeof rawSede === 'string' && rawSede.trim() && rawSede.trim() !== '--' ? rawSede.trim() : '';
+
+  if (!cleanRawSede) {
+    return {
+      sede: local.instalacion || '',
+      venueLat: local.latitud,
+      venueLng: local.longitud,
+      venueDireccion: [local.direccion, local.localidad, local.provincia].filter(Boolean).join(' · '),
+    };
+  }
+
+  const normSede = normalizeText(cleanRawSede);
+  if (local.latitud !== null && local.longitud !== null && venueMatchesTeam(normSede, local)) {
+    return {
+      sede: cleanRawSede,
+      venueLat: local.latitud,
+      venueLng: local.longitud,
+      venueDireccion: [local.direccion, local.localidad, local.provincia].filter(Boolean).join(' · '),
+    };
+  }
+
+  const matchedVenue = venues.find((v) =>
+    v.tokens.some((tok) => normSede.includes(tok) || (tok.length >= 6 && tok.includes(normSede))),
+  );
+  if (matchedVenue) {
+    return {
+      sede: cleanRawSede,
+      venueLat: matchedVenue.latitud,
+      venueLng: matchedVenue.longitud,
+      venueDireccion: matchedVenue.direccion,
+    };
+  }
+
+  return {
+    sede: cleanRawSede,
+    venueLat: null,
+    venueLng: null,
+    venueDireccion: '',
+  };
 }
 
 export function enrichMatches(temporada: TemporadaData | null, catalog: MaestroCatalog): PartidoEnriquecido[] {
@@ -67,12 +124,14 @@ export function enrichMatches(temporada: TemporadaData | null, catalog: MaestroC
   }
 
   return temporada.partidos.map((raw) => {
-    const local = catalog.resolve(raw.localId, raw.localLogo, raw.localNombre);
-    const visitante = catalog.resolve(raw.visitanteId, raw.visitanteLogo, raw.visitanteNombre);
-    const rawLigaNombre = ligaMap.get(raw.ligaId)?.nombre || raw.ligaId;
+    const ligaMeta = ligaMap.get(raw.ligaId);
+    const fuente = raw.fuente ?? ligaMeta?.fuente;
+    const local = catalog.resolve(raw.localId, raw.localLogo, raw.localNombre, fuente);
+    const visitante = catalog.resolve(raw.visitanteId, raw.visitanteLogo, raw.visitanteNombre, fuente);
+    const rawLigaNombre = ligaMeta?.nombre || raw.ligaId;
     const ligaNombre = formatLigaDisplayName(rawLigaNombre);
     const horaClean = typeof raw.hora === 'string' && raw.hora.trim() ? raw.hora.trim() : null;
-    const sede = (typeof raw.sede === 'string' && raw.sede.trim()) || local.instalacion || '';
+    const venue = resolveVenueDetails(raw.sede, local, catalog.venues);
 
     return {
       raw,
@@ -81,12 +140,16 @@ export function enrichMatches(temporada: TemporadaData | null, catalog: MaestroC
       hora: horaClean,
       ligaId: raw.ligaId,
       ligaNombre,
+      fuente,
       local,
       visitante,
       resultado: raw.resultado ?? null,
       estado: typeof raw.estado === 'string' ? raw.estado : '',
       jornada: raw.jornada,
-      sede,
+      sede: venue.sede,
+      venueLat: venue.venueLat,
+      venueLng: venue.venueLng,
+      venueDireccion: venue.venueDireccion,
       tieneResultado: hasMatchResult(raw.resultado),
     };
   });
@@ -116,12 +179,12 @@ export function filterAndSortMatches(
       if (!p.tieneResultado) return false;
     }
 
-    // 2. Liga / categoría
-    if (filtros.ligaId && p.ligaId !== filtros.ligaId) {
+    // 2. Ligas / categorías (selección múltiple)
+    if (filtros.ligaIds.length > 0 && !filtros.ligaIds.includes(p.ligaId)) {
       return false;
     }
 
-    // 3. Familia (Club) o Equipo específico + Condición (Local / Visitante)
+    // 3. Club o Equipo específico + Condición (Local / Visitante)
     const activeClub = filtros.club;
     const activeTeamId = filtros.modo === 'equipo' ? filtros.equipoId : '';
 
@@ -138,7 +201,6 @@ export function filterAndSortMatches(
       if (filtros.condicion === 'visitante' && !isAwayClub) return false;
       if (filtros.condicion === 'todos' && !isHomeClub && !isAwayClub) return false;
     } else if (filtros.condicion !== 'todos') {
-      // Sin club/equipo seleccionado, condición solo aplica si hay texto de búsqueda; si no, muestra ambos
       if (query) {
         const matchLocal = p.local.searchText.includes(query);
         const matchAway = p.visitante.searchText.includes(query);
@@ -155,16 +217,18 @@ export function filterAndSortMatches(
       if (!matchesHome && !matchesAway && !matchesLiga) return false;
     }
 
-    // 5. Plazo temporal / Fechas
+    // 5. Plazo temporal / Fechas (Calendarios siempre muestra temporada completa desde el inicio)
     if (vista === 'proximos') {
       if (filtros.plazo === 'semana_y_proximos') {
         if (p.fecha && p.fecha < monday) return false;
       } else if (filtros.plazo === 'esta_semana') {
         if (!p.fecha || p.fecha < monday || p.fecha > sunday) return false;
       }
-    }
-
-    if (filtros.plazo === 'personalizado' || vista !== 'proximos') {
+      if (filtros.plazo === 'personalizado') {
+        if (filtros.fechaDesde && p.fecha && p.fecha < filtros.fechaDesde) return false;
+        if (filtros.fechaHasta && p.fecha && p.fecha > filtros.fechaHasta) return false;
+      }
+    } else if (vista === 'resultados') {
       if (filtros.fechaDesde && p.fecha && p.fecha < filtros.fechaDesde) return false;
       if (filtros.fechaHasta && p.fecha && p.fecha > filtros.fechaHasta) return false;
     }
@@ -294,6 +358,291 @@ export function formatAgendaAsPlainText(groups: AgendaGroup[]): string {
         ? `${p.local.nombre.toUpperCase()} (${score}) ${p.visitante.nombre.toUpperCase()}`
         : `${p.local.nombre.toUpperCase()} – ${p.visitante.nombre.toUpperCase()}`;
       lines.push(`${hora} — ${p.ligaNombre.toUpperCase()}: ${vsPart}.`);
+
+      const hasCoords = p.venueLat !== null && p.venueLng !== null;
+      if (p.sede || hasCoords) {
+        const parts: string[] = [];
+        if (p.sede) parts.push(`Pabellón: ${p.sede}`);
+        if (hasCoords && p.venueLat !== null && p.venueLng !== null) {
+          parts.push(`Coords: ${p.venueLat.toFixed(6)}, ${p.venueLng.toFixed(6)}`);
+          parts.push(`https://maps.google.com/?q=${p.venueLat},${p.venueLng}`);
+        }
+        lines.push(`  ${parts.join(' · ')}`);
+      }
+    }
+    lines.push('');
+  }
+
+  return lines.join('\n').trim();
+}
+
+export interface RouteStop {
+  key: string;
+  stopNumber: number;
+  monthKey: string;
+  monthTitle: string;
+  dayLabel: string;
+  monthShort: string;
+  dateRangeText: string;
+  jornadaLabel: string | null;
+  condicion: 'Local' | 'Visitante' | 'Local / Visitante' | null;
+  title: string;
+  rivalEscudo: string;
+  rivalShortName: string;
+  homeEscudo: string;
+  awayEscudo: string;
+  sede: string;
+  latitud: number | null;
+  longitud: number | null;
+  isAllPlayed: boolean;
+  isNextUpcoming: boolean;
+  partidos: PartidoEnriquecido[];
+}
+
+export interface RouteMonthGroup {
+  monthKey: string;
+  monthTitle: string;
+  stops: RouteStop[];
+}
+
+const SHORT_MONTHS = ['ENE', 'FEB', 'MAR', 'ABR', 'MAY', 'JUN', 'JUL', 'AGO', 'SEP', 'OCT', 'NOV', 'DIC'];
+
+function getWeekMondayISO(fechaISO: string | null): string {
+  if (!fechaISO) return 'sin-fecha';
+  const [y, m, d] = fechaISO.split('-').map(Number);
+  if (!y || !m || !d) return 'sin-fecha';
+  return getWeekBoundsISO(new Date(y, m - 1, d)).monday;
+}
+
+function formatStopDates(fechas: string[]): {
+  monthKey: string;
+  monthTitle: string;
+  dayLabel: string;
+  monthShort: string;
+  dateRangeText: string;
+} {
+  const valid = [...new Set(fechas)].sort();
+  if (valid.length === 0) {
+    return {
+      monthKey: 'sin-fecha',
+      monthTitle: 'Fecha por confirmar',
+      dayLabel: 'S/F',
+      monthShort: '',
+      dateRangeText: 'Fecha por confirmar',
+    };
+  }
+
+  const first = valid[0];
+  const last = valid[valid.length - 1];
+  const [y1, m1, d1] = first.split('-').map(Number);
+  const [y2, m2, d2] = last.split('-').map(Number);
+
+  const monthName1 = MONTHS[m1 - 1] || '';
+  const monthTitle = `${monthName1.charAt(0).toUpperCase()}${monthName1.slice(1)} ${y1}`;
+  const monthKey = `${y1}-${String(m1).padStart(2, '0')}`;
+  const monthShort = SHORT_MONTHS[m1 - 1] || '';
+
+  if (first === last) {
+    return {
+      monthKey,
+      monthTitle,
+      dayLabel: String(d1),
+      monthShort,
+      dateRangeText: `${d1} ${monthName1.slice(0, 3)} ${y1}`,
+    };
+  }
+
+  if (y1 === y2 && m1 === m2) {
+    return {
+      monthKey,
+      monthTitle,
+      dayLabel: `${d1}–${d2}`,
+      monthShort,
+      dateRangeText: `${d1}–${d2} ${monthName1.slice(0, 3)} ${y1}`,
+    };
+  }
+
+  const monthName2 = MONTHS[m2 - 1] || '';
+  return {
+    monthKey,
+    monthTitle,
+    dayLabel: `${d1}/${m1}–${d2}/${m2}`,
+    monthShort,
+    dateRangeText: `${d1} ${monthName1.slice(0, 3)} – ${d2} ${monthName2.slice(0, 3)} ${y2}`,
+  };
+}
+
+export function buildSeasonRoute(
+  partidos: PartidoEnriquecido[],
+  filtros: FiltrosEstado,
+  referenceDate = new Date(),
+): RouteMonthGroup[] {
+  const activeClub = filtros.club;
+  const activeTeamId = filtros.modo === 'equipo' ? filtros.equipoId : '';
+  const hasEntityFocus = Boolean(activeClub || activeTeamId);
+  const todayISO = formatLocalDateISO(referenceDate);
+
+  interface Bucket {
+    key: string;
+    condicion: 'Local' | 'Visitante' | 'Local / Visitante' | null;
+    title: string;
+    rivalEscudo: string;
+    rivalShortName: string;
+    homeEscudo: string;
+    awayEscudo: string;
+    partidos: PartidoEnriquecido[];
+  }
+
+  const buckets = new Map<string, Bucket>();
+
+  for (const p of partidos) {
+    const weekMonday = getWeekMondayISO(p.fecha);
+    const homeClub = p.local.club || p.local.nombre;
+    const awayClub = p.visitante.club || p.visitante.nombre;
+
+    if (hasEntityFocus) {
+      const side = resolveSideForFocus(p, activeClub, activeTeamId);
+      const rival = side === 'Visitante' ? p.local : p.visitante;
+      const rivalClub = rival.club || rival.nombre;
+      const key = `${weekMonday}__${side ?? 'club'}__${rivalClub}`;
+
+      let bucket = buckets.get(key);
+      if (!bucket) {
+        bucket = {
+          key,
+          condicion: side,
+          title: rivalClub,
+          rivalEscudo: rival.escudo,
+          rivalShortName: rival.name_short || rivalClub,
+          homeEscudo: p.local.escudo,
+          awayEscudo: p.visitante.escudo,
+          partidos: [],
+        };
+        buckets.set(key, bucket);
+      }
+      bucket.partidos.push(p);
+    } else {
+      const key = `${weekMonday}__${homeClub}__${awayClub}`;
+      let bucket = buckets.get(key);
+      if (!bucket) {
+        bucket = {
+          key,
+          condicion: null,
+          title: `${homeClub} – ${awayClub}`,
+          rivalEscudo: p.local.escudo,
+          rivalShortName: p.local.name_short || homeClub,
+          homeEscudo: p.local.escudo,
+          awayEscudo: p.visitante.escudo,
+          partidos: [],
+        };
+        buckets.set(key, bucket);
+      }
+      bucket.partidos.push(p);
+    }
+  }
+
+  const allStops: RouteStop[] = [];
+  let stopCounter = 1;
+  let assignedNextUpcoming = false;
+
+  for (const bucket of buckets.values()) {
+    const fechas = bucket.partidos
+      .map((p) => p.fecha)
+      .filter((f): f is string => Boolean(f));
+    const dateInfo = formatStopDates(fechas);
+    const isAllPlayed = bucket.partidos.every((p) => p.tieneResultado);
+    const hasUpcomingTodayOrLater = bucket.partidos.some(
+      (p) => !p.tieneResultado && (!p.fecha || p.fecha >= todayISO),
+    );
+    const isNextUpcoming = !assignedNextUpcoming && hasUpcomingTodayOrLater;
+    if (isNextUpcoming) {
+      assignedNextUpcoming = true;
+    }
+
+    const firstWithVenue = bucket.partidos.find((p) => p.sede);
+    const firstWithCoords = bucket.partidos.find(
+      (p) => p.venueLat !== null && p.venueLng !== null,
+    );
+    const jornadaValues = [
+      ...new Set(
+        bucket.partidos
+          .map((p) =>
+            p.jornada !== undefined && p.jornada !== null && String(p.jornada).trim()
+              ? String(p.jornada).trim()
+              : '',
+          )
+          .filter(Boolean),
+      ),
+    ];
+
+    allStops.push({
+      key: bucket.key,
+      stopNumber: stopCounter++,
+      monthKey: dateInfo.monthKey,
+      monthTitle: dateInfo.monthTitle,
+      dayLabel: dateInfo.dayLabel,
+      monthShort: dateInfo.monthShort,
+      dateRangeText: dateInfo.dateRangeText,
+      jornadaLabel: jornadaValues.length === 1 ? `Jornada ${jornadaValues[0]}` : null,
+      condicion: bucket.condicion,
+      title: bucket.title,
+      rivalEscudo: bucket.rivalEscudo,
+      rivalShortName: bucket.rivalShortName,
+      homeEscudo: bucket.homeEscudo,
+      awayEscudo: bucket.awayEscudo,
+      sede: firstWithVenue?.sede || '',
+      latitud: firstWithCoords?.venueLat ?? null,
+      longitud: firstWithCoords?.venueLng ?? null,
+      isAllPlayed,
+      isNextUpcoming,
+      partidos: bucket.partidos,
+    });
+  }
+
+  const monthsMap = new Map<string, RouteMonthGroup>();
+  for (const stop of allStops) {
+    let group = monthsMap.get(stop.monthKey);
+    if (!group) {
+      group = {
+        monthKey: stop.monthKey,
+        monthTitle: stop.monthTitle,
+        stops: [],
+      };
+      monthsMap.set(stop.monthKey, group);
+    }
+    group.stops.push(stop);
+  }
+
+  return [...monthsMap.values()];
+}
+
+export function formatRouteAsPlainText(months: RouteMonthGroup[], clubLabel?: string): string {
+  const lines: string[] = [];
+  if (clubLabel) {
+    lines.push(`Ruta de temporada · ${clubLabel}`);
+    lines.push('');
+  }
+
+  for (const month of months) {
+    lines.push(month.monthTitle.toUpperCase());
+    for (const stop of month.stops) {
+      const tag = stop.jornadaLabel ? `${stop.jornadaLabel} · ` : '';
+      const side =
+        stop.condicion === 'Local'
+          ? 'En casa vs '
+          : stop.condicion === 'Visitante'
+            ? 'Fuera vs '
+            : '';
+      const venuePart = stop.sede ? ` (${stop.sede})` : '';
+      const coordsPart =
+        stop.latitud !== null && stop.longitud !== null
+          ? ` · https://maps.google.com/?q=${stop.latitud},${stop.longitud}`
+          : '';
+      lines.push(
+        `- ${stop.dateRangeText} · ${tag}${side}${stop.title} [${stop.partidos.length} ${
+          stop.partidos.length === 1 ? 'partido' : 'partidos'
+        }]${venuePart}${coordsPart}`,
+      );
     }
     lines.push('');
   }

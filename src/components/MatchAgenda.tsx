@@ -102,7 +102,7 @@ export const MatchAgenda: React.FC<MatchAgendaProps> = ({
         </button>
       </div>
 
-      {/* Bloques agrupados por fecha (+ condición cuando hay familia/equipo) */}
+      {/* Bloques agrupados por fecha (+ condición cuando hay club/equipo) */}
       <div className="space-y-5">
         {groups.map((group) => (
           <section

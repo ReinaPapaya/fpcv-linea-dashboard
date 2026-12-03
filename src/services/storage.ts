@@ -86,9 +86,20 @@ export async function saveStoredMaestros(data: MaestrosData, fetchedAt = Date.no
   return writeRecord(STORE_MAESTROS, 'current', data, fetchedAt);
 }
 
-export async function getStoredTemporada(temporadaId: string): Promise<StoredRecord<TemporadaData> | null> {
+export function buildSeasonStorageKey(temporadaId: string, clubName?: string): string {
+  const cleanClub = (clubName ?? '').trim().toLowerCase();
+  return cleanClub ? `${temporadaId}__${cleanClub}` : temporadaId;
+}
+
+export async function getStoredTemporada(
+  temporadaId: string,
+  clubName?: string,
+): Promise<StoredRecord<TemporadaData> | null> {
   try {
-    return await readRecord<TemporadaData>(STORE_TEMPORADAS, temporadaId);
+    return await readRecord<TemporadaData>(
+      STORE_TEMPORADAS,
+      buildSeasonStorageKey(temporadaId, clubName),
+    );
   } catch {
     return null;
   }
@@ -98,6 +109,12 @@ export async function saveStoredTemporada(
   temporadaId: string,
   data: TemporadaData,
   fetchedAt = Date.now(),
+  clubName?: string,
 ): Promise<StoredRecord<TemporadaData>> {
-  return writeRecord(STORE_TEMPORADAS, temporadaId, data, fetchedAt);
+  return writeRecord(
+    STORE_TEMPORADAS,
+    buildSeasonStorageKey(temporadaId, clubName),
+    data,
+    fetchedAt,
+  );
 }
